@@ -1,0 +1,121 @@
+{
+ "xpChance": 0.4,
+ "normal": {
+  "name": "ノーマルガチャ",
+  "cost": 50,
+  "rates": {
+   "C": 75,
+   "R": 15,
+   "SR": 9,
+   "UR": 1
+  },
+  "xp": {
+   "min": 100,
+   "max": 30000,
+   "bias": 4,
+   "step": 100
+  },
+  "pool": [
+   "shiba",
+   "bull",
+   "dachs",
+   "toy",
+   "kiiro",
+   "husky",
+   "akashiba",
+   "mori",
+   "kaminari",
+   "knight",
+   "wizard",
+   "ninja",
+   "tora",
+   "king",
+   "seiken",
+   "shokunin_post",
+   "shokunin_pan",
+   "shokunin_kotatsu",
+   "shokunin_kasa",
+   "shokunin_diver",
+   "shokunin_niwa",
+   "shokunin_hanabi",
+   "shokunin_denki",
+   "shokunin_star",
+   "shokunin_kaji",
+   "shokunin_todai",
+   "shokunin_tokei"
+  ],
+  "events": []
+ },
+ "rare": {
+  "name": "レアガチャ",
+  "cost": 150,
+  "rates": {
+   "C": 50,
+   "R": 35,
+   "SR": 12,
+   "UR": 3
+  },
+  "xp": {
+   "min": 1000,
+   "max": 100000,
+   "bias": 4,
+   "step": 100
+  },
+  "pool": [
+   "shiba",
+   "bull",
+   "dachs",
+   "toy",
+   "kiiro",
+   "husky",
+   "akashiba",
+   "mori",
+   "kaminari",
+   "knight",
+   "wizard",
+   "ninja",
+   "tora",
+   "king",
+   "seiken",
+   "fenrir",
+   "shokunin_post",
+   "shokunin_pan",
+   "shokunin_kotatsu",
+   "shokunin_kasa",
+   "shokunin_diver",
+   "shokunin_niwa",
+   "shokunin_hanabi",
+   "shokunin_denki",
+   "shokunin_star",
+   "shokunin_kaji",
+   "shokunin_todai",
+   "shokunin_tokei"
+  ],
+  "events": [
+   {
+    "id": "winter2026",
+    "name": "冬の限定わんこ",
+    "startAt": "2026-12-01T00:00:00+09:00",
+    "endAt": "2027-01-15T23:59:59+09:00",
+    "ids": [
+     "santa",
+     "yuki"
+    ]
+   }
+  ]
+ },
+ "economy": {
+  "startCans": 1500,
+  "startXp": 0,
+  "starters": [
+   "shiba",
+   "bull",
+   "dachs"
+  ],
+  "firstClearCans": 100,
+  "replayClearCans": 10,
+  "pvpWinCans": 50,
+  "loginCans": 75,
+  "dprLoginCans": 2000
+ }
+}

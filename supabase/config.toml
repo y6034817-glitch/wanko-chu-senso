@@ -1,0 +1,8 @@
+project_id = "wanko-chu-senso"
+
+[auth]
+enable_anonymous_sign_ins = true
+
+[functions.game]
+# publishableキー方式のため、JWTの確認は関数内で行う
+verify_jwt = false

@@ -1,0 +1,162 @@
+[
+ {
+  "id": "moon",
+  "name": "月",
+  "kind": "satellite",
+  "color": "#9a9aa8",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#9a9aa8",
+   "deco": "space",
+   "fx": "star"
+  },
+  "published": true
+ },
+ {
+  "id": "mercury",
+  "name": "水星",
+  "kind": "planet",
+  "color": "#8d7b6b",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#8d7b6b",
+   "deco": "space",
+   "fx": "star"
+  },
+  "published": true
+ },
+ {
+  "id": "venus",
+  "name": "金星",
+  "kind": "planet",
+  "color": "#d9a441",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#d9a441",
+   "deco": "space",
+   "fx": "star"
+  },
+  "published": true
+ },
+ {
+  "id": "mars",
+  "name": "火星",
+  "kind": "planet",
+  "color": "#b5533c",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#b5533c",
+   "deco": "space",
+   "fx": "star"
+  },
+  "published": true
+ },
+ {
+  "id": "jupiter",
+  "name": "木星",
+  "kind": "planet",
+  "color": "#c99b72",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#c99b72",
+   "deco": "space",
+   "fx": "star"
+  },
+  "published": true
+ },
+ {
+  "id": "europa",
+  "name": "エウロパ",
+  "kind": "satellite",
+  "color": "#b9d7e8",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#b9d7e8",
+   "deco": "space",
+   "fx": "star"
+  },
+  "published": true
+ },
+ {
+  "id": "saturn",
+  "name": "土星",
+  "kind": "planet",
+  "color": "#d8c58a",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#d8c58a",
+   "deco": "space",
+   "fx": "star"
+  },
+  "published": true
+ },
+ {
+  "id": "titan",
+  "name": "タイタン",
+  "kind": "satellite",
+  "color": "#b08a3a",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#b08a3a",
+   "deco": "space",
+   "fx": "star"
+  },
+  "published": true
+ },
+ {
+  "id": "uranus",
+  "name": "天王星",
+  "kind": "planet",
+  "color": "#8fd8d8",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#8fd8d8",
+   "deco": "space",
+   "fx": "star"
+  },
+  "published": true
+ },
+ {
+  "id": "neptune",
+  "name": "海王星",
+  "kind": "planet",
+  "color": "#4a6fd6",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#4a6fd6",
+   "deco": "space",
+   "fx": "star"
+  },
+  "published": true
+ }
+]

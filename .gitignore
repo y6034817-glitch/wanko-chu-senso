@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+data/
+backup/
+dist/
+supabase/.temp/
+supabase/.branches/
+*.db
+*.db-wal
+*.db-shm
+*.log
+.DS_Store

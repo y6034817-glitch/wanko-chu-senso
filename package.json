@@ -1,0 +1,17 @@
+{
+  "name": "wanko-chu-senso",
+  "version": "2.2.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/index.js",
+    "admin": "node admin/server.js",
+    "manifest": "node tools/manifest.js",
+    "sync-shared": "node tools/sync-shared.js",
+    "publish-content": "node tools/publish-content.js",
+    "build": "node tools/build.js",
+    "test": "node test/test.js && node test/cloud-unit.js",
+    "test:db": "node test/supabase.js"
+  }
+}

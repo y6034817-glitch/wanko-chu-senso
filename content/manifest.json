@@ -1,0 +1,72 @@
+{
+ "version": 8,
+ "updatedAt": "2026-12-25T08:48:59.275Z",
+ "files": {
+  "characters": {
+   "path": "characters.json",
+   "sha256": "46fa278ec42700881447fe6b4fe4a6bddb3c277a8cf609ec4e89467933fb121f"
+  },
+  "enemies": {
+   "path": "enemies.json",
+   "sha256": "d7e844fac4bc84984ac20b8d1df82e6f3e3114612940a03476574cfcef13997e"
+  },
+  "stages": {
+   "path": "stages.json",
+   "sha256": "914d2367337777af853624233905415851b124f4dbb1bbd40c9bd44c37459b7d"
+  },
+  "gacha": {
+   "path": "gacha.json",
+   "sha256": "ac9a00ee183d490046ae76b7929f93f0d00556930e7cee27ca58c56b0da091ae"
+  },
+  "planets": {
+   "path": "planets.json",
+   "sha256": "fdc3b2432a8bb030c506a2051df3d5c6a2a7d74e014b18c47eda035c441010be"
+  },
+  "updates": {
+   "path": "updates.json",
+   "sha256": "795783c482e57e3594959c7c568c9cd913643a26cd25cdeaafa2f25c081ccbb8"
+  }
+ },
+ "changes": [
+  {
+   "version": 8,
+   "at": "2026-12-25T08:48:59.306Z",
+   "note": "ランキング追加・お知らせ統合"
+  },
+  {
+   "version": 7,
+   "at": "2026-12-25T08:43:12.951Z",
+   "note": "ボス調整"
+  },
+  {
+   "version": 6,
+   "at": "2026-12-25T08:42:58.750Z",
+   "note": "過去章・ログインボーナス"
+  },
+  {
+   "version": 5,
+   "at": "2026-12-24T03:36:53.774Z",
+   "note": "ボス3体と更新情報を追加"
+  },
+  {
+   "version": 4,
+   "at": "2026-12-22T22:12:33.293Z",
+   "note": "追加パック: わんこ職人組12体"
+  },
+  {
+   "version": 3,
+   "at": "2026-12-22T22:05:01.799Z",
+   "note": "初期コンテンツ"
+  },
+  {
+   "version": 2,
+   "at": "2026-12-22T22:01:01.578Z",
+   "note": "初期コンテンツ"
+  },
+  {
+   "version": 1,
+   "at": "2026-12-22T21:56:58.953Z",
+   "note": "初期コンテンツ"
+  }
+ ]
+}

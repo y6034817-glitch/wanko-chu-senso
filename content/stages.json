@@ -1,0 +1,11375 @@
+[
+ {
+  "id": "jp01",
+  "chapter": "japan",
+  "number": 1,
+  "name": "北海道",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#dbe7f3",
+   "deco": "mountain",
+   "fx": "snow"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp02",
+  "chapter": "japan",
+  "number": 2,
+  "name": "青森県",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#dbe7f3",
+   "deco": "mountain",
+   "fx": "snow"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp03",
+  "chapter": "japan",
+  "number": 3,
+  "name": "岩手県",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp04",
+  "chapter": "japan",
+  "number": 4,
+  "name": "宮城県",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp05",
+  "chapter": "japan",
+  "number": 5,
+  "name": "秋田県",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#dbe7f3",
+   "deco": "mountain",
+   "fx": "snow"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp06",
+  "chapter": "japan",
+  "number": 6,
+  "name": "山形県",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#dbe7f3",
+   "deco": "mountain",
+   "fx": "snow"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp07",
+  "chapter": "japan",
+  "number": 7,
+  "name": "福島県",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp08",
+  "chapter": "japan",
+  "number": 8,
+  "name": "茨城県",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp09",
+  "chapter": "japan",
+  "number": 9,
+  "name": "栃木県",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp10",
+  "chapter": "japan",
+  "number": 10,
+  "name": "群馬県",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp11",
+  "chapter": "japan",
+  "number": 11,
+  "name": "埼玉県",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp12",
+  "chapter": "japan",
+  "number": 12,
+  "name": "千葉県",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp13",
+  "chapter": "japan",
+  "number": 13,
+  "name": "東京都",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp14",
+  "chapter": "japan",
+  "number": 14,
+  "name": "神奈川県",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp15",
+  "chapter": "japan",
+  "number": 15,
+  "name": "新潟県",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#dbe7f3",
+   "deco": "mountain",
+   "fx": "snow"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp16",
+  "chapter": "japan",
+  "number": 16,
+  "name": "富山県",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp17",
+  "chapter": "japan",
+  "number": 17,
+  "name": "石川県",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp18",
+  "chapter": "japan",
+  "number": 18,
+  "name": "福井県",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp19",
+  "chapter": "japan",
+  "number": 19,
+  "name": "山梨県",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp20",
+  "chapter": "japan",
+  "number": 20,
+  "name": "長野県",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp21",
+  "chapter": "japan",
+  "number": 21,
+  "name": "岐阜県",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp22",
+  "chapter": "japan",
+  "number": 22,
+  "name": "静岡県",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp23",
+  "chapter": "japan",
+  "number": 23,
+  "name": "愛知県",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp24",
+  "chapter": "japan",
+  "number": 24,
+  "name": "三重県",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp25",
+  "chapter": "japan",
+  "number": 25,
+  "name": "滋賀県",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp26",
+  "chapter": "japan",
+  "number": 26,
+  "name": "京都府",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp27",
+  "chapter": "japan",
+  "number": 27,
+  "name": "大阪府",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp28",
+  "chapter": "japan",
+  "number": 28,
+  "name": "兵庫県",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp29",
+  "chapter": "japan",
+  "number": 29,
+  "name": "奈良県",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp30",
+  "chapter": "japan",
+  "number": 30,
+  "name": "和歌山県",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp31",
+  "chapter": "japan",
+  "number": 31,
+  "name": "鳥取県",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp32",
+  "chapter": "japan",
+  "number": 32,
+  "name": "島根県",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp33",
+  "chapter": "japan",
+  "number": 33,
+  "name": "岡山県",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp34",
+  "chapter": "japan",
+  "number": 34,
+  "name": "広島県",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp35",
+  "chapter": "japan",
+  "number": 35,
+  "name": "山口県",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp36",
+  "chapter": "japan",
+  "number": 36,
+  "name": "徳島県",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp37",
+  "chapter": "japan",
+  "number": 37,
+  "name": "香川県",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp38",
+  "chapter": "japan",
+  "number": 38,
+  "name": "愛媛県",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp39",
+  "chapter": "japan",
+  "number": 39,
+  "name": "高知県",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp40",
+  "chapter": "japan",
+  "number": 40,
+  "name": "福岡県",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp41",
+  "chapter": "japan",
+  "number": 41,
+  "name": "佐賀県",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp42",
+  "chapter": "japan",
+  "number": 42,
+  "name": "長崎県",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp43",
+  "chapter": "japan",
+  "number": 43,
+  "name": "熊本県",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp44",
+  "chapter": "japan",
+  "number": 44,
+  "name": "大分県",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp45",
+  "chapter": "japan",
+  "number": 45,
+  "name": "宮崎県",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp46",
+  "chapter": "japan",
+  "number": 46,
+  "name": "鹿児島県",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "jp47",
+  "chapter": "japan",
+  "number": 47,
+  "name": "沖縄県",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "boss": "b1"
+ },
+ {
+  "id": "w01",
+  "chapter": "world",
+  "number": 48,
+  "name": "韓国",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w02",
+  "chapter": "world",
+  "number": 49,
+  "name": "中国",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w03",
+  "chapter": "world",
+  "number": 50,
+  "name": "モンゴル",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w04",
+  "chapter": "world",
+  "number": 51,
+  "name": "ベトナム",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w05",
+  "chapter": "world",
+  "number": 52,
+  "name": "タイ",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w06",
+  "chapter": "world",
+  "number": 53,
+  "name": "フィリピン",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w07",
+  "chapter": "world",
+  "number": 54,
+  "name": "マレーシア",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w08",
+  "chapter": "world",
+  "number": 55,
+  "name": "シンガポール",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w09",
+  "chapter": "world",
+  "number": 56,
+  "name": "インドネシア",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w10",
+  "chapter": "world",
+  "number": 57,
+  "name": "インド",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w11",
+  "chapter": "world",
+  "number": 58,
+  "name": "ネパール",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w12",
+  "chapter": "world",
+  "number": 59,
+  "name": "パキスタン",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w13",
+  "chapter": "world",
+  "number": 60,
+  "name": "アラブ首長国連邦",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w14",
+  "chapter": "world",
+  "number": 61,
+  "name": "サウジアラビア",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w15",
+  "chapter": "world",
+  "number": 62,
+  "name": "イラン",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w16",
+  "chapter": "world",
+  "number": 63,
+  "name": "トルコ",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w17",
+  "chapter": "world",
+  "number": 64,
+  "name": "ロシア",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w18",
+  "chapter": "world",
+  "number": 65,
+  "name": "フィンランド",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w19",
+  "chapter": "world",
+  "number": 66,
+  "name": "スウェーデン",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w20",
+  "chapter": "world",
+  "number": 67,
+  "name": "ノルウェー",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w21",
+  "chapter": "world",
+  "number": 68,
+  "name": "デンマーク",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w22",
+  "chapter": "world",
+  "number": 69,
+  "name": "ポーランド",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w23",
+  "chapter": "world",
+  "number": 70,
+  "name": "ドイツ",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w24",
+  "chapter": "world",
+  "number": 71,
+  "name": "オランダ",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w25",
+  "chapter": "world",
+  "number": 72,
+  "name": "ベルギー",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w26",
+  "chapter": "world",
+  "number": 73,
+  "name": "フランス",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w27",
+  "chapter": "world",
+  "number": 74,
+  "name": "イギリス",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w28",
+  "chapter": "world",
+  "number": 75,
+  "name": "アイルランド",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w29",
+  "chapter": "world",
+  "number": 76,
+  "name": "スペイン",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w30",
+  "chapter": "world",
+  "number": 77,
+  "name": "ポルトガル",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w31",
+  "chapter": "world",
+  "number": 78,
+  "name": "イタリア",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w32",
+  "chapter": "world",
+  "number": 79,
+  "name": "スイス",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w33",
+  "chapter": "world",
+  "number": 80,
+  "name": "オーストリア",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w34",
+  "chapter": "world",
+  "number": 81,
+  "name": "ギリシャ",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "city",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w35",
+  "chapter": "world",
+  "number": 82,
+  "name": "エジプト",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w36",
+  "chapter": "world",
+  "number": 83,
+  "name": "モロッコ",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w37",
+  "chapter": "world",
+  "number": 84,
+  "name": "アルジェリア",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w38",
+  "chapter": "world",
+  "number": 85,
+  "name": "チュニジア",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w39",
+  "chapter": "world",
+  "number": 86,
+  "name": "セネガル",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w40",
+  "chapter": "world",
+  "number": 87,
+  "name": "ガーナ",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w41",
+  "chapter": "world",
+  "number": 88,
+  "name": "ナイジェリア",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w42",
+  "chapter": "world",
+  "number": 89,
+  "name": "カメルーン",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w43",
+  "chapter": "world",
+  "number": 90,
+  "name": "エチオピア",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w44",
+  "chapter": "world",
+  "number": 91,
+  "name": "ケニア",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w45",
+  "chapter": "world",
+  "number": 92,
+  "name": "タンザニア",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w46",
+  "chapter": "world",
+  "number": 93,
+  "name": "マダガスカル",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w47",
+  "chapter": "world",
+  "number": 94,
+  "name": "南アフリカ",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w48",
+  "chapter": "world",
+  "number": 95,
+  "name": "カナダ",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w49",
+  "chapter": "world",
+  "number": 96,
+  "name": "アメリカ",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w50",
+  "chapter": "world",
+  "number": 97,
+  "name": "メキシコ",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w51",
+  "chapter": "world",
+  "number": 98,
+  "name": "グアテマラ",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w52",
+  "chapter": "world",
+  "number": 99,
+  "name": "キューバ",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w53",
+  "chapter": "world",
+  "number": 100,
+  "name": "ジャマイカ",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w54",
+  "chapter": "world",
+  "number": 101,
+  "name": "パナマ",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w55",
+  "chapter": "world",
+  "number": 102,
+  "name": "コロンビア",
+  "background": {
+   "sky": [
+    "#63d0a8",
+    "#e2ffe9"
+   ],
+   "ground": "#3f8f4f",
+   "deco": "forest",
+   "fx": "rain"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 35
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w56",
+  "chapter": "world",
+  "number": 103,
+  "name": "エクアドル",
+  "background": {
+   "sky": [
+    "#63d0a8",
+    "#e2ffe9"
+   ],
+   "ground": "#3f8f4f",
+   "deco": "forest",
+   "fx": "rain"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 35
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w57",
+  "chapter": "world",
+  "number": 104,
+  "name": "ペルー",
+  "background": {
+   "sky": [
+    "#63d0a8",
+    "#e2ffe9"
+   ],
+   "ground": "#3f8f4f",
+   "deco": "forest",
+   "fx": "rain"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 35
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w58",
+  "chapter": "world",
+  "number": 105,
+  "name": "ブラジル",
+  "background": {
+   "sky": [
+    "#63d0a8",
+    "#e2ffe9"
+   ],
+   "ground": "#3f8f4f",
+   "deco": "forest",
+   "fx": "rain"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 35
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w59",
+  "chapter": "world",
+  "number": 106,
+  "name": "チリ",
+  "background": {
+   "sky": [
+    "#63d0a8",
+    "#e2ffe9"
+   ],
+   "ground": "#3f8f4f",
+   "deco": "forest",
+   "fx": "rain"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 35
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w60",
+  "chapter": "world",
+  "number": 107,
+  "name": "アルゼンチン",
+  "background": {
+   "sky": [
+    "#63d0a8",
+    "#e2ffe9"
+   ],
+   "ground": "#3f8f4f",
+   "deco": "forest",
+   "fx": "rain"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 35
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w61",
+  "chapter": "world",
+  "number": 108,
+  "name": "オーストラリア",
+  "background": {
+   "sky": [
+    "#59c4ff",
+    "#d9fbff"
+   ],
+   "ground": "#d8c27a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 35
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w62",
+  "chapter": "world",
+  "number": 109,
+  "name": "ニュージーランド",
+  "background": {
+   "sky": [
+    "#59c4ff",
+    "#d9fbff"
+   ],
+   "ground": "#d8c27a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 35
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w63",
+  "chapter": "world",
+  "number": 110,
+  "name": "フィジー",
+  "background": {
+   "sky": [
+    "#59c4ff",
+    "#d9fbff"
+   ],
+   "ground": "#d8c27a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 35
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true
+ },
+ {
+  "id": "w64",
+  "chapter": "world",
+  "number": 111,
+  "name": "パプアニューギニア",
+  "background": {
+   "sky": [
+    "#59c4ff",
+    "#d9fbff"
+   ],
+   "ground": "#d8c27a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 35
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "boss": "b2"
+ },
+ {
+  "id": "sp_moon",
+  "chapter": "space",
+  "number": 112,
+  "name": "月",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#9a9aa8",
+   "deco": "space",
+   "fx": "star"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 25
+   },
+   {
+    "id": "e3",
+    "weight": 5
+   },
+   {
+    "id": "e4",
+    "weight": 20
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "planetId": "moon"
+ },
+ {
+  "id": "sp_mercury",
+  "chapter": "space",
+  "number": 113,
+  "name": "水星",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#8d7b6b",
+   "deco": "space",
+   "fx": "star"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 20
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 30
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "planetId": "mercury"
+ },
+ {
+  "id": "sp_venus",
+  "chapter": "space",
+  "number": 114,
+  "name": "金星",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#d9a441",
+   "deco": "space",
+   "fx": "star"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 20
+   },
+   {
+    "id": "e2",
+    "weight": 5
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 25
+   },
+   {
+    "id": "e5",
+    "weight": 40
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "planetId": "venus"
+ },
+ {
+  "id": "sp_mars",
+  "chapter": "space",
+  "number": 115,
+  "name": "火星",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#b5533c",
+   "deco": "space",
+   "fx": "star"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 25
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 40
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "planetId": "mars"
+ },
+ {
+  "id": "sp_jupiter",
+  "chapter": "space",
+  "number": 116,
+  "name": "木星",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#c99b72",
+   "deco": "space",
+   "fx": "star"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 20
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "planetId": "jupiter"
+ },
+ {
+  "id": "sp_europa",
+  "chapter": "space",
+  "number": 117,
+  "name": "エウロパ",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#b9d7e8",
+   "deco": "space",
+   "fx": "star"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 15
+   },
+   {
+    "id": "e2",
+    "weight": 55
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "planetId": "europa"
+ },
+ {
+  "id": "sp_saturn",
+  "chapter": "space",
+  "number": 118,
+  "name": "土星",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#d8c58a",
+   "deco": "space",
+   "fx": "star"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 20
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "planetId": "saturn"
+ },
+ {
+  "id": "sp_titan",
+  "chapter": "space",
+  "number": 119,
+  "name": "タイタン",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#b08a3a",
+   "deco": "space",
+   "fx": "star"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 15
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 40
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "planetId": "titan"
+ },
+ {
+  "id": "sp_uranus",
+  "chapter": "space",
+  "number": 120,
+  "name": "天王星",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#8fd8d8",
+   "deco": "space",
+   "fx": "star"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 15
+   },
+   {
+    "id": "e2",
+    "weight": 35
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "planetId": "uranus"
+ },
+ {
+  "id": "sp_neptune",
+  "chapter": "space",
+  "number": 121,
+  "name": "海王星",
+  "background": {
+   "sky": [
+    "#05071f",
+    "#2b2360"
+   ],
+   "ground": "#4a6fd6",
+   "deco": "space",
+   "fx": "star"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 10
+   },
+   {
+    "id": "e2",
+    "weight": 40
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 20
+   }
+  ],
+  "enemyLevel": {
+   "mode": "auto"
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "planetId": "neptune",
+  "boss": "b3"
+ },
+ {
+  "id": "pjp01",
+  "chapter": "past_japan",
+  "number": 122,
+  "name": "蝦夷",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#dbe7f3",
+   "deco": "mountain",
+   "fx": "snow"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 135
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp02",
+  "chapter": "past_japan",
+  "number": 123,
+  "name": "陸奥",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#dbe7f3",
+   "deco": "mountain",
+   "fx": "snow"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 136
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp03",
+  "chapter": "past_japan",
+  "number": 124,
+  "name": "陸中",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 136
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp04",
+  "chapter": "past_japan",
+  "number": 125,
+  "name": "陸前",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 137
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp05",
+  "chapter": "past_japan",
+  "number": 126,
+  "name": "羽後",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#dbe7f3",
+   "deco": "mountain",
+   "fx": "snow"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 137
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp06",
+  "chapter": "past_japan",
+  "number": 127,
+  "name": "羽前",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#dbe7f3",
+   "deco": "mountain",
+   "fx": "snow"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 138
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp07",
+  "chapter": "past_japan",
+  "number": 128,
+  "name": "岩代",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 138
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp08",
+  "chapter": "past_japan",
+  "number": 129,
+  "name": "常陸",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 139
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp09",
+  "chapter": "past_japan",
+  "number": 130,
+  "name": "下野",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 139
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp10",
+  "chapter": "past_japan",
+  "number": 131,
+  "name": "上野",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 140
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp11",
+  "chapter": "past_japan",
+  "number": 132,
+  "name": "武蔵",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 140
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp12",
+  "chapter": "past_japan",
+  "number": 133,
+  "name": "下総",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 141
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp13",
+  "chapter": "past_japan",
+  "number": 134,
+  "name": "江戸",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 142
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp14",
+  "chapter": "past_japan",
+  "number": 135,
+  "name": "相模",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 142
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp15",
+  "chapter": "past_japan",
+  "number": 136,
+  "name": "越後",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#dbe7f3",
+   "deco": "mountain",
+   "fx": "snow"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 143
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp16",
+  "chapter": "past_japan",
+  "number": 137,
+  "name": "越中",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 143
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp17",
+  "chapter": "past_japan",
+  "number": 138,
+  "name": "加賀",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 144
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp18",
+  "chapter": "past_japan",
+  "number": 139,
+  "name": "越前",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 144
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp19",
+  "chapter": "past_japan",
+  "number": 140,
+  "name": "甲斐",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 145
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp20",
+  "chapter": "past_japan",
+  "number": 141,
+  "name": "信濃",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 145
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp21",
+  "chapter": "past_japan",
+  "number": 142,
+  "name": "美濃",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 146
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp22",
+  "chapter": "past_japan",
+  "number": 143,
+  "name": "駿河",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 146
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp23",
+  "chapter": "past_japan",
+  "number": 144,
+  "name": "尾張",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 147
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp24",
+  "chapter": "past_japan",
+  "number": 145,
+  "name": "伊勢",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 148
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp25",
+  "chapter": "past_japan",
+  "number": 146,
+  "name": "近江",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 148
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp26",
+  "chapter": "past_japan",
+  "number": 147,
+  "name": "山城",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 149
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp27",
+  "chapter": "past_japan",
+  "number": 148,
+  "name": "摂津",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 149
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp28",
+  "chapter": "past_japan",
+  "number": 149,
+  "name": "播磨",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 150
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp29",
+  "chapter": "past_japan",
+  "number": 150,
+  "name": "大和",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 150
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp30",
+  "chapter": "past_japan",
+  "number": 151,
+  "name": "紀伊",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 151
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp31",
+  "chapter": "past_japan",
+  "number": 152,
+  "name": "因幡",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 151
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp32",
+  "chapter": "past_japan",
+  "number": 153,
+  "name": "出雲",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 152
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp33",
+  "chapter": "past_japan",
+  "number": 154,
+  "name": "備前",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 152
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp34",
+  "chapter": "past_japan",
+  "number": 155,
+  "name": "安芸",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 153
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp35",
+  "chapter": "past_japan",
+  "number": 156,
+  "name": "長門",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 153
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp36",
+  "chapter": "past_japan",
+  "number": 157,
+  "name": "阿波",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 154
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp37",
+  "chapter": "past_japan",
+  "number": 158,
+  "name": "讃岐",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 155
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp38",
+  "chapter": "past_japan",
+  "number": 159,
+  "name": "伊予",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 155
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp39",
+  "chapter": "past_japan",
+  "number": 160,
+  "name": "土佐",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 156
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp40",
+  "chapter": "past_japan",
+  "number": 161,
+  "name": "筑前",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 156
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp41",
+  "chapter": "past_japan",
+  "number": 162,
+  "name": "肥前",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 157
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp42",
+  "chapter": "past_japan",
+  "number": 163,
+  "name": "出島",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 157
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp43",
+  "chapter": "past_japan",
+  "number": 164,
+  "name": "肥後",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 158
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp44",
+  "chapter": "past_japan",
+  "number": 165,
+  "name": "豊後",
+  "background": {
+   "sky": [
+    "#69d2c8",
+    "#eafff8"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 158
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp45",
+  "chapter": "past_japan",
+  "number": 166,
+  "name": "日向",
+  "background": {
+   "sky": [
+    "#7ec8ff",
+    "#e8f7ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 159
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp46",
+  "chapter": "past_japan",
+  "number": 167,
+  "name": "薩摩",
+  "background": {
+   "sky": [
+    "#ffb37a",
+    "#ffe9c9"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 159
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pjp47",
+  "chapter": "past_japan",
+  "number": 168,
+  "name": "琉球",
+  "background": {
+   "sky": [
+    "#9bb8ff",
+    "#f3e8ff"
+   ],
+   "ground": "#7bbf5a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 50
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 160
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past",
+  "boss": "b4"
+ },
+ {
+  "id": "pw01",
+  "chapter": "past_world",
+  "number": 169,
+  "name": "高麗",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 160
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw02",
+  "chapter": "past_world",
+  "number": 170,
+  "name": "唐",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 160
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw03",
+  "chapter": "past_world",
+  "number": 171,
+  "name": "モンゴル帝国",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 161
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw04",
+  "chapter": "past_world",
+  "number": 172,
+  "name": "大越",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 161
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw05",
+  "chapter": "past_world",
+  "number": 173,
+  "name": "アユタヤ朝",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 162
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw06",
+  "chapter": "past_world",
+  "number": 174,
+  "name": "トンド王国",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 162
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw07",
+  "chapter": "past_world",
+  "number": 175,
+  "name": "マラッカ王国",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 162
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw08",
+  "chapter": "past_world",
+  "number": 176,
+  "name": "テマセク",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 163
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw09",
+  "chapter": "past_world",
+  "number": 177,
+  "name": "マジャパヒト",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 163
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw10",
+  "chapter": "past_world",
+  "number": 178,
+  "name": "ムガル帝国",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 164
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw11",
+  "chapter": "past_world",
+  "number": 179,
+  "name": "ゴルカ王国",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 164
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw12",
+  "chapter": "past_world",
+  "number": 180,
+  "name": "インダス文明",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 164
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw13",
+  "chapter": "past_world",
+  "number": 181,
+  "name": "トルーシャル",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 165
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw14",
+  "chapter": "past_world",
+  "number": 182,
+  "name": "ナジュド",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 165
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw15",
+  "chapter": "past_world",
+  "number": 183,
+  "name": "ペルシア",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 166
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw16",
+  "chapter": "past_world",
+  "number": 184,
+  "name": "オスマン帝国",
+  "background": {
+   "sky": [
+    "#ffcf8a",
+    "#fff3dc"
+   ],
+   "ground": "#b9a05b",
+   "deco": "temple",
+   "fx": "sakura"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 45
+   },
+   {
+    "id": "e2",
+    "weight": 15
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 12
+   },
+   {
+    "id": "e5",
+    "weight": 8
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 166
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw17",
+  "chapter": "past_world",
+  "number": 185,
+  "name": "モスクワ大公国",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 166
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw18",
+  "chapter": "past_world",
+  "number": 186,
+  "name": "スオミ",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 167
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw19",
+  "chapter": "past_world",
+  "number": 187,
+  "name": "スヴェーア",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 167
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw20",
+  "chapter": "past_world",
+  "number": 188,
+  "name": "ヴァイキング",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 168
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw21",
+  "chapter": "past_world",
+  "number": 189,
+  "name": "ユトランド",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 168
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw22",
+  "chapter": "past_world",
+  "number": 190,
+  "name": "ポーランド王国",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 168
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw23",
+  "chapter": "past_world",
+  "number": 191,
+  "name": "神聖ローマ",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 169
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw24",
+  "chapter": "past_world",
+  "number": 192,
+  "name": "ネーデルラント",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 169
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw25",
+  "chapter": "past_world",
+  "number": 193,
+  "name": "フランドル",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 170
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw26",
+  "chapter": "past_world",
+  "number": 194,
+  "name": "ガリア",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 170
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw27",
+  "chapter": "past_world",
+  "number": 195,
+  "name": "ブリタニア",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 170
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw28",
+  "chapter": "past_world",
+  "number": 196,
+  "name": "ヒベルニア",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 171
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw29",
+  "chapter": "past_world",
+  "number": 197,
+  "name": "カスティーリャ",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 171
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw30",
+  "chapter": "past_world",
+  "number": 198,
+  "name": "ルシタニア",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 172
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw31",
+  "chapter": "past_world",
+  "number": 199,
+  "name": "ローマ帝国",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 172
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw32",
+  "chapter": "past_world",
+  "number": 200,
+  "name": "ヘルヴェティア",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 172
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw33",
+  "chapter": "past_world",
+  "number": 201,
+  "name": "ハプスブルク",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 173
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw34",
+  "chapter": "past_world",
+  "number": 202,
+  "name": "古代ギリシア",
+  "background": {
+   "sky": [
+    "#a9c8ff",
+    "#eef4ff"
+   ],
+   "ground": "#86b06c",
+   "deco": "temple",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 40
+   },
+   {
+    "id": "e2",
+    "weight": 30
+   },
+   {
+    "id": "e3",
+    "weight": 10
+   },
+   {
+    "id": "e4",
+    "weight": 15
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 173
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw35",
+  "chapter": "past_world",
+  "number": 203,
+  "name": "古代エジプト",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 173
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw36",
+  "chapter": "past_world",
+  "number": 204,
+  "name": "マウレタニア",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 174
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw37",
+  "chapter": "past_world",
+  "number": 205,
+  "name": "ヌミディア",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 174
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw38",
+  "chapter": "past_world",
+  "number": 206,
+  "name": "カルタゴ",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 175
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw39",
+  "chapter": "past_world",
+  "number": 207,
+  "name": "テクルール",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 175
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw40",
+  "chapter": "past_world",
+  "number": 208,
+  "name": "アシャンティ",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 175
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw41",
+  "chapter": "past_world",
+  "number": 209,
+  "name": "ベニン王国",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 176
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw42",
+  "chapter": "past_world",
+  "number": 210,
+  "name": "カネム",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 176
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw43",
+  "chapter": "past_world",
+  "number": 211,
+  "name": "アクスム",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 177
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw44",
+  "chapter": "past_world",
+  "number": 212,
+  "name": "スワヒリ",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 177
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw45",
+  "chapter": "past_world",
+  "number": 213,
+  "name": "キルワ",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 177
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw46",
+  "chapter": "past_world",
+  "number": 214,
+  "name": "メリナ王国",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 178
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw47",
+  "chapter": "past_world",
+  "number": 215,
+  "name": "ケープ植民地",
+  "background": {
+   "sky": [
+    "#ffb05c",
+    "#ffe7b0"
+   ],
+   "ground": "#d9a95a",
+   "deco": "desert",
+   "fx": "sand"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 10
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 30
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 178
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw48",
+  "chapter": "past_world",
+  "number": 216,
+  "name": "ヌーベルフランス",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 179
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw49",
+  "chapter": "past_world",
+  "number": 217,
+  "name": "開拓時代",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 179
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw50",
+  "chapter": "past_world",
+  "number": 218,
+  "name": "アステカ",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 179
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw51",
+  "chapter": "past_world",
+  "number": 219,
+  "name": "マヤ",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 180
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw52",
+  "chapter": "past_world",
+  "number": 220,
+  "name": "タイノ",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 180
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw53",
+  "chapter": "past_world",
+  "number": 221,
+  "name": "ポートロイヤル",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 181
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw54",
+  "chapter": "past_world",
+  "number": 222,
+  "name": "ダリエン",
+  "background": {
+   "sky": [
+    "#6ec6ff",
+    "#dff4ff"
+   ],
+   "ground": "#8fae62",
+   "deco": "mountain",
+   "fx": "leaf"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 35
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 20
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 15
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 181
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw55",
+  "chapter": "past_world",
+  "number": 223,
+  "name": "ムイスカ",
+  "background": {
+   "sky": [
+    "#63d0a8",
+    "#e2ffe9"
+   ],
+   "ground": "#3f8f4f",
+   "deco": "forest",
+   "fx": "rain"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 35
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 181
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw56",
+  "chapter": "past_world",
+  "number": 224,
+  "name": "キトゥ",
+  "background": {
+   "sky": [
+    "#63d0a8",
+    "#e2ffe9"
+   ],
+   "ground": "#3f8f4f",
+   "deco": "forest",
+   "fx": "rain"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 35
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 182
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw57",
+  "chapter": "past_world",
+  "number": 225,
+  "name": "インカ帝国",
+  "background": {
+   "sky": [
+    "#63d0a8",
+    "#e2ffe9"
+   ],
+   "ground": "#3f8f4f",
+   "deco": "forest",
+   "fx": "rain"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 35
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 182
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw58",
+  "chapter": "past_world",
+  "number": 226,
+  "name": "ピンドラマ",
+  "background": {
+   "sky": [
+    "#63d0a8",
+    "#e2ffe9"
+   ],
+   "ground": "#3f8f4f",
+   "deco": "forest",
+   "fx": "rain"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 35
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 183
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw59",
+  "chapter": "past_world",
+  "number": 227,
+  "name": "アラウカニア",
+  "background": {
+   "sky": [
+    "#63d0a8",
+    "#e2ffe9"
+   ],
+   "ground": "#3f8f4f",
+   "deco": "forest",
+   "fx": "rain"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 35
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 183
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw60",
+  "chapter": "past_world",
+  "number": 228,
+  "name": "ラプラタ",
+  "background": {
+   "sky": [
+    "#63d0a8",
+    "#e2ffe9"
+   ],
+   "ground": "#3f8f4f",
+   "deco": "forest",
+   "fx": "rain"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 20
+   },
+   {
+    "id": "e3",
+    "weight": 35
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 5
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 183
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw61",
+  "chapter": "past_world",
+  "number": 229,
+  "name": "南方大陸",
+  "background": {
+   "sky": [
+    "#59c4ff",
+    "#d9fbff"
+   ],
+   "ground": "#d8c27a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 35
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 184
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw62",
+  "chapter": "past_world",
+  "number": 230,
+  "name": "アオテアロア",
+  "background": {
+   "sky": [
+    "#59c4ff",
+    "#d9fbff"
+   ],
+   "ground": "#d8c27a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 35
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 184
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw63",
+  "chapter": "past_world",
+  "number": 231,
+  "name": "ヴィティ",
+  "background": {
+   "sky": [
+    "#59c4ff",
+    "#d9fbff"
+   ],
+   "ground": "#d8c27a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 35
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 185
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past"
+ },
+ {
+  "id": "pw64",
+  "chapter": "past_world",
+  "number": 232,
+  "name": "古代ニューギニア",
+  "background": {
+   "sky": [
+    "#59c4ff",
+    "#d9fbff"
+   ],
+   "ground": "#d8c27a",
+   "deco": "sea",
+   "fx": "bubble"
+  },
+  "enemies": [
+   {
+    "id": "e1",
+    "weight": 30
+   },
+   {
+    "id": "e2",
+    "weight": 35
+   },
+   {
+    "id": "e3",
+    "weight": 15
+   },
+   {
+    "id": "e4",
+    "weight": 10
+   },
+   {
+    "id": "e5",
+    "weight": 10
+   }
+  ],
+  "enemyLevel": {
+   "mode": "fixed",
+   "value": 185
+  },
+  "castleHp": null,
+  "reward": {
+   "xp": null
+  },
+  "unlock": {
+   "type": "previous"
+  },
+  "published": true,
+  "era": "past",
+  "boss": "b5"
+ }
+]
