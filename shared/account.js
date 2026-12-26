@@ -14,7 +14,7 @@ export function newSave(content, playerId) {
   const eco = content.gacha.economy;
   const save = {
     version: SAVE_VERSION, playerId, tier: 1, xp: eco.startXp, cans: eco.startCans,
-    chars: {}, castleLevel: 1, formation: [], unlocked: [], cleared: [], gachaHistory: [],
+    chars: {}, castleLevel: 1, chooruLevel: 1, formation: [], unlocked: [], cleared: [], gachaHistory: [],
     settings: { reduceFx: false },
   };
   for (const id of eco.starters) if (content.characters.some(c => c.id === id)) {
@@ -71,6 +71,8 @@ export const enemyLevelFor = (save, stage) => {
   return cfg.mode === 'fixed' ? cfg.value : auto + (cfg.mode === 'bonus' ? cfg.value : 0);
 };
 
+export const castleSide = save => ({ castleHp: R.castleHp(save.castleLevel), regen: R.chooruSpeed(save.chooruLevel || 1) });
+
 export function stageSetup(save, content, stageId, seed) {
   const stage = orderedStages(content).find(s => s.id === stageId) || fail('ステージが見つかりません');
   if (!save.unlocked.includes(stageId)) fail('このステージは未解放です');
@@ -92,7 +94,7 @@ export function stageSetup(save, content, stageId, seed) {
   if (!pool.length) fail('このステージの敵データが不正です');
   return {
     seed, mode: 'stage', stageId, enemyLevel: level,
-    sides: [{ castleHp: stage.castleHp ?? R.enemyCastleHp(stage.number), deck: [] }, { castleHp: R.castleHp(save.castleLevel), deck }],
+    sides: [{ castleHp: stage.castleHp ?? R.enemyCastleHp(stage.number), deck: [] }, { ...castleSide(save), deck }],
     spawner: { interval: stage.spawnInterval ?? 3, pool, ...(boss && { boss }) },
   };
 }
@@ -106,7 +108,7 @@ export function finishStage(save, content, setup, commands, endTick) {
   const first = !save.cleared.includes(stage.id);
   const xp = stage.reward?.xp ?? stage.number * 1000;
   const eco = content.gacha.economy;
-  const cans = first ? eco.firstClearCans : eco.replayClearCans;
+  const cans = first ? stage.reward?.cans ?? eco.firstClearCans : eco.replayClearCans;
   save.xp += xp; save.cans += cans; save.tier += 1;
   if (first) save.cleared.push(stage.id);
   refreshUnlocks(save, content);
@@ -171,13 +173,14 @@ export function pullGacha(save, content, type, count, rand = Math.random, now = 
 }
 
 export function levelUp(save, content, target) {
-  const obj = target === 'castle' ? null : (owns(save, target) ? save.chars[target] : fail('未所持のキャラクターです'));
-  const lv = obj ? obj.level : save.castleLevel;
-  if (lv >= R.MAX_LEVEL) fail('最大レベルです');
-  const cost = R.xpToNext(lv);
+  const key = target === 'castle' ? 'castleLevel' : target === 'chooru' ? 'chooruLevel' : null;
+  const obj = key ? null : (owns(save, target) ? save.chars[target] : fail('未所持のキャラクターです'));
+  const lv = obj ? obj.level : save[key] || 1;
+  if (lv >= (obj ? R.MAX_LEVEL : R.CASTLE_MAX)) fail('最大レベルです');
+  const cost = obj ? R.xpToNext(lv) : R.castleXp(lv);
   if (save.xp < cost) fail('XPが足りません');
   save.xp -= cost;
-  if (obj) obj.level++; else save.castleLevel++;
+  if (obj) obj.level++; else save[key] = lv + 1;
   return { level: lv + 1, evolved: !!obj && lv + 1 === R.EVOLVE_LEVEL };
 }
 

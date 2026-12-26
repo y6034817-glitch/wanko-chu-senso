@@ -1,6 +1,7 @@
 import * as R from '../shared/rules.js';
 import * as A from '../shared/account.js';
 import { createBattle, command, step, snapshot } from '../shared/battle.js';
+import { SUPER_PARTS, SUPER_CHAPTERS, superPartOf } from '../shared/chapters.js';
 import { loadContent, onlineBackend, offlineBackend, store } from './backend.js';
 import { createCloud, cloudBackend } from './cloud.js';
 import { icon } from './sprite.js';
@@ -242,7 +243,7 @@ function main() {
       tile('form', 'キャラ編成', `${S().formation.length}体`, () => show(() => formation('edit')), 't-green'),
       tile('grow', 'キャラ育成', `所持 ${Object.keys(S().chars).length}体`, () => show(() => formation('grow')), 't-teal'),
       tile('gacha', 'ガチャ', 'わんこ缶で引く', () => show(gacha), 't-pink'),
-      tile('castle', '城の育成', `Lv.${S().castleLevel}`, castleModal, 't-brown'),
+      tile('castle', '城の育成', `体力Lv.${S().castleLevel} / 速度Lv.${S().chooruLevel || 1}`, castleModal, 't-brown'),
       tile('shop', 'XP購入', '缶をXPに', xpShop, 't-purple'),
       tile('gear', '設定', '音・演出・保存先', settings, 't-gray')),
     h('.card', { onclick: news }, h('h2', null, 'アップデート情報・お知らせ'),
@@ -273,13 +274,19 @@ function settings() {
     btn('閉じる', close));
 }
 function castleModal() {
-  const lv = S().castleLevel, max = lv >= R.MAX_LEVEL;
-  modal(h('h2', null, `城の育成 Lv.${lv}`),
-    h('p', null, `城HP ${fmt(R.castleHp(lv))}${max ? '(最大)' : ` → ${fmt(R.castleHp(lv + 1))}`}`),
-    h('p', null, max ? '' : `必要XP ${fmt(R.xpToNext(lv))} / 所持 ${fmt(S().xp)}`),
-    h('.row', null, btn('レベルアップ', async () => {
-      if (await act('levelUp', { target: 'castle' })) { show(main); castleModal(); toast('城がレベルアップ!'); }
-    }, 'main', max || S().xp < R.xpToNext(lv)), btn('閉じる', close)));
+  const part = (target, title, lv, value, note) => {
+    const max = lv >= R.CASTLE_MAX;
+    return h('.card', null, h('b', null, `${title} Lv.${lv}`),
+      h('p', null, `${value(lv)}${max ? '(最大)' : ` → ${value(lv + 1)}`}`),
+      h('p', null, h('small', null, max ? note : `必要XP ${fmt(R.castleXp(lv))}`)),
+      btn('レベルアップ', async () => {
+        if (await act('levelUp', { target })) { show(main); castleModal(); toast(`${title}がレベルアップ!`); }
+      }, 'main', max || S().xp < R.castleXp(lv)));
+  };
+  modal(h('h2', null, '城の育成'), h('p', null, `所持XP ${fmt(S().xp)}`),
+    part('castle', '城の体力', S().castleLevel, lv => `城HP ${fmt(R.castleHp(lv))}`, ''),
+    part('chooru', 'ちゅ～～る速度', S().chooruLevel || 1, lv => `速度 ${R.chooruSpeed(lv)}`, ''),
+    btn('閉じる', close));
 }
 function xpShop() {
   const input = h('input', { type: 'number', min: 10, step: 10, value: 10, style: 'font-size:18px;width:110px;padding:6px' });
@@ -293,8 +300,9 @@ function xpShop() {
 }
 
 // ---------- 選択画面 ----------
-const CHAPTERS = { japan: '日本編', world: '世界編', space: '宇宙編', past_japan: '過去・日本編', past_world: '過去・世界編' };
-const PARTS = [['第1章 現在編', c => !c.startsWith('past_')], ['第2章 過去章', c => c.startsWith('past_')]];
+const CHAPTERS = { japan: '日本編', world: '世界編', space: '宇宙編', past_japan: '過去・日本編', past_world: '過去・世界編', ...SUPER_CHAPTERS };
+const PARTS = [['第1章 現在編', c => !c.startsWith('past_') && !superPartOf(c)], ['第2章 過去章', c => c.startsWith('past_')],
+  ...SUPER_PARTS.map(p => [p.name, c => superPartOf(c) === p.id])];
 function stageSelect(chapter) {
   const all = A.orderedStages(C);
   const open = new Set(S().unlocked), cleared = new Set(S().cleared);
@@ -305,7 +313,8 @@ function stageSelect(chapter) {
       const first = chapters.find(c => has(c) && all.some(s => s.chapter === c && open.has(s.id)));
       return chapters.some(has) && btn(label, () => stageSelect(first), has(chapter) ? 'sel' : '', !first);
     })),
-    h('p', null, h('small', null, all.some(s => s.chapter.startsWith('past_') && open.has(s.id)) ? '' : '第2章は、現在編をすべてクリアすると開きます')),
+    h('p', null, h('small', null, !all.some(s => s.chapter.startsWith('past_') && open.has(s.id)) ? '第2章は、現在編をすべてクリアすると開きます'
+      : all.some(s => superPartOf(s.chapter)) && !all.some(s => superPartOf(s.chapter) && open.has(s.id)) ? '超章は、過去章をすべてクリアすると開きます' : '')),
     h('.row', null, ...chapters.filter(PARTS.find(([, has]) => has(chapter))[1]).map(c => btn(CHAPTERS[c] || c, () => stageSelect(c), c === chapter ? 'sel' : '', !all.some(s => s.chapter === c && open.has(s.id))))),
     h('p', null, `敵レベル Lv.${A.enemyLevelFor(S(), all.find(s => s.chapter === chapter && !cleared.has(s.id)) || all.findLast(s => s.chapter === chapter))}`),
     h('.stages', null, ...all.filter(s => s.chapter === chapter).map(s => {

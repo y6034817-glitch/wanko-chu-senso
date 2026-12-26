@@ -11,7 +11,7 @@ export function createBattle(setup) {
   const b = {
     setup, rng: setup.seed >>> 0, tick: 0, nextUid: 1, units: [], events: [], result: null,
     sides: setup.sides.map(s => ({
-      castleHp: s.castleHp, castleMax: s.castleHp, chooru: R.CHOORU_START, level: 0,
+      castleHp: s.castleHp, castleMax: s.castleHp, chooru: R.CHOORU_START, level: 0, regen: (s.regen ?? 100) / 100,
       ready: s.deck.map(() => 0),
     })),
     spawnWait: setup.spawner ? Math.round(setup.spawner.interval * T) : 0,
@@ -75,7 +75,7 @@ export function step(b) {
   b.tick++;
   for (const s of b.sides) {
     const max = R.CHOORU[s.level].max;
-    s.chooru = Math.min(max, s.chooru + max * R.CHOORU_REGEN / T);
+    s.chooru = Math.min(max, s.chooru + max * R.CHOORU_REGEN * s.regen / T);
   }
   const sp = b.setup.spawner;
   if (sp && --b.spawnWait <= 0 && countSide(b, 0) < R.UNIT_CAP) {

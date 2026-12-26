@@ -1,3 +1,4 @@
+import { SUPER_CHAPTERS } from '/shared/chapters.js';
 import * as R from '/shared/rules.js';
 import { icon } from '/game/js/sprite.js';
 
@@ -205,7 +206,7 @@ function unitTab(kind) {
 }
 
 // ---------- ステージ ----------
-const CHAPTERS = [['japan', '日本編'], ['world', '世界編'], ['space', '宇宙編'], ['past_japan', '過去・日本編'], ['past_world', '過去・世界編']];
+const CHAPTERS = [['japan', '日本編'], ['world', '世界編'], ['space', '宇宙編'], ['past_japan', '過去・日本編'], ['past_world', '過去・世界編'], ...Object.entries(SUPER_CHAPTERS).map(([k, v]) => [k, `超・${v}`])];
 const DECOS = ['mountain', 'city', 'sea', 'temple', 'forest', 'desert', 'space'].map(v => [v, v]);
 const FX = ['', 'leaf', 'sakura', 'snow', 'rain', 'sand', 'bubble', 'star'].map(v => [v, v || 'なし']);
 let chapterFilter = 'japan';

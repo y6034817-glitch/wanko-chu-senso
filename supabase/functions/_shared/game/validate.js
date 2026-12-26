@@ -42,6 +42,7 @@ export function validateContent(c) {
     if (!Array.isArray(s.enemies) || !s.enemies.some(e => e.weight > 0 && c.enemies.some(x => x.id === e.id))) err.push(`${at} 敵構成が不正`);
     if (s.boss && !c.enemies.some(x => x.id === s.boss)) err.push(`${at} ボスが不正`);
     if (s.castleHp != null && !num(s.castleHp, 1)) err.push(`${at} 敵城HPが不正`);
+    if (s.reward?.cans != null && !num(s.reward.cans)) err.push(`${at} 報酬の缶が不正`);
     if (s.reward?.xp != null && !num(s.reward.xp)) err.push(`${at} 報酬が不正`);
     if (s.enemyLevel && s.enemyLevel.mode !== 'auto' && !num(s.enemyLevel.value, s.enemyLevel.mode === 'fixed' ? 1 : 0)) err.push(`${at} 敵レベルが不正`);
   }

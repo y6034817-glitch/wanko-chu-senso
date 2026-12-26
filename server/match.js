@@ -2,7 +2,7 @@
 import crypto from 'node:crypto';
 import * as R from '../shared/rules.js';
 import { createBattle, command, step, snapshot } from '../shared/battle.js';
-import { deckOf } from '../shared/account.js';
+import { deckOf, castleSide } from '../shared/account.js';
 import { db, loadSave, storeSave, transaction, authenticate } from './db.js';
 import { getContent } from './content.js';
 
@@ -26,7 +26,7 @@ export function handleSocket(ws) {
       const save = loadSave(m.id, content);
       const deck = deckOf(save, content);
       if (!deck.length) { ws.send({ type: 'error', message: '編成が空です' }); return ws.close(); }
-      player = { ws, id: m.id, deck, castle: R.castleHp(save.castleLevel), tier: save.tier, name: save.name, match: null, side: 0 };
+      player = { ws, id: m.id, deck, castle: castleSide(save), tier: save.tier, name: save.name, match: null, side: 0 };
       active.set(m.id, ws);
       if (waiting) { const other = waiting; waiting = null; startMatch(other, player); }
       else { waiting = player; ws.send({ type: 'waiting' }); }
@@ -55,7 +55,7 @@ export function handleSocket(ws) {
 
 function startMatch(a, b) {
   const players = [a, b];
-  const setup = { seed: crypto.randomBytes(4).readUInt32BE(), mode: 'pvp', sides: players.map(p => ({ castleHp: p.castle, deck: p.deck })) };
+  const setup = { seed: crypto.randomBytes(4).readUInt32BE(), mode: 'pvp', sides: players.map(p => ({ ...p.castle, deck: p.deck })) };
   const match = { id: crypto.randomUUID(), players, phase: 'prep', battle: createBattle(setup), events: [] };
   players.forEach((p, side) => {
     p.match = match; p.side = side;

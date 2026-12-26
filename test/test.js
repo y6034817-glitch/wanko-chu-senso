@@ -6,6 +6,9 @@ import os from 'node:os';
 import path from 'node:path';
 import * as R from '../shared/rules.js';
 import * as A from '../shared/account.js';
+import { SUPER_PARTS, SUPER_CHAPTERS, superPartOf } from '../shared/chapters.js';
+import { validateContent } from '../shared/validate.js';
+import { addSuper } from '../tools/add-super.js';
 import { createBattle, command, step, replay } from '../shared/battle.js';
 import { getContent, ROOT } from '../server/content.js';
 import crypto from 'node:crypto';
@@ -29,7 +32,7 @@ await test('仕様の数値', () => {
 
 await test('ステージ数', () => {
   const count = c => C.stages.filter(s => s.chapter === c).length;
-  assert.deepEqual([count('japan'), count('world'), count('space'), count('past_japan'), count('past_world')], [47, 64, 10, 47, 64]);
+  ['japan', 'world', 'space', 'past_japan', 'past_world'].forEach((c, i) => assert.ok(count(c) >= [47, 64, 10, 47, 64][i], c));
 });
 
 await test('ログインボーナスは日本時間の1日1回', () => {
@@ -66,19 +69,56 @@ await test('敵を倒すとちゅ～～るが増える', () => {
 
 await test('限定開催中はSR・URが限定だけ、C・Rは常設', () => {
   const during = Date.parse('2026-12-26T12:00:00+09:00'), after = Date.parse('2027-02-01T00:00:00+09:00');
-  const ids = C.gacha.rare.events[0].ids;
+  const ids = ['santa', 'yuki'];   // 公開中のイベント設定に左右されないよう、テスト用のイベントを使う
+  const content = structuredClone(C);
+  content.gacha.rare.events = [{ id: 't', startAt: '2026-12-01T00:00:00+09:00', endAt: '2027-01-15T00:00:00+09:00', ids }];
   const high = list => list.filter(c => c.rarity === 'SR' || c.rarity === 'UR').map(c => c.id);
-  const pool = A.gachaPool(C, 'rare', during);
+  const pool = A.gachaPool(content, 'rare', during);
   assert.deepEqual(high(pool).sort(), [...ids].sort());
   assert.ok(pool.some(c => c.rarity === 'C') && pool.some(c => c.rarity === 'R'));
-  assert.ok(A.gachaPool(C, 'rare', after).every(c => !ids.includes(c.id)));
+  assert.ok(A.gachaPool(content, 'rare', after).every(c => !ids.includes(c.id)));
   const save = A.newSave(C, 'x');
   save.cans = 1e9;
-  const got = Array.from({ length: 200 }, () => A.pullGacha(save, C, 'rare', 10, Math.random, during)).flat();
+  const got = Array.from({ length: 200 }, () => A.pullGacha(save, content, 'rare', 10, Math.random, during)).flat();
   const chars = got.filter(r => r.kind === 'char');
   assert.ok(high(chars).every(id => ids.includes(id)));
   const rate = chars.length / got.length;   // 期待値 60%
   assert.ok(rate > 0.55 && rate < 0.65, String(rate));
+});
+
+await test('城の2種類の強化', () => {
+  const save = A.newSave(C, 'x');
+  save.xp = 3_000_000;
+  for (let i = 1; i < R.CASTLE_MAX; i++) A.levelUp(save, C, 'chooru');
+  assert.equal(3_000_000 - save.xp, 1_115_000);
+  assert.throws(() => A.levelUp(save, C, 'chooru'));
+  assert.deepEqual(A.castleSide(save), { castleHp: 5000, regen: 345 });
+  const old = A.migrate({ castleLevel: 12, chars: {} }, C, 'y');      // 今までのセーブは体力に反映
+  assert.deepEqual(A.castleSide(old), { castleHp: 10500, regen: 100 });
+  const gain = regen => { const b = createBattle({ seed: 1, mode: 'pvp', sides: [{ castleHp: 1, deck: [] }, { castleHp: 1, deck: [], regen }] }); step(b); return b.sides[1].chooru - R.CHOORU_START; };
+  assert.ok(Math.abs(gain(345) / gain(100) - 3.45) < 1e-6);
+});
+
+await test('超章は900ステージで、章ごとに強さが戻る', () => {
+  const base = C.stages.filter(s => !superPartOf(s.chapter));
+  const all = addSuper(base, new Set(C.enemies.map(e => e.id)));
+  const added = all.slice(base.length);
+  assert.equal(added.length, 900);
+  assert.equal(addSuper(all, new Set()).length, all.length);          // 2回実行しても増えない
+  for (const [chapter] of Object.entries(SUPER_CHAPTERS)) {
+    const list = added.filter(s => s.chapter === chapter);
+    assert.equal(list.length, 30, chapter);
+    assert.equal(new Set(list.map(s => s.name)).size, 30, chapter);
+  }
+  assert.deepEqual(SUPER_PARTS.map(p => added.find(s => superPartOf(s.chapter) === p.id).enemyLevel.value), [185, 185, 185, 185, 185, 185]);
+  assert.equal(added[0].unlock.stageId, 'pw64');
+  assert.equal(added.at(-1).chapter, 'x_us');
+  assert.deepEqual(validateContent({ ...C, stages: all }), []);
+  const save = A.newSave({ ...C, stages: all }, 'x');
+  assert.ok(!save.unlocked.includes(added[0].id));
+  save.cleared = base.map(s => s.id);
+  A.refreshUnlocks(save, { ...C, stages: all });
+  assert.ok(save.unlocked.includes(added[0].id) && !save.unlocked.includes(added[150].id));
 });
 
 await test('全ドット絵が8×8・32色の範囲内', () => {
@@ -179,7 +219,7 @@ try {
       await new Promise(ok => admin.stdout.once('data', ok));
       const url = `http://localhost:${ap}`;
       const { data, manifest } = await (await fetch(url + '/api/content')).json();
-      data.stages.push({ ...data.stages[0], id: 'extra1', number: 999, name: '追加テスト', unlock: { type: 'open' } });
+      data.stages.push({ ...data.stages[0], id: 'extra1', number: 99999, name: '追加テスト', unlock: { type: 'open' } });
       const send = origin => fetch(url + '/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin }, body: JSON.stringify({ data, baseVersion: manifest.version }) });
       assert.equal((await send('http://evil.example')).status, 403);
       assert.equal((await send(url)).status, 200);

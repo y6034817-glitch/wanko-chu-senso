@@ -28,6 +28,9 @@ export const STAGE_MAX_SECONDS = 1200;
 export const xpToNext = lv => (lv < 10 ? lv * 1000 : 11000 + (lv - 10) * 2000);
 export const attrMultiplier = (a, d) => (ADVANTAGE[a] === d ? 2 : 1);
 export const castleHp = lv => 5000 + 500 * (lv - 1);
+export const CASTLE_MAX = 50;                                   // 城HPと、ちゅ～～る速度それぞれの上限
+export const castleXp = lv => xpToNext(Math.min(lv, 19));       // Lv.20以降は必要XPを固定
+export const chooruSpeed = lv => 100 + 5 * (lv - 1);            // 100 が基本の速さ
 export const enemyCastleHp = x => 5000 + 100 * x;
 export const charStat = (base, lv) => base * (1 + 0.05 * (lv - 1)) * (lv >= EVOLVE_LEVEL ? 1.2 : 1);
 export const enemyStat = (base, lv) => base * (1 + 0.02 * (lv - 1));

@@ -199,7 +199,7 @@ export function createHandler(env, fetcher = fetch) {
       const { opponent } = await rpc('w_pair', { p_id: id });
       if (opponent) {
         const players = [await must(opponent, C), { save }];
-        const setup = { seed: seed(), mode: 'pvp', sides: players.map(p => ({ castleHp: R.castleHp(p.save.castleLevel), deck: A.deckOf(p.save, C) })) };
+        const setup = { seed: seed(), mode: 'pvp', sides: players.map(p => ({ ...A.castleSide(p.save), deck: A.deckOf(p.save, C) })) };
         const { id: matchId } = await rpc('w_create_match', { p_left: opponent, p_right: id, p_setup: setup, p_prep_ms: prepMs });
         if (matchId) return { result: await info(await rpc('w_get_match', { p_id: id, p_match: matchId }), id, C), save };
       }
