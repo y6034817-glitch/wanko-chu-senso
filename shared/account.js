@@ -121,14 +121,25 @@ function gainCharacter(save, id) {
   return { isNew: false, level: own.level, extra: own.extra, evolved: before < R.EVOLVE_LEVEL && isEvolved(own.level) };
 }
 
+const eventActive = (ev, now) => (!ev.startAt || now >= Date.parse(ev.startAt)) && (!ev.endAt || now <= Date.parse(ev.endAt));
+
+// レアガチャは期間限定の開催中、限定キャラがいるレアリティは限定だけにし、空くレアリティは常設で埋める
+export function limitedPool(content, type, now) {
+  if (type !== 'rare') return [];
+  const ids = new Set((content.gacha.rare.events || []).filter(ev => eventActive(ev, now)).flatMap(ev => ev.ids));
+  return published(content.characters).filter(c => ids.has(c.id));
+}
+
 export function gachaPool(content, type, now) {
   const g = content.gacha[type];
   const ids = new Set(g.pool);
   for (const ev of g.events || []) {
-    if ((!ev.startAt || now >= Date.parse(ev.startAt)) && (!ev.endAt || now <= Date.parse(ev.endAt))) ev.ids.forEach(i => ids.add(i));
+    if (eventActive(ev, now)) ev.ids.forEach(i => ids.add(i));
     else ev.ids.forEach(i => ids.delete(i));
   }
-  return published(content.characters).filter(c => ids.has(c.id));
+  const limited = limitedPool(content, type, now);
+  const taken = new Set(limited.map(c => c.rarity));
+  return published(content.characters).filter(c => ids.has(c.id) && (!taken.has(c.rarity) || limited.includes(c)));
 }
 
 export function pullGacha(save, content, type, count, rand = Math.random, now = Date.now()) {

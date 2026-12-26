@@ -49,7 +49,11 @@ export function createArena(canvas, { content, background, seed, mySide, reduceF
         push({ kind: 'text', x, y: y - size() / 2, text: String(ev.dmg), color: ev.weak ? '#ffd000' : '#fff', life: 0.7 });
         if (u) u.hurt = 0.2;
       }
-      if (ev.e === 'die') push({ kind: 'soul', x: px(ev.x), y: groundY() - size() / 2, life: 1.1 });
+      if (ev.e === 'die') {
+        push({ kind: 'soul', x: px(ev.x), y: groundY() - size() / 2, life: 1.1 });
+        // 自分が得たちゅ～～るだけ表示
+        if (ev.gain > 0 && flip(ev.side) === 0) push({ kind: 'text', x: px(ev.x), y: groundY() - size() * 1.6, text: `+${ev.gain}`, color: '#8ce99a', life: 0.9 });
+      }
       if (ev.e === 'castle') {
         const s = flip(ev.side);
         shake[s] = reduceFx ? 0 : 1;

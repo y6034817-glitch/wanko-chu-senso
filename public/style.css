@@ -122,3 +122,5 @@ table.ranking{width:100%;border-collapse:collapse}
 table.ranking td{padding:8px 4px;border-bottom:1px solid #0001}
 table.ranking td:last-child{text-align:right;white-space:nowrap}
 table.ranking tr.me{background:#fff3bf;font-weight:bold}
+table.stats{width:100%;border-collapse:collapse;margin:8px 0}
+table.stats td,table.stats th{padding:5px 4px;border-bottom:1px solid #0001;text-align:left}

@@ -360,26 +360,48 @@ function detail(c, mode, set) {
 }
 
 // ---------- ガチャ画面 ----------
+// 所持していなくても見られるステータス(Lv.1と最大Lv.の比較)
+function charInfo(c, back) {
+  const low = A.unitDef(c, 1), high = A.unitDef(c, R.MAX_LEVEL), own = S().chars[c.id];
+  const rows = [['レアリティ', c.rarity], ['属性', attrTag(c.attr)], ['所持', own ? `Lv.${own.level}` : 'まだ持っていない'],
+    ['出撃コスト', fmt(R.COST[c.rarity])], ['再出撃', `${R.RESPAWN[c.rarity]}秒`], ['移動速度', low.speed], ['攻撃クールタイム', `${low.cooldown}秒`],
+    ...R.ATTACK_TYPES.filter(t => low.probs[t] > 0).map(t => [R.ATTACK_NAMES[t], `範囲 ${low.ranges[t]}`])];
+  modal(h('h2', null, c.name), h('.row.center', null, icon(c), icon(c, 'base', true)), h('p', null, c.description || ''),
+    h('table.stats', null,
+      h('tr', null, h('th'), h('th', null, 'Lv.1'), h('th', null, `Lv.${R.MAX_LEVEL}(進化)`)),
+      ...[['HP', 'hp'], ['攻撃力', 'atk']].map(([k, f]) => h('tr', null, h('td', null, k), h('td', null, fmt(low[f])), h('td', null, fmt(high[f]))))),
+    h('table.stats', null, ...rows.map(([k, v]) => h('tr', null, h('td', null, k), h('td', null, v)))),
+    btn(back ? '← もどる' : '閉じる', back || close));
+}
 function gacha() {
   const banner = type => {
     const g = C.gacha[type];
     const now = Date.now();
     const events = (g.events || []).filter(e => (!e.startAt || Date.parse(e.startAt) <= now) && (!e.endAt || Date.parse(e.endAt) >= now));
+    const limited = A.limitedPool(C, type, now);
+    // 限定開催中の排出率(%)
+    const odds = () => {
+      const rows = R.RARITIES.filter(r => A.gachaPool(C, type, Date.now()).some(c => c.rarity === r)).map(r => [r, g.rates[r] * (1 - C.gacha.xpChance)]);
+      return [...rows, ['XP', 100 - rows.reduce((s, [, p]) => s + p, 0)]].map(([k, p]) => `${k} ${Math.round(p * 10) / 10}%`).join(' / ');
+    };
     const draw = async count => {
       const r = await act('gacha', { type, count });
       if (r) { show(gacha); gachaShow(r.results, { run: () => draw(count), can: () => S().cans >= g.cost * count }); }
     };
     const stars = A.gachaPool(C, type, now).filter(c => c.rarity === 'UR' || c.rarity === 'SR')
       .sort((a, b) => R.RARITIES.indexOf(b.rarity) - R.RARITIES.indexOf(a.rarity)).slice(0, 5);
-    return h(`.card.banner.${type}`, null, h('.ribbon', null, type === 'rare' ? '限定開催中!' : 'いつでも引ける'), h('h2', null, g.name),
-      h('.showcase', null, ...stars.map((c, i) => h(`span.r-${c.rarity}`, { style: `animation-delay:${i * 0.15}s` }, icon(c), h('small', null, c.rarity)))),
+    return h(`.card.banner.${type}`, null, h('.ribbon', null, limited.length ? '限定開催中!' : 'いつでも引ける'), h('h2', null, g.name),
+      h('.showcase', null, ...stars.map((c, i) => h(`span.r-${c.rarity}`, { style: `animation-delay:${i * 0.15}s`, onclick: () => charInfo(c) }, icon(c), h('small', null, c.rarity)))),
       events.map(e => h('p', null, `開催中: ${e.name}(${e.endAt ? new Date(e.endAt).toLocaleDateString('ja-JP') + 'まで' : ''})`)),
-      h('p', null, type === 'rare' ? '限定わんこに出会えるかも!' : 'わんこやXPが手に入る!'),
+      h('p', null, limited.length ? '開催中のSR・URは限定わんこだけ!' : 'わんこやXPが手に入る!'),
       h('.row', null, btn(`1回 ${g.cost}缶`, () => draw(1), 'main', S().cans < g.cost),
         btn(`10回 ${g.cost * 10}缶`, () => draw(10), 'blue', S().cans < g.cost * 10),
-        btn('排出一覧', () => modal(h('h2', null, g.name),
-          h('.grid', null, ...A.gachaPool(C, type, Date.now()).map(c => h(`.cell.card.r-${c.rarity}`, null, icon(c), c.name, h('small', null, c.rarity)))),
-          btn('閉じる', close)))));
+        btn('排出一覧', function list() {
+          modal(h('h2', null, g.name), h('p', null, 'キャラをタップするとステータスが見られます'), limited.length ? h('p', null, odds()) : '',
+            h('.grid', null, ...A.gachaPool(C, type, Date.now()).map(c => h(`button.cell.r-${c.rarity}`, { type: 'button', onclick: () => charInfo(c, list) },
+              icon(c), h('b', null, c.name), h('span', null, c.rarity)))),
+            btn('閉じる', close));
+        })));
   };
   app.append(...header('ガチャ'), banner('normal'), banner('rare'));
 }
@@ -390,7 +412,7 @@ function gachaShow(results, again) {
       const attrs = { style: `animation-delay:${i * 0.08}s` };
       return r.kind === 'xp'
         ? h('.cell.card.xp', attrs, h('b', null, 'XP'), fmt(r.xp))
-        : h(`.cell.card.r-${r.rarity}`, attrs, icon(char(r.id), 'base', r.level >= R.EVOLVE_LEVEL), h('b', null, char(r.id).name), h('span', null, r.rarity), h(r.isNew ? 'em.new' : 'span', null, label(r)));
+        : h(`.cell.card.r-${r.rarity}`, { ...attrs, onclick: () => charInfo(char(r.id), summary) }, icon(char(r.id), 'base', r.level >= R.EVOLVE_LEVEL), h('b', null, char(r.id).name), h('span', null, r.rarity), h(r.isNew ? 'em.new' : 'span', null, label(r)));
     })), h('.row.center', null, btn('OK', () => show(gacha), 'main'), again && btn('もう一回', again.run, 'blue', !again.can())));
   };
   if (S().settings.reduceFx) return summary();

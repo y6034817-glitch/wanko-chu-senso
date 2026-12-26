@@ -18,6 +18,8 @@ export const ADVANTAGE = { red: 'green', blue: 'red', yellow: 'blue', green: 'ye
 export const CHOORU = [{ max: 500, cost: 0 }, { max: 1000, cost: 500 }, { max: 2000, cost: 1000 }, { max: 4000, cost: 2000 }, { max: 5000, cost: 4000 }];
 export const CHOORU_REGEN = 0.05;      // 最大量に対する割合/秒
 export const CHOORU_START = 100;
+// 敵を倒したときに増えるちゅ～～る。対戦は倒した相手の出撃コストの2割
+export const KILL_BONUS = { stage: 50, boss: 1000, pvpRate: 0.2 };
 export const FORMATION_SIZE = 10;
 export const PVP_SECONDS = 300;
 export const PVP_PREP_SECONDS = 10;

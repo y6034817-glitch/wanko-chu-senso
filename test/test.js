@@ -50,6 +50,37 @@ await test('ランキングの同順位と表示項目', () => {
   assert.ok(!('id' in r.top[0]));
 });
 
+await test('敵を倒すとちゅ～～るが増える', () => {
+  const save = A.newSave(C, 'x');
+  const b = createBattle(A.stageSetup(save, C, A.orderedStages(C)[0].id, 1));
+  command(b, 1, { type: 'spawn', idx: 0 });
+  while (!b.units.some(u => u.side === 0)) step(b);
+  b.units.find(u => u.side === 0).hp = 0;
+  b.events.length = 0;
+  const before = b.sides[1].chooru;
+  step(b);
+  const die = b.events.find(e => e.e === 'die');
+  assert.equal(die.gain, R.KILL_BONUS.stage);
+  assert.ok(b.sides[1].chooru >= before + R.KILL_BONUS.stage);
+});
+
+await test('限定開催中はSR・URが限定だけ、C・Rは常設', () => {
+  const during = Date.parse('2026-12-26T12:00:00+09:00'), after = Date.parse('2027-02-01T00:00:00+09:00');
+  const ids = C.gacha.rare.events[0].ids;
+  const high = list => list.filter(c => c.rarity === 'SR' || c.rarity === 'UR').map(c => c.id);
+  const pool = A.gachaPool(C, 'rare', during);
+  assert.deepEqual(high(pool).sort(), [...ids].sort());
+  assert.ok(pool.some(c => c.rarity === 'C') && pool.some(c => c.rarity === 'R'));
+  assert.ok(A.gachaPool(C, 'rare', after).every(c => !ids.includes(c.id)));
+  const save = A.newSave(C, 'x');
+  save.cans = 1e9;
+  const got = Array.from({ length: 200 }, () => A.pullGacha(save, C, 'rare', 10, Math.random, during)).flat();
+  const chars = got.filter(r => r.kind === 'char');
+  assert.ok(high(chars).every(id => ids.includes(id)));
+  const rate = chars.length / got.length;   // 期待値 60%
+  assert.ok(rate > 0.55 && rate < 0.65, String(rate));
+});
+
 await test('全ドット絵が8×8・32色の範囲内', () => {
   for (const u of [...C.characters, ...C.enemies]) for (const s of ['base', ...R.ATTACK_TYPES]) {
     const px = Object.entries(u.images[s]);

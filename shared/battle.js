@@ -154,7 +154,12 @@ export function step(b) {
   }
   b.units = b.units.filter(u => {
     if (u.hp > 0) return true;
-    b.events.push({ e: 'die', uid: u.uid, x: u.x, side: u.side });
+    const s = b.sides[1 - u.side];
+    const bonus = b.setup.mode === 'pvp' ? R.COST[u.def.rarity] * R.KILL_BONUS.pvpRate
+      : u.side !== 0 ? 0 : u.def.scale ? R.KILL_BONUS.boss : R.KILL_BONUS.stage;
+    const gain = Math.min(bonus, R.CHOORU[s.level].max - s.chooru);
+    s.chooru += gain;
+    b.events.push({ e: 'die', uid: u.uid, x: u.x, side: u.side, gain: Math.floor(gain) });
     return false;
   });
   b.sides.forEach((s, i) => { s.castleHp = Math.max(0, s.castleHp - castleDamage[i]); });
