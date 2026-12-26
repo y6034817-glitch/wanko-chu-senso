@@ -14,7 +14,7 @@ export function newSave(content, playerId) {
   const eco = content.gacha.economy;
   const save = {
     version: SAVE_VERSION, playerId, tier: 1, xp: eco.startXp, cans: eco.startCans,
-    chars: {}, castleLevel: 1, chooruLevel: 1, formation: [], unlocked: [], cleared: [], gachaHistory: [],
+    chars: {}, castleLevel: 1, chooruLevel: 1, walletLevel: 1, formation: [], unlocked: [], cleared: [], gachaHistory: [],
     settings: { reduceFx: false },
   };
   for (const id of eco.starters) if (content.characters.some(c => c.id === id)) {
@@ -71,7 +71,7 @@ export const enemyLevelFor = (save, stage) => {
   return cfg.mode === 'fixed' ? cfg.value : auto + (cfg.mode === 'bonus' ? cfg.value : 0);
 };
 
-export const castleSide = save => ({ castleHp: R.castleHp(save.castleLevel), regen: R.chooruSpeed(save.chooruLevel || 1) });
+export const castleSide = save => ({ castleHp: R.castleHp(save.castleLevel), regen: R.chooruSpeed(save.chooruLevel || 1), bonus: R.walletBonus(save.walletLevel || 1) });
 
 export function stageSetup(save, content, stageId, seed) {
   const stage = orderedStages(content).find(s => s.id === stageId) || fail('ステージが見つかりません');
@@ -173,10 +173,10 @@ export function pullGacha(save, content, type, count, rand = Math.random, now = 
 }
 
 export function levelUp(save, content, target) {
-  const key = target === 'castle' ? 'castleLevel' : target === 'chooru' ? 'chooruLevel' : null;
+  const key = target === 'castle' ? 'castleLevel' : target === 'chooru' ? 'chooruLevel' : target === 'wallet' ? 'walletLevel' : null;
   const obj = key ? null : (owns(save, target) ? save.chars[target] : fail('未所持のキャラクターです'));
   const lv = obj ? obj.level : save[key] || 1;
-  if (lv >= (obj ? R.MAX_LEVEL : R.CASTLE_MAX)) fail('最大レベルです');
+  if (lv >= (obj ? R.MAX_LEVEL : target === 'wallet' ? R.WALLET_MAX : R.CASTLE_MAX)) fail('最大レベルです');
   const cost = obj ? R.xpToNext(lv) : R.castleXp(lv);
   if (save.xp < cost) fail('XPが足りません');
   save.xp -= cost;
@@ -247,4 +247,23 @@ export function ranking(players, meId, kind) {
   const view = ({ id, ...p }) => p;
   const mine = list.find(p => p.id === meId);
   return { top: list.slice(0, 50).map(p => ({ ...view(p), me: p.id === meId })), me: mine ? view(mine) : null, total: list.length };
+}
+
+// 管理ページからの編集。指定された項目だけを変える。stage は「この番号までクリア済み」(報酬は配らない)
+export function adminEdit(save, content, { cans, xp, stage }) {
+  const whole = (v, name) => (Number.isInteger(v) && v >= 0 && v <= 1e9 ? v : fail(`${name}は0以上の整数で入力してください`));
+  if (cans !== undefined) save.cans = whole(cans, 'わんこ缶');
+  if (xp !== undefined) save.xp = whole(xp, 'XP');
+  if (stage !== undefined) {
+    whole(stage, 'ステージ番号');
+    save.cleared = orderedStages(content).filter(s => s.number <= stage).map(s => s.id);
+    save.unlocked = [];
+    refreshUnlocks(save, content);
+  }
+  return save;
+}
+// クリア済みの中でいちばん大きいステージ番号
+export function progressOf(save, content) {
+  const cleared = new Set(save.cleared);
+  return orderedStages(content).reduce((n, s) => (cleared.has(s.id) ? Math.max(n, s.number) : n), 0);
 }

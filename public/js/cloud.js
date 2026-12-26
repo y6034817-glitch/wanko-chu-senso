@@ -142,7 +142,7 @@ function matchSocket(cloud, api) {
       if (b.tick < 1) return;
       emit({ type: 'state', events: pending.splice(0), state: {
         tick: b.tick, result: b.result,
-        sides: b.sides.map(s => ({ castleHp: s.castleHp, castleMax: s.castleMax, chooru: Math.floor(s.chooru), level: s.level, ready: s.ready })),
+        sides: b.sides.map(s => ({ castleHp: s.castleHp, castleMax: s.castleMax, chooru: Math.floor(s.chooru), level: s.level, bonus: s.bonus, ready: s.ready })),
         units: b.units.map(u => ({ uid: u.uid, side: u.side, id: u.def.id, x: u.x, evolved: !!u.def.evolved, atk: u.atkT >= 0 ? u.atkType : null, atkT: u.atkT, moving: u.moving })),
       } });
     };

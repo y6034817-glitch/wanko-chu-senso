@@ -243,7 +243,7 @@ function main() {
       tile('form', 'キャラ編成', `${S().formation.length}体`, () => show(() => formation('edit')), 't-green'),
       tile('grow', 'キャラ育成', `所持 ${Object.keys(S().chars).length}体`, () => show(() => formation('grow')), 't-teal'),
       tile('gacha', 'ガチャ', 'わんこ缶で引く', () => show(gacha), 't-pink'),
-      tile('castle', '城の育成', `体力Lv.${S().castleLevel} / 速度Lv.${S().chooruLevel || 1}`, castleModal, 't-brown'),
+      tile('castle', '城の育成', `体力Lv.${S().castleLevel} / 速度Lv.${S().chooruLevel || 1} / 上限Lv.${S().walletLevel || 1}`, castleModal, 't-brown'),
       tile('shop', 'XP購入', '缶をXPに', xpShop, 't-purple'),
       tile('gear', '設定', '音・演出・保存先', settings, 't-gray')),
     h('.card', { onclick: news }, h('h2', null, 'アップデート情報・お知らせ'),
@@ -274,8 +274,8 @@ function settings() {
     btn('閉じる', close));
 }
 function castleModal() {
-  const part = (target, title, lv, value, note) => {
-    const max = lv >= R.CASTLE_MAX;
+  const part = (target, title, lv, value, note, cap = R.CASTLE_MAX) => {
+    const max = lv >= cap;
     return h('.card', null, h('b', null, `${title} Lv.${lv}`),
       h('p', null, `${value(lv)}${max ? '(最大)' : ` → ${value(lv + 1)}`}`),
       h('p', null, h('small', null, max ? note : `必要XP ${fmt(R.castleXp(lv))}`)),
@@ -286,6 +286,8 @@ function castleModal() {
   modal(h('h2', null, '城の育成'), h('p', null, `所持XP ${fmt(S().xp)}`),
     part('castle', '城の体力', S().castleLevel, lv => `城HP ${fmt(R.castleHp(lv))}`, ''),
     part('chooru', 'ちゅ～～る速度', S().chooruLevel || 1, lv => `速度 ${R.chooruSpeed(lv)}`, ''),
+    part('wallet', 'ちゅ～～る上限', S().walletLevel || 1, lv => `上限 ${fmt(R.chooruMax(R.CHOORU.length - 1, R.walletBonus(lv)))}`,
+      '戦闘中の上限アップを最大にすると使えます', R.WALLET_MAX),
     btn('閉じる', close));
 }
 function xpShop() {
@@ -487,7 +489,7 @@ function battleUI({ deck, past, background, seed, mySide, onCmd, onQuit, title, 
       left.textContent = `敵城 ${fmt(foe.castleHp)} / ${fmt(foe.castleMax)} HP`;
       mid.textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
       right.textContent = `味方 ${fmt(me.castleHp)} / ${fmt(me.castleMax)} HP`;
-      const max = R.CHOORU[me.level].max, next = R.CHOORU[me.level + 1];
+      const max = R.chooruMax(me.level, me.bonus), next = R.CHOORU[me.level + 1];
       chooruText.textContent = `ちゅ～～る ${fmt(me.chooru)} / ${fmt(max)}`;
       chooruBar.style.width = `${me.chooru / max * 100}%`;
       up.textContent = next ? `最大UP ${next.cost}` : '最大';
@@ -559,23 +561,31 @@ function pvpLobby() {
     be.online ? btn('対戦相手を探す', () => show(pvpMatch), 'blue') : h('p', null, '対戦するには設定からオンラインに切り替えてください。')));
 }
 function pvpMatch() {
-  const msg = h('.big', null, '接続中…');
-  app.append(h('.card', { style: 'text-align:center' }, msg, btn('キャンセル', () => show(pvpLobby))));
+  const msg = h('p.match-title', null, '接続中'), time = h('p.match-time', null, '0:00');
+  app.append(h('.card.matching', null, h('.match-ring'), msg, time,
+    h('p', null, h('small', null, `${S().name || 'わんこ'} ・ TIER ${S().tier}`)),
+    btn('キャンセル', () => show(pvpLobby))));
+  const started = Date.now();
+  const clock = setInterval(() => {
+    const sec = Math.floor((Date.now() - started) / 1000);
+    time.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  }, 500);
   const ws = be.openMatch();
   let ui, side, state, raf, timer, pinger, ended = false, menuOpen = false, lastRecv = Date.now(), ping = 0;
-  const stop = () => { ended = true; cancelAnimationFrame(raf); clearInterval(timer); clearInterval(pinger); ws.close(); };
+  const stop = () => { ended = true; cancelAnimationFrame(raf); clearInterval(clock); clearInterval(timer); clearInterval(pinger); ws.close(); };
   cleanup = stop;
   const lost = text => { if (ended) return; stop(); modal(h('h2', null, text), btn('もどる', () => { be.call('sync').catch(() => {}).then(() => show(pvpLobby)); }, 'main')); };
   ws.onclose = () => lost(ui ? '切断されました(敗北扱いになります)' : '接続が切れました');
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
     lastRecv = Date.now();
-    if (m.type === 'waiting') msg.textContent = '対戦相手を探しています…';
+    if (m.type === 'waiting') msg.textContent = '対戦相手を探しています';
     if (m.type === 'error') lost(m.message);
     if (m.type === 'cancelled') lost('相手が離脱したため試合は取り消されました');
     if (m.type === 'pong') ping = Date.now() - m.t;
     if (m.type === 'matched') {
       side = m.side;
+      clearInterval(clock);
       app.replaceChildren();
       ui = battleUI({
         deck: m.deck, mySide: side, title: `VS ${m.opponent.name || m.opponent.id}(TIER ${m.opponent.tier})`, delayed: be.cloud,
@@ -593,7 +603,17 @@ function pvpMatch() {
         },
       });
       let left = Math.round(m.prepSeconds);
-      const count = () => { if (left > 0 && !menuOpen) modal(h('h2', null, `対戦相手 ${m.opponent.name || ''} TIER ${m.opponent.tier}`), h('.big', null, `準備 ${left--}`)); };
+      // 両者を左右に並べて表示する。数字だけを書き換えて、画面が点滅しないようにする
+      const number = h('p.match-count');
+      const player = (label, name, tier) => h('.versus-side', null, h('small', null, label), h('b', null, name), h('span', null, `TIER ${tier}`));
+      const card = h('.versus', null, h('p.match-title', null, '対戦相手が見つかりました'),
+        h('.versus-row', null, player('あなた', S().name || 'わんこ', S().tier), h('em', null, 'VS'), player('相手', m.opponent.name || 'わんこ', m.opponent.tier)),
+        h('p', null, h('small', null, '開始まで')), number);
+      const count = () => {
+        if (left <= 0 || menuOpen) return;
+        number.textContent = String(left--);
+        if (!card.isConnected) modal(card);
+      };
       count(); timer = setInterval(count, 1000);
       pinger = setInterval(() => {
         ws.send(JSON.stringify({ type: 'ping', t: Date.now() }));

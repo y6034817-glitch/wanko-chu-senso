@@ -92,9 +92,9 @@ await test('城の2種類の強化', () => {
   for (let i = 1; i < R.CASTLE_MAX; i++) A.levelUp(save, C, 'chooru');
   assert.equal(3_000_000 - save.xp, 1_115_000);
   assert.throws(() => A.levelUp(save, C, 'chooru'));
-  assert.deepEqual(A.castleSide(save), { castleHp: 5000, regen: 345 });
+  assert.deepEqual(A.castleSide(save), { castleHp: 5000, regen: 345, bonus: 0 });
   const old = A.migrate({ castleLevel: 12, chars: {} }, C, 'y');      // 今までのセーブは体力に反映
-  assert.deepEqual(A.castleSide(old), { castleHp: 10500, regen: 100 });
+  assert.deepEqual(A.castleSide(old), { castleHp: 10500, regen: 100, bonus: 0 });
   const gain = regen => { const b = createBattle({ seed: 1, mode: 'pvp', sides: [{ castleHp: 1, deck: [] }, { castleHp: 1, deck: [], regen }] }); step(b); return b.sides[1].chooru - R.CHOORU_START; };
   assert.ok(Math.abs(gain(345) / gain(100) - 3.45) < 1e-6);
 });
@@ -119,6 +119,32 @@ await test('超章は900ステージで、章ごとに強さが戻る', () => {
   save.cleared = base.map(s => s.id);
   A.refreshUnlocks(save, { ...C, stages: all });
   assert.ok(save.unlocked.includes(added[0].id) && !save.unlocked.includes(added[150].id));
+});
+
+await test('ちゅ～～る上限の強化は、上限アップ最大のときだけ効く', () => {
+  const save = A.newSave(C, 'x');
+  save.xp = 100000;
+  for (let i = 1; i < R.WALLET_MAX; i++) A.levelUp(save, C, 'wallet');
+  assert.equal(100000 - save.xp, 45000);
+  assert.throws(() => A.levelUp(save, C, 'wallet'));
+  const bonus = A.castleSide(save).bonus, last = R.CHOORU.length - 1;
+  assert.deepEqual([R.chooruMax(0, bonus), R.chooruMax(last, bonus)], [500, 14000]);
+  const b = createBattle({ seed: 1, mode: 'pvp', sides: [{ castleHp: 1, deck: [] }, { castleHp: 1, deck: [], bonus }] });
+  b.sides.forEach(s => { s.level = last; s.chooru = 4999; });
+  step(b);
+  assert.equal(b.sides[0].chooru, 5000);
+  assert.ok(Math.abs(b.sides[1].chooru - (4999 + 5000 * R.CHOORU_REGEN / R.TICK_RATE)) < 1e-6);   // 回復の速さは同じ
+});
+
+await test('管理ページの編集は指定した項目だけを変える', () => {
+  const save = A.newSave(C, 'x');
+  const before = save.xp;
+  A.adminEdit(save, C, { cans: 5, stage: 3 });
+  assert.deepEqual([save.cans, save.xp, A.progressOf(save, C)], [5, before, 3]);
+  assert.ok(save.unlocked.includes(A.orderedStages(C)[3].id));
+  A.adminEdit(save, C, { stage: 0 });
+  assert.deepEqual([save.cleared.length, save.unlocked.length], [0, 1]);
+  assert.throws(() => A.adminEdit(save, C, { cans: -1 }));
 });
 
 await test('全ドット絵が8×8・32色の範囲内', () => {

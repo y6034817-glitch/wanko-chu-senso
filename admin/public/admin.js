@@ -68,7 +68,7 @@ function download(name, obj) {
   a.click(); URL.revokeObjectURL(a.href);
 }
 
-const TABS = { live: '配布・コード', updates: 'アップデート', characters: 'キャラクター', enemies: '敵', stages: 'ステージ', planets: '宇宙編管理', gacha: 'ガチャ', json: 'JSON' };
+const TABS = { live: '配布・コード', users: 'ユーザー', updates: 'アップデート', characters: 'キャラクター', enemies: '敵', stages: 'ステージ', planets: '宇宙編管理', gacha: 'ガチャ', json: 'JSON' };
 function render() {
   clearInterval(previewTimer);
   app.replaceChildren(h('h1', null, 'UPDATE MANAGER'), h('p', { style: 'text-align:center' }, `コンテンツ v${manifest.version}`),
@@ -79,7 +79,7 @@ function render() {
       toast(res.ok ? `公開しました (v${r.version})` : r.error);
     }, 'blue')),
     h('.row.center', null, ...Object.entries(TABS).map(([k, t]) => btn(t, () => { tab = k; draft = null; render(); }, k === tab ? 'sel' : ''))));
-  ({ live, updates, characters: () => unitTab('characters'), enemies: () => unitTab('enemies'), stages, planets, gacha, json })[tab]();
+  ({ live, users, updates, characters: () => unitTab('characters'), enemies: () => unitTab('enemies'), stages, planets, gacha, json })[tab]();
 }
 function listCard(items, label, onPick, onNew, extra) {
   return h('.card', null, h('.row', null, btn('+ 新規作成', onNew, 'main'), extra), h('.list', null, ...items.map(x => btn(label(x), () => onPick(x), draft?.id === x.id ? 'sel' : ''))));
@@ -333,6 +333,49 @@ function live() {
         btn('保存', async () => { if (await save('ログインボーナス', n => { n.gacha.economy = eco; })) render(); }, 'main'),
         h('p', null, '保存後、公開中のゲームへ反映するには「Supabaseへ公開」を押してください。')));
   }).catch(e => box.replaceChildren(h('p', null, e.message)));
+}
+
+// ---------- ユーザー編集 ----------
+let userQuery = '';
+function users() {
+  const list = h('div');
+  const call = async body => {
+    const res = await fetch('/api/live', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const r = await res.json();
+    if (!res.ok) throw new Error(r.error);
+    return r;
+  };
+  const card = p => {
+    const inputs = {};
+    const input = (key, label) => {
+      inputs[key] = h('input', { type: 'number', min: 0, step: 1, value: p[key] });
+      return h('label', null, `${label} `, inputs[key]);
+    };
+    return h('.card', null,
+      h('p', null, h('b', null, p.name), ` TIER ${p.tier} / 最終更新 ${new Date(p.updatedAt).toLocaleString('ja-JP')} / ID ${p.id.slice(0, 8)}`),
+      h('.form', null, input('cans', 'わんこ缶'), input('xp', 'XP'), input('stage', '何番のステージまでクリア')),
+      btn('変更を保存', async () => {
+        // 書き換えた項目だけを送る
+        const changes = {};
+        for (const k of ['cans', 'xp', 'stage']) if (inputs[k].value !== '' && Number(inputs[k].value) !== p[k]) changes[k] = Number(inputs[k].value);
+        if (!Object.keys(changes).length) return toast('変更がありません');
+        const names = { cans: 'わんこ缶', xp: 'XP', stage: 'クリア番号' };
+        if (!confirm(`${p.name} を変更しますか?\n${Object.entries(changes).map(([k, v]) => `${names[k]}: ${p[k]} → ${v}`).join('\n')}`)) return;
+        try { await call({ op: 'editPlayer', id: p.id, ...changes }); toast('保存しました(相手は再読み込みで反映)'); search(); } catch (e) { toast(e.message); }
+      }, 'main'));
+  };
+  const search = async () => {
+    list.replaceChildren(h('p', null, '読み込み中…'));
+    try {
+      const { players } = await call({ op: 'players', q: userQuery });
+      list.replaceChildren(...(players.length ? players.map(card) : [h('p', null, '該当するユーザーがいません')]));
+    } catch (e) { list.replaceChildren(h('p', null, e.message)); }
+  };
+  const q = h('input', { type: 'search', placeholder: '名前で検索', value: userQuery });
+  q.onkeydown = e => { if (e.key === 'Enter') { userQuery = q.value.trim(); search(); } };
+  app.append(h('.card', null, h('h2', null, 'ユーザー編集'), h('p', null, '最近遊んだ順に30人まで表示します。'),
+    h('.row', null, q, btn('検索', () => { userQuery = q.value.trim(); search(); }, 'blue'))), list);
+  search();
 }
 
 // ---------- JSON 書き出し/読み込み ----------

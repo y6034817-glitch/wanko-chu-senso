@@ -11,7 +11,7 @@ export function createBattle(setup) {
   const b = {
     setup, rng: setup.seed >>> 0, tick: 0, nextUid: 1, units: [], events: [], result: null,
     sides: setup.sides.map(s => ({
-      castleHp: s.castleHp, castleMax: s.castleHp, chooru: R.CHOORU_START, level: 0, regen: (s.regen ?? 100) / 100,
+      castleHp: s.castleHp, castleMax: s.castleHp, chooru: R.CHOORU_START, level: 0, regen: (s.regen ?? 100) / 100, bonus: s.bonus || 0,
       ready: s.deck.map(() => 0),
     })),
     spawnWait: setup.spawner ? Math.round(setup.spawner.interval * T) : 0,
@@ -74,8 +74,8 @@ export function step(b) {
   if (b.result !== null) return b;
   b.tick++;
   for (const s of b.sides) {
-    const max = R.CHOORU[s.level].max;
-    s.chooru = Math.min(max, s.chooru + max * R.CHOORU_REGEN * s.regen / T);
+    // 回復の速さは上乗せ分に左右されない
+    s.chooru = Math.min(R.chooruMax(s.level, s.bonus), s.chooru + R.CHOORU[s.level].max * R.CHOORU_REGEN * s.regen / T);
   }
   const sp = b.setup.spawner;
   if (sp && --b.spawnWait <= 0 && countSide(b, 0) < R.UNIT_CAP) {
@@ -157,7 +157,7 @@ export function step(b) {
     const s = b.sides[1 - u.side];
     const bonus = b.setup.mode === 'pvp' ? R.COST[u.def.rarity] * R.KILL_BONUS.pvpRate
       : u.side !== 0 ? 0 : u.def.scale ? R.KILL_BONUS.boss : R.KILL_BONUS.stage;
-    const gain = Math.min(bonus, R.CHOORU[s.level].max - s.chooru);
+    const gain = Math.min(bonus, R.chooruMax(s.level, s.bonus) - s.chooru);
     s.chooru += gain;
     b.events.push({ e: 'die', uid: u.uid, x: u.x, side: u.side, gain: Math.floor(gain) });
     return false;
@@ -179,7 +179,7 @@ export function step(b) {
 export function snapshot(b) {
   return {
     tick: b.tick, result: b.result,
-    sides: b.sides.map(s => ({ castleHp: s.castleHp, castleMax: s.castleMax, chooru: Math.floor(s.chooru), level: s.level, ready: s.ready })),
+    sides: b.sides.map(s => ({ castleHp: s.castleHp, castleMax: s.castleMax, chooru: Math.floor(s.chooru), level: s.level, bonus: s.bonus, ready: s.ready })),
     units: b.units.map(u => ({
       uid: u.uid, side: u.side, id: u.def.id, x: Math.round(u.x * 100) / 100, evolved: !!u.def.evolved,
       ...(u.def.scale && { scale: u.def.scale, hpRate: Math.max(0, u.hp / u.def.hp) }),

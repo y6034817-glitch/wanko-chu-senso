@@ -16,6 +16,10 @@ export const ATTRS = ['red', 'blue', 'yellow', 'green', 'none'];
 export const ATTR_NAMES = { red: '赤', blue: '青', yellow: '黄', green: '緑', none: '無' };
 export const ADVANTAGE = { red: 'green', blue: 'red', yellow: 'blue', green: 'yellow' };
 export const CHOORU = [{ max: 500, cost: 0 }, { max: 1000, cost: 500 }, { max: 2000, cost: 1000 }, { max: 4000, cost: 2000 }, { max: 5000, cost: 4000 }];
+// 城強化の「ちゅ～～る上限」。戦闘中の上限アップが最大のときだけ上乗せする
+export const WALLET_MAX = 10;
+export const walletBonus = lv => 1000 * (lv - 1);
+export const chooruMax = (level, bonus = 0) => CHOORU[level].max + (level === CHOORU.length - 1 ? bonus : 0);
 export const CHOORU_REGEN = 0.05;      // 最大量に対する割合/秒
 export const CHOORU_START = 100;
 // 敵を倒したときに増えるちゅ～～る。対戦は倒した相手の出撃コストの2割
