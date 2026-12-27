@@ -6,3 +6,7 @@ enable_anonymous_sign_ins = true
 [functions.game]
 # publishableキー方式のため、JWTの確認は関数内で行う
 verify_jwt = false
+
+[functions.admin]
+# 認証は管理パスワードで関数内で行う
+verify_jwt = false

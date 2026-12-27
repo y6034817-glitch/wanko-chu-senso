@@ -198,6 +198,7 @@ async function reading(mode = store.get('wanko.mode') || 'online') {
     const cloud = mode === 'online' && config.supabaseUrl && config.supabaseKey ? createCloud(config) : null;
     info = await loadContent((done, total) => screen.update('data', done / total, 'ゲームデータを読み込み中…'), cloud);
     C = info.data;
+    if (cloud) C.updates = [...C.updates, ...await loadNotices(config)].sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt));
     screen.update('data', 1, 'セーブデータを読み込み中…');
     if (cloud) be = await cloudBackend(cloud, askProfile);
     else if (mode === 'online') {
@@ -228,6 +229,18 @@ async function reading(mode = store.get('wanko.mode') || 'online') {
   }
 }
 
+// スマホ管理で書いたお知らせ。読めなくてもゲームは始められるようにする
+async function loadNotices({ supabaseUrl, supabaseKey }) {
+  try {
+    const res = await fetch(`${supabaseUrl.replace(/\/$/, '')}/rest/v1/notices?select=title,notice,changes,created_at&published=eq.true`, {
+      headers: { apikey: supabaseKey, ...(supabaseKey.startsWith('eyJ') && { Authorization: `Bearer ${supabaseKey}` }) }, signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return [];
+    return (await res.json()).map(n => ({ name: n.title, notice: n.notice, changes: n.changes, startAt: n.created_at, endAt: null, published: true }));
+  } catch { return []; }
+}
+const updateTitle = u => (u.version ? `v${u.version} ${u.name}` : u.name);
+
 // ---------- メイン画面 ----------
 const visibleUpdates = () => C.updates.filter(u => u.published && (!u.endAt || Date.parse(u.endAt) >= Date.now()));
 function main() {
@@ -247,14 +260,14 @@ function main() {
       tile('shop', 'XP購入', '缶をXPに', xpShop, 't-purple'),
       tile('gear', '設定', '音・演出・保存先', settings, 't-gray')),
     h('.card', { onclick: news }, h('h2', null, 'アップデート情報・お知らせ'),
-      latest ? h('p', null, `v${latest.version} ${latest.name} — ${latest.notice}`) : h('p', null, 'お知らせはありません'),
+      latest ? h('p', null, latest.notice ? `${updateTitle(latest)} — ${latest.notice}` : updateTitle(latest)) : h('p', null, 'お知らせはありません'),
       h('small', null, `${be.online ? 'オンライン' : 'オフライン(この端末に保存)'} / ${who()}${S().dpr ? '(DPR)' : ''} / データ v${info.manifest.version} / BGM:魔王魂`)));
 }
 function news() {
   const date = s => (s ? new Date(s).toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' }) : '未定');
   modal(h('h2', null, 'アップデート情報・お知らせ'),
     ...visibleUpdates().slice().reverse().map(u => h('.card', null,
-      h('b', null, `${Date.parse(u.startAt) > Date.now() ? '【予定】' : ''}v${u.version} ${u.name}`),
+      h('b', null, `${Date.parse(u.startAt) > Date.now() ? '【予定】' : ''}${updateTitle(u)}`),
       h('p', null, u.notice), h('p', null, u.changes),
       h('small', null, `${date(u.startAt)} 〜 ${u.endAt ? date(u.endAt) : ''}`))),
     btn('閉じる', close));

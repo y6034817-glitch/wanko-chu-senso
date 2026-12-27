@@ -12,3 +12,4 @@ supabase/.branches/
 *.db-shm
 *.log
 .DS_Store
+wanko-admin.html

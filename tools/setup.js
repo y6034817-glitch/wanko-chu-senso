@@ -1,6 +1,6 @@
 // .env を置いて「update.bat」を実行すると、サーバー側の更新をまとめて行う
 //  1. 公開中のゲームデータを content/ に取り込む(追加したキャラやイベントを消さないため)
-//  2. Edge Function を配置  3. 超章を追加  4. ゲームデータを公開
+//  2. データベースの更新と Edge Function の配置  3. 超章を追加  4. ゲームデータを公開
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -33,7 +33,9 @@ for (const n of CONTENT_FILES) fs.writeFileSync(path.join(CONTENT_DIR, `${n}.jso
 fs.writeFileSync(path.join(CONTENT_DIR, 'manifest.json'), JSON.stringify(row.manifest, null, 2));
 console.log(`v${row.manifest.version} を取り込みました`);
 
+run('データベースの更新', 'npx', ['supabase', 'db', 'push', `--remote=${ref}`], true);
 run('サーバー機能の配置', 'npx', ['supabase', 'functions', 'deploy', 'game', '--use-api', `--remote=${ref}`], true);
+run('スマホ管理機能の配置', 'npx', ['supabase', 'functions', 'deploy', 'admin', '--use-api', `--remote=${ref}`], true);
 run('超章の追加', process.execPath, ['tools/add-super.js']);
 run('ゲームデータの公開', process.execPath, ['tools/publish-content.js']);
 console.log('\nサーバー側の更新が完了しました。次はGitHubへの反映です。');

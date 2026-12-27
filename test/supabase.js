@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { sql, sqlSync, createDatabase, dropDatabase, startFakeSupabase } from './fake-supabase.js';
 import { publishContent } from '../tools/publish-content.js';
 import { createLockstep } from '../shared/lockstep.js';
+import { passwordHash } from '../supabase/functions/_shared/admin.js';
 
 try { sqlSync('select 1', 'postgres'); } catch (e) {
   console.error('PostgreSQLに接続できないため実行できません:\n' + e.message);
@@ -200,6 +201,21 @@ try {
   await test('対戦: 準備中の離脱は取消(報酬なし)', async () => {
     const [ma] = await match(a, b);
     assert.equal((await a.fn('matchLeave', { matchId: ma.matchId })).json.result.state, 'cancelled');
+  });
+
+  await test('スマホ管理: 5回間違えるとロックし、ブラウザからは認証情報もお知らせの下書きも触れない', async () => {
+    const hash = await passwordHash('correct-horse-123', 'salt');
+    sqlSync(`insert into public.admin_auth (salt, hash) values ('salt', '${hash}')`);
+    const begin = () => JSON.parse(sqlSync('set role service_role; select public.w_admin_begin();'));
+    assert.equal(begin().hash, hash);
+    sqlSync('set role service_role; select public.w_admin_ok();');
+    for (let i = 0; i < 5; i++) assert.equal(begin().salt, 'salt');
+    assert.equal(begin().locked, true);
+    sqlSync(`insert into public.notices (title, published) values ('公開', true), ('下書き', false)`);
+    assert.equal(sqlSync('set role anon; select title from public.notices;'), '公開');
+    for (const q of ['select * from public.admin_auth', 'select public.w_admin_begin()', 'select public.w_admin_ok()', "insert into public.notices (title) values ('x')"]) {
+      assert.throws(() => sqlSync(`set role anon; ${q};`), /permission denied/);
+    }
   });
 } finally {
   sb.close();
