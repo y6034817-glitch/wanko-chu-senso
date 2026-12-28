@@ -200,3 +200,5 @@ body.battle .top{margin:0 0 2px}body.battle .panel{margin-top:5px;padding-bottom
 /* インストール案内の×ボタン */
 .install{justify-content:center;align-items:center;gap:8px}
 button.dismiss{flex:none;width:44px;height:44px;padding:0;border-radius:50%;font-size:22px;line-height:1}
+/* 「演出の省略」がONでも、スイッチの動きは見せる */
+button.switch,button.switch i{transition:left .22s ease,background-color .22s ease!important}

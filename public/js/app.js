@@ -254,7 +254,7 @@ function main() {
   // 開いたまま日付が変わった場合もボーナスを受け取る
   if (S().loginDate && A.jstDate(Date.now()) > S().loginDate) queueMicrotask(claimLogin);
   const latest = visibleUpdates().at(-1);
-  app.append(
+  app.append(...[
     hero(), resources(),
     !installed() && !installHidden() && h('.row.center.install', null, btn('📲 アプリをインストール', installModal, 'blue'),
       h('button.dismiss', { type: 'button', 'aria-label': 'インストールの案内を消す', onclick: e => { hideInstall(); e.currentTarget.parentElement.remove(); toast('インストールは設定からできます'); } }, '×')),
@@ -269,7 +269,7 @@ function main() {
       tile('gear', '設定', '音・演出・保存先', settings, 't-gray')),
     h('.card', { onclick: news }, h('h2', null, 'アップデート情報・お知らせ'),
       latest ? h('p', null, latest.notice ? `${updateTitle(latest)} — ${latest.notice}` : updateTitle(latest)) : h('p', null, 'お知らせはありません'),
-      h('small', null, `${be.online ? 'オンライン' : 'オフライン(この端末に保存)'} / ${who()}${S().dpr ? '(DPR)' : ''} / データ v${info.manifest.version} / BGM:魔王魂`)));
+      h('small', null, `${be.online ? 'オンライン' : 'オフライン(この端末に保存)'} / ${who()}${S().dpr ? '(DPR)' : ''} / データ v${info.manifest.version} / BGM:魔王魂`))].filter(Boolean));
 }
 function news() {
   const date = s => (s ? new Date(s).toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' }) : '未定');
@@ -280,11 +280,25 @@ function news() {
       h('small', null, `${date(u.startAt)} 〜 ${u.endAt ? date(u.endAt) : ''}`))),
     btn('閉じる', close));
 }
+// スイッチは設定画面を作り直さずに動かす(作り直すと毎回ポップアップし直して、動きも出ない)
+function setSwitch(el, on) {
+  el.classList.toggle('on', on);
+  el.setAttribute('aria-checked', String(on));
+}
+async function toggleFx(e) {
+  const el = e.currentTarget, on = !S().settings.reduceFx;
+  setSwitch(el, on);
+  if (await act('setSettings', { settings: { reduceFx: on } }) === null) return setSwitch(el, !on);
+  // 演出を戻したときに、開いている画面の出現アニメーションが再生されないようにする
+  for (const x of [app, el.closest('.modal')]) if (x) x.style.animation = 'none';
+  document.body.classList.toggle('lowfx', on);
+  cleanup?.(); cleanup = null; app.replaceChildren(); main();   // 後ろのホーム画面に反映
+}
 function settings() {
   const s = S().settings;
   modal(h('h2', null, '設定'),
-    switchRow('演出の省略', !!s.reduceFx, async () => { await act('setSettings', { settings: { reduceFx: !s.reduceFx } }); show(main); settings(); }),
-    switchRow('BGM', bgmEnabled(), () => { setBgm(!bgmEnabled()); settings(); }),
+    switchRow('演出の省略', !!s.reduceFx, toggleFx),
+    switchRow('BGM', bgmEnabled(), e => { setBgm(!bgmEnabled()); setSwitch(e.currentTarget, bgmEnabled()); }),
     h('.row', null, btn(`名前: ${S().name || '未設定'}(変更)`, async () => {
       const name = await askName(S().name, () => { close(); settings(); });
       if (await act('setName', { name })) { show(main); settings(); }
