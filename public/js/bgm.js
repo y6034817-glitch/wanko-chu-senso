@@ -8,8 +8,10 @@ export const bgmEnabled = () => enabled;
 
 function sync() {
   if (!ctx) return;
-  if (!enabled || document.hidden) { ctx.suspend(); return; }
+  gain.gain.value = warning ? 0 : 0.35;              // 警告中はBGMを消す
+  if ((!enabled && !warning) || document.hidden) { ctx.suspend(); return; }
   ctx.resume();
+  if (!enabled) gain.gain.value = 0;
   if (source || !buffer) return;
   source = ctx.createBufferSource();
   source.buffer = buffer;
@@ -31,6 +33,28 @@ export function setBgm(on) {
   enabled = on;
   try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch {}
   sync();
+}
+
+// 警告音。alive() が false になるまで鳴り続け、終わるとBGMが元に戻る。BGMがOFFでも鳴る
+let warning = null;
+export function startWarning(alive) {
+  if (!ctx || warning) return;
+  const beep = () => {
+    if (!alive()) { clearInterval(warning); warning = null; return sync(); }
+    for (const [i, hz] of [880, 660].entries()) {
+      const osc = ctx.createOscillator(), volume = ctx.createGain(), at = ctx.currentTime + i * 0.22;
+      osc.type = 'square';
+      osc.frequency.value = hz;
+      volume.gain.setValueAtTime(0.12, at);
+      volume.gain.exponentialRampToValueAtTime(0.001, at + 0.2);
+      osc.connect(volume).connect(ctx.destination);
+      osc.start(at);
+      osc.stop(at + 0.2);
+    }
+  };
+  warning = setInterval(beep, 900);
+  sync();
+  beep();
 }
 
 async function download(progress) {

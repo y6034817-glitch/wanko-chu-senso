@@ -197,3 +197,6 @@ body.battle .top{margin:0 0 2px}body.battle .panel{margin-top:5px;padding-bottom
   .menu{gap:8px}.tile{padding:10px 8px;column-gap:7px}.tile .ic{width:34px;height:34px}.tile b{font-size:14px}.res span{font-size:12px}
   .slot .lv{font-size:8px}
 }
+/* インストール案内の×ボタン */
+.install{justify-content:center;align-items:center;gap:8px}
+button.dismiss{flex:none;width:44px;height:44px;padding:0;border-radius:50%;font-size:22px;line-height:1}

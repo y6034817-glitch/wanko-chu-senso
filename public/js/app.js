@@ -7,7 +7,7 @@ import { createCloud, cloudBackend } from './cloud.js';
 import { icon } from './sprite.js';
 import { createArena } from './arena.js';
 import { playGacha } from './gachafx.js';
-import { loadBgm, bgmEnabled, setBgm } from './bgm.js';
+import { loadBgm, bgmEnabled, setBgm, startWarning } from './bgm.js';
 import { paintStatic, paintMoving, drawCastle, seedOf, GROUND } from './scenery.js';
 import { spriteCanvas, imageOf } from './sprite.js';
 
@@ -256,7 +256,8 @@ function main() {
   const latest = visibleUpdates().at(-1);
   app.append(
     hero(), resources(),
-    !installed() && h('.row.center', null, btn('📲 アプリをインストール', installModal, 'blue')),
+    !installed() && !installHidden() && h('.row.center.install', null, btn('📲 アプリをインストール', installModal, 'blue'),
+      h('button.dismiss', { type: 'button', 'aria-label': 'インストールの案内を消す', onclick: e => { hideInstall(); e.currentTarget.parentElement.remove(); toast('インストールは設定からできます'); } }, '×')),
     h('.menu', null,
       tile('stage', 'ステージ', `クリア ${S().cleared.length} / ${A.orderedStages(C).length}`, () => show(() => stageSelect()), 'wide.t-orange'),
       tile('pvp', 'オンライン対戦', 'ランダムマッチ 1対1', () => show(pvpLobby), 'wide.t-blue'),
@@ -293,6 +294,7 @@ function settings() {
       btn('データ再読み込み', () => { close(); reading(); })),
     be.online && h('.card', null, h('b', null, 'データの引き継ぎ'),
       h('.row', null, btn('引き継ぎコードを発行', () => transferIssue(settings), 'blue'), btn('データを引き継ぐ', transferEnter))),
+    !installed() && h('.row', null, btn('📲 アプリをインストール', installModal, 'blue')),
     h('.row', null, btn('セーブデータをリセット', () => resetSave(1), 'danger')),
     h('p', null, h('small', null, 'BGM:魔王魂')),
     btn('閉じる', close));
@@ -365,6 +367,7 @@ function resetFinal() {
   overlay.replaceChildren(h('.modal.serious', null, h('h2', null, '元には戻せません'),
     h('p', null, `${S().name || 'このプレイヤー'}のキャラ・缶・XP・進行状況・TIERがすべて消えます。`),
     hold, btn('やめる', close, 'cancel')));
+  startWarning(() => hold.isConnected);
 }
 
 // ---------- アプリのインストール ----------
@@ -372,6 +375,10 @@ let installPrompt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
 addEventListener('appinstalled', () => { installPrompt = null; toast('インストールしました'); });
 const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+// ×で消した案内は、この端末では出さない(設定からはいつでも開ける)
+const INSTALL_HIDDEN = 'wanko.installHidden';
+function installHidden() { try { return !!localStorage.getItem(INSTALL_HIDDEN); } catch { return false; } }
+function hideInstall() { try { localStorage.setItem(INSTALL_HIDDEN, '1'); } catch { /* 保存できなければ次回また表示 */ } }
 function installModal() {
   const line = /\bLine\//i.test(navigator.userAgent);
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
