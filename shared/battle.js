@@ -11,7 +11,7 @@ export function createBattle(setup) {
   const b = {
     setup, rng: setup.seed >>> 0, tick: 0, nextUid: 1, units: [], events: [], result: null,
     sides: setup.sides.map(s => ({
-      castleHp: s.castleHp, castleMax: s.castleHp, chooru: R.CHOORU_START, level: 0, regen: (s.regen ?? 100) / 100, bonus: s.bonus || 0,
+      castleHp: s.castleHp, castleMax: s.castleHp, chooru: R.CHOORU_START, level: 0, regen: (s.regen ?? 100) / 100, bonus: s.bonus || 0, haste: s.haste || 1,
       ready: s.deck.map(() => 0),
     })),
     spawnWait: setup.spawner ? Math.round(setup.spawner.interval * T) : 0,
@@ -49,7 +49,7 @@ export function command(b, side, cmd) {
     const cost = R.COST[def.rarity];
     if (s.chooru < cost || s.ready[cmd.idx] > b.tick || countSide(b, side) >= R.UNIT_CAP) return false;
     s.chooru -= cost;
-    s.ready[cmd.idx] = b.tick + R.RESPAWN[def.rarity] * T;
+    s.ready[cmd.idx] = b.tick + Math.round(R.RESPAWN[def.rarity] * T / s.haste);
     addUnit(b, side, def);
     return true;
   }
@@ -78,7 +78,7 @@ export function step(b) {
     s.chooru = Math.min(R.chooruMax(s.level, s.bonus), s.chooru + R.CHOORU[s.level].max * R.CHOORU_REGEN * s.regen / T);
   }
   const sp = b.setup.spawner;
-  if (sp && --b.spawnWait <= 0 && countSide(b, 0) < R.UNIT_CAP) {
+  if (sp && --b.spawnWait <= 0 && countSide(b, 0) < R.ENEMY_CAP) {
     addUnit(b, 0, R.weightedPick(sp.pool, p => p.weight, R.nextRandom(b)).def);
     b.spawnWait = Math.round(sp.interval * T);
   } // 上限中は spawnWait<=0 のまま保留し、空きができ次第出現
@@ -179,7 +179,7 @@ export function step(b) {
 export function snapshot(b) {
   return {
     tick: b.tick, result: b.result,
-    sides: b.sides.map(s => ({ castleHp: s.castleHp, castleMax: s.castleMax, chooru: Math.floor(s.chooru), level: s.level, bonus: s.bonus, ready: s.ready })),
+    sides: b.sides.map(s => ({ castleHp: s.castleHp, castleMax: s.castleMax, chooru: Math.floor(s.chooru), level: s.level, bonus: s.bonus, haste: s.haste, ready: s.ready })),
     units: b.units.map(u => ({
       uid: u.uid, side: u.side, id: u.def.id, x: Math.round(u.x * 100) / 100, evolved: !!u.def.evolved,
       ...(u.def.scale && { scale: u.def.scale, hpRate: Math.max(0, u.hp / u.def.hp) }),

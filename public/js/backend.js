@@ -66,6 +66,11 @@ export async function onlineBackend(content, askProfile) {
   }
   const api = {
     online: true, account, save: null,
+    async transfer(code) {
+      const r = await post('api/register', { code });
+      store.set('wanko.account', { id: r.id, token: r.token });
+    },
+    forget: () => store.set('wanko.account', null),
     openMatch() {
       const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
       ws.addEventListener('open', () => ws.send(JSON.stringify({ type: 'join', ...account })));
@@ -113,7 +118,9 @@ export function offlineBackend(content, warn) {
   };
   const api = {
     online: false, save,
+    forget: () => store.set('wanko.offline', null),
     async call(op, args) {
+      if (op === 'deleteAccount') return {};
       const before = structuredClone(api.save);
       try {
         const r = ops[op](args || {});

@@ -141,6 +141,7 @@ export function createHandler(env, fetcher = fetch) {
       return mutate(id, C, save => ({ result: A.claimLogin(save, C, Date.now(), gifts) }));
     },
     async join(id, a) {
+      if (A.isTransferCode(A.cleanCode(a.code))) return OPS.transfer(id, a);
       const C = await content();
       const name = A.cleanName(a.name) || fail(`名前は1〜${A.NAME_MAX}文字で入力してください`);
       if (!await load(id, C)) {
@@ -155,6 +156,24 @@ export function createHandler(env, fetcher = fetch) {
         } else await rpc('w_create_player', { p_id: id, p_save: save });
       }
       return mutate(id, C, save => ({ result: A.setName(save, name) }));
+    },
+    // 引き継ぎ: コードを発行した人のデータを、今の端末のアカウントへ移す
+    async issueTransfer(id) {
+      await must(id, await content());
+      const code = A.newTransferCode();
+      await rpc('w_issue_transfer', { p_id: id, p_hash: R.sha256(code) });
+      return { result: { code } };
+    },
+    async transfer(id, a) {
+      const code = A.cleanCode(a.code);
+      if (!A.isTransferCode(code) || !await rpc('w_transfer', { p_hash: R.sha256(code), p_new: id })) {
+        fail('この引き継ぎコードは使えません(入力ミスか、使用済みです)');
+      }
+      return OPS.sync(id);
+    },
+    async deleteAccount(id) {
+      await rpc('w_delete_player', { p_id: id });
+      return { result: {}, save: null };
     },
     async sync(id) {
       const C = await content();

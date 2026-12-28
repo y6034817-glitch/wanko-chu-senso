@@ -6,7 +6,7 @@ import * as A from '../shared/account.js';
 import * as R from '../shared/rules.js';
 import { getContent, ROOT, CONTENT_DIR } from './content.js';
 import './env.js';
-import { db, createPlayer, authenticate, loadSave, storeSave, transaction } from './db.js';
+import { db, createPlayer, authenticate, loadSave, storeSave, transaction, issueTransfer, useTransfer, deletePlayer } from './db.js';
 import { serveStatic, sendJson, readJson } from './static.js';
 import { acceptWebSocket } from './ws.js';
 import { handleSocket } from './match.js';
@@ -59,12 +59,23 @@ async function api(req, res) {
       const now = Date.now();
       if (rec && now - rec.since < 3600_000) { if (rec.n >= 20) return sendJson(res, 429, { error: 'アカウント作成が多すぎます' }); rec.n++; }
       else created.set(ip, { since: now, n: 1 });
+      const code = A.cleanCode(body.code);
+      if (A.isTransferCode(code)) return sendJson(res, 200, transaction(() => useTransfer(content, code)));
       const name = A.cleanName(body.name);
       if (!name) return sendJson(res, 400, { error: `名前は1〜${A.NAME_MAX}文字で入力してください` });
-      return sendJson(res, 200, transaction(() => createPlayer(content, name, A.cleanCode(body.code))));
+      return sendJson(res, 200, transaction(() => createPlayer(content, name, code)));
     }
     if (req.url === '/api/action') {
       if (!authenticate(body.id, body.token)) return sendJson(res, 401, { error: '認証に失敗しました' });
+      if (body.op === 'deleteAccount') {
+        transaction(() => deletePlayer(body.id));
+        return sendJson(res, 200, { result: {}, save: null });
+      }
+      if (body.op === 'issueTransfer') {
+        const code = A.newTransferCode();
+        transaction(() => issueTransfer(body.id, code));
+        return sendJson(res, 200, { result: { code }, save: loadSave(body.id, content) });
+      }
       const op = Object.hasOwn(OPS, body.op) && OPS[body.op];
       if (!op) return sendJson(res, 400, { error: '不明な操作' });
       const out = transaction(() => {

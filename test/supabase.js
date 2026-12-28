@@ -203,6 +203,39 @@ try {
     assert.equal((await a.fn('matchLeave', { matchId: ma.matchId })).json.result.state, 'cancelled');
   });
 
+  await test('引き継ぎ: コードは1回だけ。データは移り、元の端末には残らない。消去もできる', async () => {
+    const id = n => `00000000-0000-4000-8000-00000000000${n}`;
+    sqlSync(`insert into auth.users values ('${id(1)}'), ('${id(2)}');
+      insert into public.players (id, tier, save) values ('${id(1)}', 4, '{"name":"ひきつぎ","cans":123}')`);
+    const run = q => sqlSync(`set role service_role; select public.${q};`);
+    run(`w_issue_transfer('${id(1)}', 'old')`);
+    run(`w_issue_transfer('${id(1)}', 'h1')`);
+    assert.equal(run(`w_transfer('old', '${id(2)}')`), 'false');
+    assert.equal(run(`w_transfer('h1', '${id(1)}')`), 'false');
+    assert.equal(run(`w_transfer('h1', '${id(2)}')`), 'true');
+    assert.equal(run(`w_transfer('h1', '${id(2)}')`), 'false');
+    assert.equal(sqlSync(`select id || ':' || tier || ':' || (save ->> 'cans') from public.players where save ->> 'name' = 'ひきつぎ'`), `${id(2)}:4:123`);
+    for (const q of ['public.w_transfer(\'x\', gen_random_uuid())', `public.w_delete_player('${id(2)}')`]) {
+      assert.throws(() => sqlSync(`set role authenticated; select ${q};`), /permission denied/);
+    }
+    run(`w_delete_player('${id(2)}')`);
+    assert.equal(sqlSync(`select count(*) from public.players where save ->> 'name' = 'ひきつぎ'`), '0');
+  });
+
+  await test('引き継ぎと消去: サーバー機能を通しても動く', async () => {
+    const x = await player('うつる'), y = await player();
+    const { code } = (await x.fn('issueTransfer')).json.result;
+    assert.equal(code.length, 26);
+    const moved = await y.fn('join', { name: '', code });
+    assert.equal(moved.status, 200);
+    assert.deepEqual([moved.json.save.name, moved.json.save.playerId], ['うつる', y.uid]);
+    assert.equal((await x.fn('sync')).json.save, null);
+    assert.equal((await x.fn('join', { name: '', code })).status, 400);
+    assert.equal((await y.fn('deleteAccount')).status, 200);
+    assert.equal((await y.fn('sync')).json.save, null);
+    assert.equal((await y.fn('join', { name: 'また' })).status, 200);
+  });
+
   await test('スマホ管理: 5回間違えるとロックし、ブラウザからは認証情報もお知らせの下書きも触れない', async () => {
     const hash = await passwordHash('correct-horse-123', 'salt');
     sqlSync(`insert into public.admin_auth (salt, hash) values ('salt', '${hash}')`);

@@ -49,3 +49,20 @@ export function transaction(fn) {
   db.exec('BEGIN IMMEDIATE');
   try { const r = fn(); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; }
 }
+
+export function issueTransfer(id, code) {
+  db.prepare('INSERT INTO transfer_codes VALUES (?,?) ON CONFLICT(player_id) DO UPDATE SET hash = excluded.hash').run(id, hash(code));
+}
+// このPC版はアカウントIDを変えず、合言葉(token)だけを差し替える。元の端末は認証できなくなる
+export function useTransfer(content, code) {
+  const row = db.prepare('SELECT player_id FROM transfer_codes WHERE hash = ?').get(hash(code));
+  if (!row) throw new GameError('この引き継ぎコードは使えません(入力ミスか、使用済みです)');
+  const id = row.player_id, token = crypto.randomBytes(24).toString('hex');
+  db.prepare('UPDATE players SET token_hash = ? WHERE id = ?').run(hash(token), id);
+  db.prepare('DELETE FROM transfer_codes WHERE player_id = ?').run(id);
+  return { id, token, save: loadSave(id, content) };
+}
+export function deletePlayer(id) {
+  for (const t of ['stage_sessions', 'gacha_history', 'transfer_codes']) db.prepare(`DELETE FROM ${t} WHERE player_id = ?`).run(id);
+  db.prepare('DELETE FROM players WHERE id = ?').run(id);
+}

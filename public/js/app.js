@@ -107,13 +107,16 @@ function hero() {
 
 function show(render) {
   cleanup?.(); cleanup = null; close();
+  document.body.classList.remove('battle');
   document.body.classList.toggle('lowfx', !!be?.save.settings.reduceFx);
   app.replaceChildren();
   app.style.animation = 'none'; void app.offsetWidth; app.style.animation = '';
   render();
   scrollTo(0, 0);
 }
-const header = title => [h('.row', null, btn('← もどる', () => show(main)), h('h2.grow', null, title)), resources()];
+// 戻るボタンと所持品は、スクロールしても上に残る
+const header = title => [h('.topbar', null, h('.row', null, btn('← もどる', () => show(main), 'back'), h('h2.grow', null, title)), resources())];
+const respawnText = c => `${Math.round(R.RESPAWN[c.rarity] / R.haste(S().deployLevel || 1) * 10) / 10}秒`;
 
 // ---------- Reading画面 ----------
 const TIPS = ['赤は緑に、青は赤に強い!', '黄は青に、緑は黄に強い!', 'ちゅ～～るの最大量を上げると回復も速くなる。',
@@ -144,13 +147,17 @@ function askProfile(error = '', last = {}, withCode = true) {
     const name = h('input.name', { maxlength: 24, placeholder: 'なまえ', value: last.name || '' });
     const code = withCode && h('textarea.code', { rows: 3, placeholder: '持っている人だけ入力', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' }, last.code || '');
     const submit = () => {
+      const entered = code ? A.cleanCode(code.value) : '';
+      // 引き継ぎコードなら名前は不要(元の名前が戻る)
+      if (A.isTransferCode(entered)) { close(); return resolve({ name: '', code: entered }); }
       const value = A.cleanName(name.value);
       if (!value) return toast(`名前は1〜${A.NAME_MAX}文字で入力してください`);
-      close(); resolve({ name: value, code: code ? A.cleanCode(code.value) : '' });
+      close(); resolve({ name: value, code: entered });
     };
     modal(h('h2', null, 'はじめまして!'), error && h('p.error', null, error),
       h('p', null, `プレイヤー名(${A.NAME_MAX}文字まで)`), name,
-      code && h('p', null, '特殊コード(任意)'), code,
+      code && h('p', null, '特殊コード・引き継ぎコード(任意)'), code,
+      code && h('p', null, h('small', null, 'データを引き継ぐ方は引き継ぎコードを入力してください(名前の入力は不要です)')),
       h('.row.center', null, btn('はじめる', submit, 'main')));
   });
 }
@@ -249,14 +256,14 @@ function main() {
   const latest = visibleUpdates().at(-1);
   app.append(
     hero(), resources(),
+    !installed() && h('.row.center', null, btn('📲 アプリをインストール', installModal, 'blue')),
     h('.menu', null,
       tile('stage', 'ステージ', `クリア ${S().cleared.length} / ${A.orderedStages(C).length}`, () => show(() => stageSelect()), 'wide.t-orange'),
       tile('pvp', 'オンライン対戦', 'ランダムマッチ 1対1', () => show(pvpLobby), 'wide.t-blue'),
       tile('rank', 'ランキング', 'TIER・クリア数', () => show(() => rankingScreen()), 'wide.t-gold'),
-      tile('form', 'キャラ編成', `${S().formation.length}体`, () => show(() => formation('edit')), 't-green'),
-      tile('grow', 'キャラ育成', `所持 ${Object.keys(S().chars).length}体`, () => show(() => formation('grow')), 't-teal'),
+      tile('form', 'キャラ', `編成 ${S().formation.length}体 / 所持 ${Object.keys(S().chars).length}体`, () => show(characters), 'wide.t-teal'),
       tile('gacha', 'ガチャ', 'わんこ缶で引く', () => show(gacha), 't-pink'),
-      tile('castle', '城の育成', `体力Lv.${S().castleLevel} / 速度Lv.${S().chooruLevel || 1} / 上限Lv.${S().walletLevel || 1}`, castleModal, 't-brown'),
+      tile('castle', '城の育成', '体力・ちゅ～～る・出撃', castleModal, 't-brown'),
       tile('shop', 'XP購入', '缶をXPに', xpShop, 't-purple'),
       tile('gear', '設定', '音・演出・保存先', settings, 't-gray')),
     h('.card', { onclick: news }, h('h2', null, 'アップデート情報・お知らせ'),
@@ -275,8 +282,8 @@ function news() {
 function settings() {
   const s = S().settings;
   modal(h('h2', null, '設定'),
-    h('.row', null, btn(`演出の省略: ${s.reduceFx ? 'ON' : 'OFF'}`, async () => { await act('setSettings', { settings: { reduceFx: !s.reduceFx } }); show(main); settings(); })),
-    h('.row', null, btn(`BGM: ${bgmEnabled() ? 'ON' : 'OFF'}`, () => { setBgm(!bgmEnabled()); settings(); }), h('small', null, 'BGM:魔王魂')),
+    switchRow('演出の省略', !!s.reduceFx, async () => { await act('setSettings', { settings: { reduceFx: !s.reduceFx } }); show(main); settings(); }),
+    switchRow('BGM', bgmEnabled(), () => { setBgm(!bgmEnabled()); settings(); }),
     h('.row', null, btn(`名前: ${S().name || '未設定'}(変更)`, async () => {
       const name = await askName(S().name, () => { close(); settings(); });
       if (await act('setName', { name })) { show(main); settings(); }
@@ -284,8 +291,117 @@ function settings() {
     h('p', null, `現在: ${be.online ? 'オンラインデータ' : 'オフラインデータ'}。2つは別々に保存され、混ざりません。`),
     h('.row', null, btn(be.online ? 'オフラインに切り替え' : 'オンラインに切り替え', () => { close(); reading(be.online ? 'offline' : 'online'); }),
       btn('データ再読み込み', () => { close(); reading(); })),
+    be.online && h('.card', null, h('b', null, 'データの引き継ぎ'),
+      h('.row', null, btn('引き継ぎコードを発行', () => transferIssue(settings), 'blue'), btn('データを引き継ぐ', transferEnter))),
+    h('.row', null, btn('セーブデータをリセット', () => resetSave(1), 'danger')),
+    h('p', null, h('small', null, 'BGM:魔王魂')),
     btn('閉じる', close));
 }
+const switchRow = (label, on, toggle) => h('.setting', null, h('span', null, label),
+  h(`button.switch${on ? '.on' : ''}`, { type: 'button', role: 'switch', 'aria-checked': String(on), 'aria-label': label, onclick: toggle }, h('i')));
+
+// ---------- 引き継ぎ ----------
+async function copyText(text, box) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { box.select(); if (!document.execCommand('copy')) return toast('長押しでコピーしてください'); }
+  toast('コピーしました');
+}
+function transferIssue(back) {
+  const issue = async () => {
+    const r = await act('issueTransfer');
+    if (!r) return;
+    const box = h('textarea.code', { rows: 2, readonly: true }, r.code);
+    modal(h('h2', null, '引き継ぎコード'), box,
+      h('p', null, '移った先の最初の画面(特殊コード・引き継ぎコード)に入力してください。'),
+      h('p', null, h('small', null, '1回だけ使えます。使うと今の端末ではログアウトします。発行し直すと前のコードは無効です。他の人には見せないでください。')),
+      h('.actions', null, btn('コピー', () => copyText(r.code, box), 'main'), btn('もどる', back)));
+  };
+  modal(h('h2', null, '引き継ぎコードを発行'), h('p', null, '新しく発行すると、前に発行したコードは使えなくなります。'),
+    h('.actions', null, btn('発行する', issue, 'main'), btn('もどる', back)));
+}
+function transferEnter() {
+  const box = h('textarea.code', { rows: 2, placeholder: '引き継ぎコード(26文字)', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' });
+  modal(h('h2', null, 'データを引き継ぐ'), box, h('p.error', null, '今この端末にあるデータは、引き継いだデータに置き換わります。'),
+    h('.actions', null, btn('引き継ぐ', async () => {
+      const code = A.cleanCode(box.value);
+      if (!A.isTransferCode(code)) return toast('引き継ぎコードは26文字です');
+      try { await be.transfer(code); close(); reading(); toast('引き継ぎました'); }
+      catch (e) { toast(e.status ? e.message : '通信に失敗しました'); }
+    }, 'main'), btn('やめる', settings)));
+}
+
+// ---------- セーブデータのリセット ----------
+const RESET_QUESTIONS = ['セーブデータをリセットしますか?', 'セーブデータを消去します、宜しいですか?', '全てのデータを消去します、宜しいですか?', '本当に消去しますか?'];
+function resetSave(step) {
+  if (step > RESET_QUESTIONS.length) return resetFinal();
+  const yes = btn('はい', () => resetSave(step + 1)), no = btn('いいえ', close);
+  // 最後の質問だけ、はい・いいえの位置が逆
+  modal(h('h2', null, RESET_QUESTIONS[step - 1]), h('.choices', null, ...(step === RESET_QUESTIONS.length ? [no, yes] : [yes, no])));
+}
+function resetFinal() {
+  const gauge = h('i'), hold = h('button.hold', { type: 'button' }, gauge, h('span', null, '消去する(3秒長押し)'));
+  let raf = 0;
+  const cancel = () => { cancelAnimationFrame(raf); raf = 0; gauge.style.width = '0'; };
+  hold.oncontextmenu = e => e.preventDefault();
+  hold.onpointerdown = e => {
+    if (e.button > 0 || raf) return;
+    const start = performance.now();
+    const tick = now => {
+      if (!hold.isConnected) return cancel();
+      const p = Math.min(1, (now - start) / 3000);
+      gauge.style.width = `${p * 100}%`;
+      if (p < 1) raf = requestAnimationFrame(tick); else erase();
+    };
+    raf = requestAnimationFrame(tick);
+  };
+  hold.onpointerup = hold.onpointerleave = hold.onpointercancel = cancel;
+  hold.onpointermove = e => { if (raf && document.elementFromPoint(e.clientX, e.clientY)?.closest('.hold') !== hold) cancel(); };
+  const erase = async () => {
+    hold.disabled = true;
+    if (await act('deleteAccount') === null) { hold.disabled = false; return cancel(); }
+    be.forget(); close();
+    reading(be.online ? 'online' : 'offline');
+  };
+  overlay.replaceChildren(h('.modal.serious', null, h('h2', null, '元には戻せません'),
+    h('p', null, `${S().name || 'このプレイヤー'}のキャラ・缶・XP・進行状況・TIERがすべて消えます。`),
+    hold, btn('やめる', close, 'cancel')));
+}
+
+// ---------- アプリのインストール ----------
+let installPrompt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
+addEventListener('appinstalled', () => { installPrompt = null; toast('インストールしました'); });
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function installModal() {
+  const line = /\bLine\//i.test(navigator.userAgent);
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const code = be.online && h('.card', null, h('b', null, '① 先に引き継ぎコードを発行'),
+    h('p', null, h('small', null, '移る先でデータが最初からになる場合は、このコードを入力すると戻ります。')),
+    btn('引き継ぎコードを発行', () => transferIssue(installModal), 'blue'));
+  const url = new URL(location.href);
+  url.searchParams.set('openExternalBrowser', '1');
+  const urlBox = h('textarea.code', { rows: 2, readonly: true }, url.origin + url.pathname);
+  let steps;
+  if (line) {
+    steps = [h('p.error', null, 'LINEではインストールできません'),
+      h('p', null, 'SafariやChromeで開いてから、インストールしてください。'),
+      h('a.linkbutton', { href: url.href }, 'ブラウザで開く'),
+      h('p', null, h('small', null, '開かないときは、下のURLをコピーしてブラウザに貼り付けてください。')), urlBox,
+      btn('URLをコピー', () => copyText(urlBox.value, urlBox))];
+  } else if (installPrompt) {
+    steps = [btn('インストールする', async () => {
+      const prompt = installPrompt; installPrompt = null;
+      prompt.prompt(); await prompt.userChoice; close();
+    }, 'main'), h('p', null, h('small', null, '同じブラウザからのインストールは、データがそのまま残るため、コードは不要な場合があります。'))];
+  } else if (ios) {
+    steps = [h('p', null, 'Safariで次の操作をしてください。'), h('ol', null,
+      h('li', null, '画面の「共有」ボタン(□に↑)を押す'), h('li', null, '「ホーム画面に追加」を選ぶ'), h('li', null, '「追加」を押す'))];
+  } else {
+    steps = [h('p', null, 'ブラウザのメニューから「アプリをインストール」または「ホーム画面に追加」を選んでください。インストール済みの場合は表示されません。')];
+  }
+  modal(h('h2', null, 'アプリをインストール'), code, h('.card', null, h('b', null, code ? '② インストール' : 'インストール'), ...steps), btn('閉じる', close));
+}
+
 function castleModal() {
   const part = (target, title, lv, value, note, cap = R.CASTLE_MAX) => {
     const max = lv >= cap;
@@ -301,6 +417,7 @@ function castleModal() {
     part('chooru', 'ちゅ～～る速度', S().chooruLevel || 1, lv => `速度 ${R.chooruSpeed(lv)}`, ''),
     part('wallet', 'ちゅ～～る上限', S().walletLevel || 1, lv => `上限 ${fmt(R.chooruMax(R.CHOORU.length - 1, R.walletBonus(lv)))}`,
       '戦闘中の上限アップを最大にすると使えます', R.WALLET_MAX),
+    part('deploy', '出撃の速さ', S().deployLevel || 1, lv => `再出撃の速さ ${Math.round(R.haste(lv) * 100)}%`, 'UR(30秒)は15秒になります', R.HASTE_MAX),
     btn('閉じる', close));
 }
 function xpShop() {
@@ -341,29 +458,90 @@ function stageSelect(chapter) {
     })));
 }
 
-// ---------- キャラ編画面 ----------
-function formation(mode) {
+// ---------- キャラ(編成と育成) ----------
+// 長押し(マウスはそのまま)でドラッグを始める。動かす前に指がずれたら、ふつうのスクロール
+let drag = null;
+document.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, { passive: false });
+function draggable(el, onTap, onDrop) {
+  let dragged = false;
+  el.oncontextmenu = e => e.preventDefault();
+  el.onclick = () => { if (!dragged) onTap(); dragged = false; };
+  el.onpointerdown = e => {
+    if (e.button > 0 || drag) return;
+    dragged = false;
+    const x0 = e.clientX, y0 = e.clientY, mouse = e.pointerType === 'mouse';
+    let ghost = null, timer;
+    const move = ev => {
+      if (!ghost) {
+        if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < (mouse ? 6 : 10)) return;
+        if (!mouse) return end();
+        start(ev.clientX, ev.clientY);
+      }
+      ghost.style.transform = `translate(${ev.clientX - 35}px, ${ev.clientY - 45}px)`;
+    };
+    const start = (x, y) => {
+      ghost = h('.ghost', null, ...[...el.querySelectorAll('canvas')].map(c => {
+        const copy = h('canvas', { width: c.width, height: c.height });
+        copy.getContext('2d').drawImage(c, 0, 0);
+        return copy;
+      }));
+      ghost.style.transform = `translate(${x - 35}px, ${y - 45}px)`;
+      document.body.append(ghost); el.classList.add('dragging');
+      drag = el; dragged = true;
+    };
+    const end = ev => {
+      clearTimeout(timer);
+      removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
+      if (!ghost) return;
+      ghost.remove(); el.classList.remove('dragging'); drag = null;
+      if (ev.type === 'pointerup') onDrop(document.elementFromPoint(ev.clientX, ev.clientY));
+      setTimeout(() => { dragged = false; }, 50);
+    };
+    if (!mouse) timer = setTimeout(() => start(x0, y0), 280);
+    addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  };
+  return el;
+}
+function characters() {
   const owned = C.characters.filter(c => S().chars[c.id])
     .sort((a, b) => R.RARITIES.indexOf(b.rarity) - R.RARITIES.indexOf(a.rarity));
-  const set = async ids => { if (await act('setFormation', { ids })) show(() => formation(mode)); };
-  const card = (c, onclick, mark) => {
-    const own = S().chars[c.id];
-    return h(`button.cell.r-${c.rarity}`, { type: 'button', onclick }, icon(c, 'base', A.isEvolved(own.level)),
-      h('b', null, c.name), h('span', null, `${c.rarity} Lv.${own.level}${own.extra ? '+' + own.extra : ''}`),
-      h('span', null, attrTag(c.attr), mark ? ' 編成中' : ''));
+  const form = S().formation.filter(char);
+  const redraw = () => { const y = scrollY; show(characters); scrollTo(0, y); };
+  const set = async ids => { if (await act('setFormation', { ids })) redraw(); };
+  const drop = id => target => {
+    const at = form.indexOf(id), slot = target?.closest('.slot');
+    if (!slot) {
+      // 枠の外へ落としたら外す(一覧から引いた場合は何もしない)
+      if (at >= 0 && !target?.closest('.tray')) form.length > 1 ? set(form.filter(i => i !== id)) : toast('編成は1体以上必要です');
+      return;
+    }
+    const to = Number(slot.dataset.slot), ids = form.filter(i => i !== id);
+    if (at < 0 && form.length >= R.FORMATION_SIZE) ids.splice(to, 1, id);   // 満員なら入れ替え
+    else ids.splice(Math.min(to, ids.length), 0, id);
+    if (ids.join() !== form.join()) set(ids);
   };
-  app.append(...header(mode === 'grow' ? 'キャラクター育成' : 'キャラクター編成'),
-    h('.card', null, h('b', null, `編成 ${S().formation.length}/${R.FORMATION_SIZE}(タップで詳細)`),
-      h('.grid', null, ...S().formation.map(id => char(id) && card(char(id), () => detail(char(id), mode, set))))),
+  const card = (c, mark, cls) => {
+    const own = S().chars[c.id];
+    return draggable(h(`button.cell.r-${c.rarity}${cls}`, { type: 'button' }, icon(c, 'base', A.isEvolved(own.level)),
+      h('b', null, c.name), h('span.lv', null, `${c.rarity} Lv.${own.level}${own.extra ? '+' + own.extra : ''}`),
+      h('span.more', null, attrTag(c.attr), mark ? ' 編成中' : '')), () => detail(c, redraw, set), drop(c.id));
+  };
+  const slots = Array.from({ length: R.FORMATION_SIZE }, (_, i) => {
+    const c = form[i] && char(form[i]);
+    return h('.slot', { 'data-slot': i }, c ? card(c, false, '') : h('span.empty', null, '+'));
+  });
+  app.append(...header('キャラ'),
+    h('.tray.card', null, h('b', null, `編成 ${form.length}/${R.FORMATION_SIZE}`), h('small', null, ' 長押しで移動・タップで育成'), h('.slots', null, ...slots)),
     h('h2', null, `所持キャラクター ${owned.length}`),
-    h('.grid', null, ...owned.map(c => card(c, () => detail(c, mode, set), S().formation.includes(c.id)))));
+    h('.grid.owned', null, ...owned.map(c => card(c, form.includes(c.id), ''))));
+  document.documentElement.style.setProperty('--top', `${app.querySelector('.topbar').offsetHeight}px`);
 }
-function detail(c, mode, set) {
+function detail(c, redraw, set) {
   const own = S().chars[c.id], lv = own.level, def = A.unitDef(c, lv), inForm = S().formation.includes(c.id);
   const max = lv >= R.MAX_LEVEL;
   const rows = [['レアリティ', c.rarity], ['属性', attrTag(c.attr)], ['レベル', `Lv.${lv}${own.extra ? '+' + own.extra : ''}`],
     ['進化', def.evolved ? '進化済み' : 'Lv.10で進化'], ['HP', fmt(def.hp)], ['攻撃力', fmt(def.atk)], ['移動速度', def.speed],
-    ['出撃コスト', R.COST[c.rarity]], ['再出撃', `${R.RESPAWN[c.rarity]}秒`], ['攻撃クールタイム', `${def.cooldown}秒`],
+    ['出撃コスト', R.COST[c.rarity]], ['再出撃', respawnText(c)], ['攻撃クールタイム', `${def.cooldown}秒`],
     ...R.ATTACK_TYPES.filter(t => def.probs[t] > 0).map(t => [R.ATTACK_NAMES[t], `範囲 ${def.ranges[t]}`])];
   modal(h('h2', null, c.name),
     h('.row.center', null, ...['base', ...R.ATTACK_TYPES].map(s => icon(c, s, def.evolved))),
@@ -373,9 +551,9 @@ function detail(c, mode, set) {
       btn(max ? '最大レベル' : `育成 ${fmt(R.xpToNext(lv))}XP`, async () => {
         const r = await act('levelUp', { target: c.id });
         if (!r) return;
-        show(() => formation(mode));
+        redraw();
         if (r.evolved) modal(h('.big', null, '進化!'), h('.reveal.ur', null, icon(c, 'base', true)), h('p', null, 'HPと攻撃力がさらに20%アップ!'), btn('OK', close));
-        else { detail(c, mode, set); toast(`Lv.${r.level} にレベルアップ!`); }
+        else { detail(c, redraw, set); toast(`Lv.${r.level} にレベルアップ!`); }
       }, 'main', max || S().xp < R.xpToNext(lv)),
       btn(inForm ? '編成から外す' : '編成に入れる', () => set(inForm ? S().formation.filter(i => i !== c.id) : [...S().formation, c.id]), 'blue',
         inForm ? S().formation.length <= 1 : S().formation.length >= R.FORMATION_SIZE),
@@ -388,7 +566,7 @@ function detail(c, mode, set) {
 function charInfo(c, back) {
   const low = A.unitDef(c, 1), high = A.unitDef(c, R.MAX_LEVEL), own = S().chars[c.id];
   const rows = [['レアリティ', c.rarity], ['属性', attrTag(c.attr)], ['所持', own ? `Lv.${own.level}` : 'まだ持っていない'],
-    ['出撃コスト', fmt(R.COST[c.rarity])], ['再出撃', `${R.RESPAWN[c.rarity]}秒`], ['移動速度', low.speed], ['攻撃クールタイム', `${low.cooldown}秒`],
+    ['出撃コスト', fmt(R.COST[c.rarity])], ['再出撃', respawnText(c)], ['移動速度', low.speed], ['攻撃クールタイム', `${low.cooldown}秒`],
     ...R.ATTACK_TYPES.filter(t => low.probs[t] > 0).map(t => [R.ATTACK_NAMES[t], `範囲 ${low.ranges[t]}`])];
   modal(h('h2', null, c.name), h('.row.center', null, icon(c), icon(c, 'base', true)), h('p', null, c.description || ''),
     h('table.stats', null,
@@ -478,17 +656,23 @@ function battleUI({ deck, past, background, seed, mySide, onCmd, onQuit, title, 
     if (delayed) { el.classList.add('queued'); setTimeout(() => el.classList.remove('queued'), 1800); }
   };
   const canvas = h('canvas', { id: 'arena', class: past && 'past' });
+  let full = false, noticed = 0;
+  const capNotice = () => { if (Date.now() - noticed > 2000) { noticed = Date.now(); toast('キャラの上限です'); } };
   const left = h('span'), mid = h('span'), right = h('span'), status = h('small', null, title);
   const chooruText = h('b'), chooruBar = h('i');
   const up = btn('', () => press(up, { type: 'upgrade' }), 'main');
   const buttons = deck.map((d, idx) => {
     const c = char(d.id), shade = h('i', { style: 'height:0' });
-    const b = h(`button.r-${d.rarity}`, { type: 'button', style: 'border:3px solid', onclick: e => press(e.currentTarget, { type: 'spawn', idx }) },
+    const b = h(`button.r-${d.rarity}`, { type: 'button', style: 'border:3px solid', onclick: e => {
+      if (full) return capNotice();
+      press(e.currentTarget, { type: 'spawn', idx });
+    } },
       icon(c, 'base', d.evolved), String(R.COST[d.rarity]), shade);
     b.classList.add(`r-${d.rarity}`);
     return { b, shade, d, idx };
   });
-  app.append(h('.row.top', null, btn('退却', onQuit), h('.grow', null, status)),
+  document.body.classList.add('battle');
+  app.append(h('.row.top', null, btn('退却', onQuit, 'back'), h('.grow', null, status)),
     h('.hud', null, left, mid, right), canvas,
     h('.panel', null, h('.row', null, h('.grow', null, chooruText, h('.bar.chooru', null, chooruBar)), up),
       h('.deck', null, ...buttons.map(x => x.b))));
@@ -508,10 +692,12 @@ function battleUI({ deck, past, background, seed, mySide, onCmd, onQuit, title, 
       up.textContent = next ? `最大UP ${next.cost}` : '最大';
       up.disabled = !next || me.chooru < next.cost;
       const count = state.units.filter(u => u.side === mySide).length;
+      full = count >= R.UNIT_CAP;
       for (const x of buttons) {
         const wait = Math.max(0, me.ready[x.idx] - state.tick) / R.TICK_RATE;
-        x.shade.style.height = `${Math.min(100, wait / R.RESPAWN[x.d.rarity] * 100)}%`;
-        x.b.disabled = wait > 0 || me.chooru < R.COST[x.d.rarity] || count >= R.UNIT_CAP;
+        x.shade.style.height = `${Math.min(100, wait / (R.RESPAWN[x.d.rarity] / (me.haste || 1)) * 100)}%`;
+        // 上限のときは押せるままにして、押したら知らせる
+        x.b.disabled = !full && (wait > 0 || me.chooru < R.COST[x.d.rarity]);
       }
       arena.draw(state);
     },

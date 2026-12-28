@@ -14,7 +14,7 @@ export function newSave(content, playerId) {
   const eco = content.gacha.economy;
   const save = {
     version: SAVE_VERSION, playerId, tier: 1, xp: eco.startXp, cans: eco.startCans,
-    chars: {}, castleLevel: 1, chooruLevel: 1, walletLevel: 1, formation: [], unlocked: [], cleared: [], gachaHistory: [],
+    chars: {}, castleLevel: 1, chooruLevel: 1, walletLevel: 1, deployLevel: 1, formation: [], unlocked: [], cleared: [], gachaHistory: [],
     settings: { reduceFx: false },
   };
   for (const id of eco.starters) if (content.characters.some(c => c.id === id)) {
@@ -71,7 +71,7 @@ export const enemyLevelFor = (save, stage) => {
   return cfg.mode === 'fixed' ? cfg.value : auto + (cfg.mode === 'bonus' ? cfg.value : 0);
 };
 
-export const castleSide = save => ({ castleHp: R.castleHp(save.castleLevel), regen: R.chooruSpeed(save.chooruLevel || 1), bonus: R.walletBonus(save.walletLevel || 1) });
+export const castleSide = save => ({ castleHp: R.castleHp(save.castleLevel), regen: R.chooruSpeed(save.chooruLevel || 1), bonus: R.walletBonus(save.walletLevel || 1), haste: R.haste(save.deployLevel || 1) });
 
 export function stageSetup(save, content, stageId, seed) {
   const stage = orderedStages(content).find(s => s.id === stageId) || fail('ステージが見つかりません');
@@ -173,10 +173,10 @@ export function pullGacha(save, content, type, count, rand = Math.random, now = 
 }
 
 export function levelUp(save, content, target) {
-  const key = target === 'castle' ? 'castleLevel' : target === 'chooru' ? 'chooruLevel' : target === 'wallet' ? 'walletLevel' : null;
+  const key = target === 'castle' ? 'castleLevel' : target === 'chooru' ? 'chooruLevel' : target === 'wallet' ? 'walletLevel' : target === 'deploy' ? 'deployLevel' : null;
   const obj = key ? null : (owns(save, target) ? save.chars[target] : fail('未所持のキャラクターです'));
   const lv = obj ? obj.level : save[key] || 1;
-  if (lv >= (obj ? R.MAX_LEVEL : target === 'wallet' ? R.WALLET_MAX : R.CASTLE_MAX)) fail('最大レベルです');
+  if (lv >= (obj ? R.MAX_LEVEL : target === 'wallet' ? R.WALLET_MAX : target === 'deploy' ? R.HASTE_MAX : R.CASTLE_MAX)) fail('最大レベルです');
   const cost = obj ? R.xpToNext(lv) : R.castleXp(lv);
   if (save.xp < cost) fail('XPが足りません');
   save.xp -= cost;
@@ -217,7 +217,23 @@ export function setName(save, value) {
 
 // ---------- ログインボーナス・配布・DPRコード ----------
 export const CODE_LENGTH = 70;
-export const cleanCode = value => String(value ?? '').replace(/\s/g, '');
+export const cleanCode = value => String(value ?? '').normalize('NFKC').replace(/\s/g, '');
+
+// 引き継ぎコード: 26文字。見間違えやすい文字は使わず、記号は # ; *
+export const TRANSFER_LENGTH = 26;
+const TRANSFER_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789#;*';
+export const isTransferCode = code => code.length === TRANSFER_LENGTH && /^[A-Za-z0-9#;*]+$/.test(code);
+export function newTransferCode() {
+  let code = '';
+  do {
+    code = '';
+    while (code.length < TRANSFER_LENGTH) {
+      const [n] = crypto.getRandomValues(new Uint8Array(1));
+      if (n < 256 - (256 % TRANSFER_CHARS.length)) code += TRANSFER_CHARS[n % TRANSFER_CHARS.length];
+    }
+  } while (!/[#;*]/.test(code));
+  return code;
+}
 export const jstDate = now => new Date(now + 9 * 3600_000).toISOString().slice(0, 10);   // 日本時間の0時で切り替え
 
 export function claimLogin(save, content, now = Date.now(), gifts = []) {

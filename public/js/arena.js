@@ -95,7 +95,7 @@ export function createArena(canvas, { content, background, seed, mySide, reduceF
       g.translate(x, y + us / 2);
       if (side === 0) g.scale(-1, 1);               // 元画像は左向き
       if (v.hurt > 0) g.rotate(v.hurt * 1.6);
-      if (u.evolved) { g.shadowColor = '#ffd000'; g.shadowBlur = reduceFx ? 0 : 10; }
+      if (u.evolved) { g.shadowColor = '#ffd000'; g.shadowBlur = reduceFx || state.units.length > 30 ? 0 : 10; }
       g.drawImage(spriteCanvas(imageOf(def, u.atk || 'base', u.evolved)), -us / 2, -us / 2, us, us);
       g.restore();
       // 影と、敵味方を示す足元の輪

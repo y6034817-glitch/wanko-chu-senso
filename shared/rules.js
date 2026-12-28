@@ -2,7 +2,11 @@
 export const TICK_RATE = 20;
 export const MAX_LEVEL = 20;
 export const EVOLVE_LEVEL = 10;
-export const UNIT_CAP = 20;
+export const UNIT_CAP = 50;      // プレイヤーが出せる数
+export const ENEMY_CAP = 20;     // ステージの敵の数
+// 城強化の「出撃の速さ」。Lv.10で再出撃の待ち時間が半分になる
+export const HASTE_MAX = 10;
+export const haste = lv => 1 + (lv - 1) / (HASTE_MAX - 1);
 export const FIELD = { allyCastle: 100, enemyCastle: 0, allySpawn: 97, enemySpawn: 3, width: 8, knockback: 4 };
 export const HIT_RATE = 0.7;
 export const ATTACK_TYPES = ['bite', 'physical', 'magic'];

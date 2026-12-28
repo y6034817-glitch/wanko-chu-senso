@@ -62,6 +62,8 @@ export async function cloudBackend(cloud, askProfile) {
         try {
           const r = await cloud.fn(op, args);
           if (r.save) api.save = r.save;
+          // ほかの端末へ引き継がれた後は、登録画面に戻る
+          else if (op === 'sync' && api.save) location.reload();
           return r.result;
         } catch (e) {
           if (e.status || i >= tries) throw e;
@@ -70,6 +72,8 @@ export async function cloudBackend(cloud, askProfile) {
       }
     },
     openMatch: () => matchSocket(cloud, api),
+    transfer: code => api.call('transfer', { code }),
+    forget: () => {},
   };
   if (cloud.hasSession()) await api.call('sync');
   for (let error = '', last = {}; !api.save;) {
@@ -142,7 +146,7 @@ function matchSocket(cloud, api) {
       if (b.tick < 1) return;
       emit({ type: 'state', events: pending.splice(0), state: {
         tick: b.tick, result: b.result,
-        sides: b.sides.map(s => ({ castleHp: s.castleHp, castleMax: s.castleMax, chooru: Math.floor(s.chooru), level: s.level, bonus: s.bonus, ready: s.ready })),
+        sides: b.sides.map(s => ({ castleHp: s.castleHp, castleMax: s.castleMax, chooru: Math.floor(s.chooru), level: s.level, bonus: s.bonus, haste: s.haste, ready: s.ready })),
         units: b.units.map(u => ({ uid: u.uid, side: u.side, id: u.def.id, x: u.x, evolved: !!u.def.evolved, atk: u.atkT >= 0 ? u.atkType : null, atkT: u.atkT, moving: u.moving })),
       } });
     };

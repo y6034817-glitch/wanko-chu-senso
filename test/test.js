@@ -92,9 +92,9 @@ await test('城の2種類の強化', () => {
   for (let i = 1; i < R.CASTLE_MAX; i++) A.levelUp(save, C, 'chooru');
   assert.equal(3_000_000 - save.xp, 1_115_000);
   assert.throws(() => A.levelUp(save, C, 'chooru'));
-  assert.deepEqual(A.castleSide(save), { castleHp: 5000, regen: 345, bonus: 0 });
+  assert.deepEqual(A.castleSide(save), { castleHp: 5000, regen: 345, bonus: 0, haste: 1 });
   const old = A.migrate({ castleLevel: 12, chars: {} }, C, 'y');      // 今までのセーブは体力に反映
-  assert.deepEqual(A.castleSide(old), { castleHp: 10500, regen: 100, bonus: 0 });
+  assert.deepEqual(A.castleSide(old), { castleHp: 10500, regen: 100, bonus: 0, haste: 1 });
   const gain = regen => { const b = createBattle({ seed: 1, mode: 'pvp', sides: [{ castleHp: 1, deck: [] }, { castleHp: 1, deck: [], regen }] }); step(b); return b.sides[1].chooru - R.CHOORU_START; };
   assert.ok(Math.abs(gain(345) / gain(100) - 3.45) < 1e-6);
 });
@@ -145,6 +145,30 @@ await test('管理ページの編集は指定した項目だけを変える', ()
   A.adminEdit(save, C, { stage: 0 });
   assert.deepEqual([save.cleared.length, save.unlocked.length], [0, 1]);
   assert.throws(() => A.adminEdit(save, C, { cans: -1 }));
+});
+
+await test('出撃の速さは最大で待ち時間が半分。味方は50体まで', () => {
+  const save = A.newSave(C, 'x');
+  save.xp = 100000;
+  for (let i = 1; i < R.HASTE_MAX; i++) A.levelUp(save, C, 'deploy');
+  assert.equal(100000 - save.xp, 45000);
+  assert.throws(() => A.levelUp(save, C, 'deploy'));
+  assert.equal(A.castleSide(save).haste, 2);
+  const deck = [A.unitDef(C.characters.find(c => c.id === save.formation[0]), 1)];
+  const b = createBattle({ seed: 1, mode: 'pvp', sides: [{ castleHp: 1e6, deck }, { castleHp: 1e6, deck, haste: 2 }] });
+  assert.ok(command(b, 0, { type: 'spawn', idx: 0 }) && command(b, 1, { type: 'spawn', idx: 0 }));
+  assert.equal(b.sides[1].ready[0] * 2, b.sides[0].ready[0]);
+  let n = 1;
+  for (;; n++) { b.sides[0].chooru = 5000; b.sides[0].ready[0] = 0; if (!command(b, 0, { type: 'spawn', idx: 0 })) break; }
+  assert.equal(n, R.UNIT_CAP);
+});
+
+await test('引き継ぎコードは26文字で、記号は # ; * だけ', () => {
+  for (let i = 0; i < 200; i++) {
+    const code = A.newTransferCode();
+    assert.ok(code.length === 26 && A.isTransferCode(code) && /[#;*]/.test(code));
+  }
+  assert.ok(!A.isTransferCode('a'.repeat(70)));
 });
 
 await test('全ドット絵が8×8・32色の範囲内', () => {

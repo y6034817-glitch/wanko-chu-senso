@@ -137,3 +137,63 @@ table.stats td,table.stats th{padding:5px 4px;border-bottom:1px solid #0001;text
 .versus-side b{font-size:18px;overflow-wrap:anywhere}
 .match-count{font-size:44px;font-weight:bold;margin:4px 0;font-variant-numeric:tabular-nums}
 .matching .btn,.matching button{margin-top:14px}
+/* 固定ヘッダーと大きい戻るボタン */
+.topbar{position:sticky;top:0;z-index:5;margin:0 -10px;padding:calc(4px + env(safe-area-inset-top)) 10px 2px;background:#fff4dcf2;border-radius:0 0 18px 18px;box-shadow:0 4px 12px #7a4a2122}
+.topbar .row{margin:4px 0;flex-wrap:nowrap}.topbar .res{margin:8px 0 6px}
+button.back{min-height:48px;min-width:110px;font-size:17px}
+.modal>button:last-child,.modal>.actions{position:sticky;bottom:-18px;z-index:2}
+.modal>button:last-child{display:block;width:100%;min-height:48px;margin-top:10px}
+.actions{display:flex;gap:10px;background:#fff8ec;padding:8px 0}.actions button{flex:1;min-height:48px}
+button.danger,.linkbutton{background:linear-gradient(#ff8787,#e03131);color:#fff;box-shadow:0 4px 0 #9b1c1c}
+.linkbutton{display:block;text-align:center;font-weight:bold;text-decoration:none;border-radius:16px;padding:12px;background:linear-gradient(#69db7c,#2f9e44);box-shadow:0 4px 0 #1d6b2d;margin:8px 0}
+.modal ol{padding-left:1.4em;line-height:2}
+textarea.code{user-select:text;resize:none}
+/* ON/OFFスイッチ */
+.setting{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px;font-weight:bold;border-bottom:1px solid #0001}
+button.switch{flex:none;width:62px;height:34px;padding:0;border:0;border-radius:17px;background:#adb5bd;box-shadow:inset 0 1px 4px #0004;position:relative}
+button.switch:active:enabled{transform:none;box-shadow:inset 0 1px 4px #0004}
+button.switch i{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0005;transition:left .18s}
+button.switch.on{background:#37b24d}button.switch.on i{left:31px}
+/* リセット確認 */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.choices button{min-height:52px}
+.modal.serious{background:#fff;border:1px solid #868e96;border-radius:12px;color:#212529;text-align:center;animation:none}
+.serious button{display:block;width:100%;min-height:56px;margin-top:14px;border:0;border-radius:8px;box-shadow:none;text-shadow:none}
+.serious button.cancel{position:static;background:#ced4da;color:#212529}
+button.hold{position:relative;overflow:hidden;background:#e03131;color:#fff;touch-action:none;user-select:none;-webkit-touch-callout:none}
+button.hold:active:enabled{transform:none;box-shadow:none}
+.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:#7a0b0b}.hold span{position:relative;pointer-events:none}
+/* キャラ(編成と育成) */
+.tray{position:sticky;top:var(--top,112px);z-index:4;padding:8px}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:4px}
+.slot{min-width:0;min-height:74px;display:flex;border-radius:12px;border:2px dashed #d3b894}
+.slot .empty{margin:auto;color:#b89b7a;font-size:24px}
+.slot .cell{width:100%;padding:2px;gap:0;border-width:2px;border-radius:10px;box-shadow:none}
+.slot .cell canvas{width:36px;height:36px}.slot .cell b{font-size:10px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.slot .lv{font-size:9px}.slot .more{display:none}
+.cell{-webkit-touch-callout:none;min-width:0}.cell canvas{pointer-events:none}.cell b{overflow-wrap:anywhere}
+.cell.dragging{opacity:.35}
+.ghost{position:fixed;left:0;top:0;width:70px;height:70px;z-index:30;pointer-events:none;filter:drop-shadow(0 8px 6px #0006)}
+.ghost canvas{width:70px;height:70px}
+/* 画面の大きさ・向きへの対応 */
+#app{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+body{min-height:100dvh;overflow-wrap:anywhere}
+.modal{max-height:min(88vh,88dvh)}
+.res span{min-width:0}
+body.battle #app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:1100px;padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(4px + env(safe-area-inset-bottom));overflow:hidden;animation:none}
+body.battle #arena{flex:1;min-height:0;height:auto}
+body.battle .top{margin:0 0 2px}body.battle .panel{margin-top:5px;padding-bottom:8px}body.battle .panel .row{margin:5px 0}
+@media (orientation:landscape) and (min-width:640px){
+  .deck{grid-template-columns:repeat(10,1fr);gap:4px}
+  .slots{grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+@media (max-height:520px){
+  .topbar{display:flex;align-items:center;gap:10px}.topbar .row{flex:1;margin:0}.topbar .res{flex:1;margin:0}
+  button.back{min-height:40px}.tray{padding:4px}.tray>small{display:none}.slot{min-height:64px}
+  .hero{height:150px}
+  body.battle button.back{padding:4px 12px}body.battle .hud{margin:2px 0}body.battle .panel{padding:0 6px 5px}body.battle .panel .row{margin:3px 0}
+  body.battle .panel .row button{padding:5px 10px}.deck canvas{width:30px;height:30px}.deck button{padding:2px;font-size:11px}
+}
+@media (max-width:360px){
+  .menu{gap:8px}.tile{padding:10px 8px;column-gap:7px}.tile .ic{width:34px;height:34px}.tile b{font-size:14px}.res span{font-size:12px}
+  .slot .lv{font-size:8px}
+}

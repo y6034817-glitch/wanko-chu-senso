@@ -43,3 +43,7 @@ CREATE TABLE IF NOT EXISTS gifts (
   active INTEGER NOT NULL DEFAULT 1,
   created_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS transfer_codes (
+  player_id TEXT PRIMARY KEY,
+  hash TEXT NOT NULL UNIQUE
+);
