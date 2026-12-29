@@ -266,10 +266,11 @@ export function ranking(players, meId, kind) {
 }
 
 // 管理ページからの編集。指定された項目だけを変える。stage は「この番号までクリア済み」(報酬は配らない)
-export function adminEdit(save, content, { cans, xp, stage }) {
+export function adminEdit(save, content, { cans, xp, stage, tier }) {
   const whole = (v, name) => (Number.isInteger(v) && v >= 0 && v <= 1e9 ? v : fail(`${name}は0以上の整数で入力してください`));
   if (cans !== undefined) save.cans = whole(cans, 'わんこ缶');
   if (xp !== undefined) save.xp = whole(xp, 'XP');
+  if (tier !== undefined) save.tier = whole(tier, 'TIER') || fail('TIERは1以上で入力してください');
   if (stage !== undefined) {
     whole(stage, 'ステージ番号');
     save.cleared = orderedStages(content).filter(s => s.number <= stage).map(s => s.id);

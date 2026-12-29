@@ -79,7 +79,7 @@ export async function stateOf(s) {
 export async function actionOn(s, { op, ...a }) {
   if (op === 'players') return { players: await s.players(String(a.q || '').replace(/[*%(),]/g, '').slice(0, 12)) };
   if (op === 'editPlayer') {
-    const changes = Object.fromEntries(['cans', 'xp', 'stage'].filter(k => a[k] !== undefined).map(k => [k, a[k]]));
+    const changes = Object.fromEntries(['tier', 'cans', 'xp', 'stage'].filter(k => a[k] !== undefined).map(k => [k, a[k]]));
     await s.editPlayer(String(a.id).replace(/[^a-zA-Z0-9-]/g, ''), changes);
     return {};
   }

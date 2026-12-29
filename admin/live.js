@@ -20,7 +20,7 @@ async function localStore() {
       const row = db.prepare('SELECT tier, save FROM players WHERE id = ?').get(id);
       if (!row) throw new Error('プレイヤーが見つかりません');
       const save = adminEdit({ ...migrate(JSON.parse(row.save), C, id), tier: row.tier }, C, changes);
-      run('UPDATE players SET save = ?, updated_at = ? WHERE id = ?', JSON.stringify(save), Date.now(), id);
+      run('UPDATE players SET save = ?, tier = ?, updated_at = ? WHERE id = ?', JSON.stringify(save), save.tier, Date.now(), id);
     },
     codes: () => db.prepare(`SELECT hash, hint, memo, used_by AS usedBy, used_at AS usedAt,
       (SELECT json_extract(save, '$.name') FROM players WHERE id = used_by) AS name FROM dpr_codes ORDER BY created_at DESC`).all(),

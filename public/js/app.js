@@ -37,7 +37,32 @@ function toast(msg) {
 const close = () => overlay.replaceChildren();
 const modal = (...kids) => overlay.replaceChildren(h('.modal', null, ...kids));
 let busy = false;
+let wantedFormation = null, formationSaving = null;
+function saveFormation(ids) {
+  const confirmed = S().formation;
+  wantedFormation = ids;
+  S().formation = ids;
+  formationSaving ||= (async () => {
+    let good = confirmed;
+    try {
+      while (wantedFormation) {
+        const next = wantedFormation;
+        wantedFormation = null;
+        await be.call('setFormation', { ids: next });
+        good = next;
+        if (wantedFormation) S().formation = wantedFormation;   // 保存中にまた動かした分
+      }
+    } catch (e) {
+      wantedFormation = null;
+      S().formation = good;
+      toast('編成を保存できませんでした');
+      if (be.online) await be.call('sync').catch(() => {});
+      if (app.querySelector('.tray')) update(characters);
+    } finally { formationSaving = null; }
+  })();
+}
 async function act(op, args) {
+  await formationSaving;
   if (busy) return null;
   busy = true;
   try { return await be.call(op, args); }
@@ -55,7 +80,9 @@ function countUp(el, to) {
   return el;
 }
 const who = () => S().name || S().playerId;
-const resources = () => h('.res', null, h('span', null, `TIER ${S().tier}`), h('span', null, `XP ${fmt(S().xp)}`), h('span', null, `缶 ${fmt(S().cans)}`));
+const resources = () => h('.res', null, h('span', null, `TIER ${S().tier}`), h('span', null, `XP ${fmt(S().xp)}`), h('span', null, can(fmt(S().cans))));
+// わんこ缶はアイコンで表す
+const can = text => h('span.can-amount', null, h('img.can', { src: 'icons/can.png', alt: '缶', draggable: 'false' }), text);
 const attrTag = a => h(`span.tag.a-${a}`, null, R.ATTR_NAMES[a]);
 
 // 線画アイコン(自作SVG)
@@ -114,6 +141,23 @@ function show(render) {
   render();
   scrollTo(0, 0);
 }
+// 同じ画面の描き直し: 出現アニメーションもスクロール位置の移動もさせない
+function update(render) {
+  const y = scrollY;
+  cleanup?.(); cleanup = null;
+  app.style.animation = 'none';
+  document.body.classList.toggle('lowfx', !!be?.save.settings.reduceFx);
+  app.replaceChildren();
+  render();
+  scrollTo(0, y);
+}
+// 開いているポップアップの中身だけを描き直す
+function repaint(open) {
+  const top = overlay.firstElementChild?.scrollTop || 0;
+  open();
+  const box = overlay.firstElementChild;
+  if (box) { box.classList.add('still'); box.scrollTop = top; }
+}
 // 戻るボタンと所持品は、スクロールしても上に残る
 const header = title => [h('.topbar', null, h('.row', null, btn('← もどる', () => show(main), 'back'), h('h2.grow', null, title)), resources())];
 const respawnText = c => `${Math.round(R.RESPAWN[c.rarity] / R.haste(S().deployLevel || 1) * 10) / 10}秒`;
@@ -170,11 +214,11 @@ async function claimLogin() {
   try {
     const r = await be.call('login');
     if (!r.bonus && !r.gifts.length) return;
-    show(main);
+    update(main);
     modal(h('h2', null, 'ログインボーナス'),
-      r.bonus > 0 && h('.big.hop', null, `わんこ缶 +${fmt(r.bonus)}`),
+      r.bonus > 0 && h('.big.hop', null, can(`+${fmt(r.bonus)}`)),
       r.bonus > 0 && h('p', { style: 'text-align:center' }, `${S().dpr ? 'DPRモード / ' : ''}通算 ${r.days}日目`),
-      ...r.gifts.map(g => h('.card', null, h('b', null, `プレゼント: わんこ缶 +${fmt(g.cans)}`), g.message && h('p', null, g.message))),
+      ...r.gifts.map(g => h('.card', null, h('b', null, 'プレゼント: ', can(`+${fmt(g.cans)}`)), g.message && h('p', null, g.message))),
       h('.row.center', null, btn('受け取る', close, 'main')));
   } catch { toast('ログインボーナスを受け取れませんでした。通信を確認してください'); }
   finally { claiming = false; }
@@ -292,7 +336,7 @@ async function toggleFx(e) {
   // 演出を戻したときに、開いている画面の出現アニメーションが再生されないようにする
   for (const x of [app, el.closest('.modal')]) if (x) x.style.animation = 'none';
   document.body.classList.toggle('lowfx', on);
-  cleanup?.(); cleanup = null; app.replaceChildren(); main();   // 後ろのホーム画面に反映
+  update(main);   // 後ろのホーム画面に反映
 }
 function settings() {
   const s = S().settings;
@@ -301,7 +345,7 @@ function settings() {
     switchRow('BGM', bgmEnabled(), e => { setBgm(!bgmEnabled()); setSwitch(e.currentTarget, bgmEnabled()); }),
     h('.row', null, btn(`名前: ${S().name || '未設定'}(変更)`, async () => {
       const name = await askName(S().name, () => { close(); settings(); });
-      if (await act('setName', { name })) { show(main); settings(); }
+      if (await act('setName', { name })) { update(main); repaint(settings); }
     })),
     h('p', null, `現在: ${be.online ? 'オンラインデータ' : 'オフラインデータ'}。2つは別々に保存され、混ざりません。`),
     h('.row', null, btn(be.online ? 'オフラインに切り替え' : 'オンラインに切り替え', () => { close(); reading(be.online ? 'offline' : 'online'); }),
@@ -430,7 +474,7 @@ function castleModal() {
       h('p', null, `${value(lv)}${max ? '(最大)' : ` → ${value(lv + 1)}`}`),
       h('p', null, h('small', null, max ? note : `必要XP ${fmt(R.castleXp(lv))}`)),
       btn('レベルアップ', async () => {
-        if (await act('levelUp', { target })) { show(main); castleModal(); toast(`${title}がレベルアップ!`); }
+        if (await act('levelUp', { target })) { update(main); repaint(castleModal); toast(`${title}がレベルアップ!`); }
       }, 'main', max || S().xp < R.castleXp(lv)));
   };
   modal(h('h2', null, '城の育成'), h('p', null, `所持XP ${fmt(S().xp)}`),
@@ -445,10 +489,10 @@ function xpShop() {
   const input = h('input', { type: 'number', min: 10, step: 10, value: 10, style: 'font-size:18px;width:110px;padding:6px' });
   const out = h('b', null, '= 1,000 XP');
   input.oninput = () => { out.textContent = `= ${fmt((+input.value || 0) * 100)} XP`; };
-  modal(h('h2', null, 'XP購入(10缶 = 1,000XP)'), h('p', null, `所持わんこ缶 ${fmt(S().cans)}`),
-    h('.row', null, input, h('span', null, '缶'), out),
+  modal(h('h2', null, 'XP購入(', can('10'), ' = 1,000XP)'), h('p', null, '所持 ', can(fmt(S().cans))),
+    h('.row', null, can(''), input, out),
     h('.row', null, btn('全部', () => { input.value = Math.floor(S().cans / 10) * 10; input.oninput(); }),
-      btn('購入', async () => { const r = await act('buyXp', { cans: +input.value }); if (r) { show(main); toast(`${fmt(r.xp)} XPを購入しました`); } }, 'main'),
+      btn('購入', async () => { const r = await act('buyXp', { cans: +input.value }); if (r) { close(); update(main); toast(`${fmt(r.xp)} XPを購入しました`); } }, 'main'),
       btn('閉じる', close)));
 }
 
@@ -527,8 +571,8 @@ function characters() {
   const owned = C.characters.filter(c => S().chars[c.id])
     .sort((a, b) => R.RARITIES.indexOf(b.rarity) - R.RARITIES.indexOf(a.rarity));
   const form = S().formation.filter(char);
-  const redraw = () => { const y = scrollY; show(characters); scrollTo(0, y); };
-  const set = async ids => { if (await act('setFormation', { ids })) redraw(); };
+  const redraw = () => update(characters);
+  const set = ids => { saveFormation(ids); close(); redraw(); };
   const drop = id => target => {
     const at = form.indexOf(id), slot = target?.closest('.slot');
     if (!slot) {
@@ -574,7 +618,7 @@ function detail(c, redraw, set) {
         if (!r) return;
         redraw();
         if (r.evolved) modal(h('.big', null, '進化!'), h('.reveal.ur', null, icon(c, 'base', true)), h('p', null, 'HPと攻撃力がさらに20%アップ!'), btn('OK', close));
-        else { detail(c, redraw, set); toast(`Lv.${r.level} にレベルアップ!`); }
+        else { repaint(() => detail(c, redraw, set)); toast(`Lv.${r.level} にレベルアップ!`); }
       }, 'main', max || S().xp < R.xpToNext(lv)),
       btn(inForm ? '編成から外す' : '編成に入れる', () => set(inForm ? S().formation.filter(i => i !== c.id) : [...S().formation, c.id]), 'blue',
         inForm ? S().formation.length <= 1 : S().formation.length >= R.FORMATION_SIZE),
@@ -609,7 +653,7 @@ function gacha() {
     };
     const draw = async count => {
       const r = await act('gacha', { type, count });
-      if (r) { show(gacha); gachaShow(r.results, { run: () => draw(count), can: () => S().cans >= g.cost * count }); }
+      if (r) { update(gacha); gachaShow(r.results, { run: () => draw(count), can: () => S().cans >= g.cost * count }); }
     };
     const stars = A.gachaPool(C, type, now).filter(c => c.rarity === 'UR' || c.rarity === 'SR')
       .sort((a, b) => R.RARITIES.indexOf(b.rarity) - R.RARITIES.indexOf(a.rarity)).slice(0, 5);
@@ -617,8 +661,8 @@ function gacha() {
       h('.showcase', null, ...stars.map((c, i) => h(`span.r-${c.rarity}`, { style: `animation-delay:${i * 0.15}s`, onclick: () => charInfo(c) }, icon(c), h('small', null, c.rarity)))),
       events.map(e => h('p', null, `開催中: ${e.name}(${e.endAt ? new Date(e.endAt).toLocaleDateString('ja-JP') + 'まで' : ''})`)),
       h('p', null, limited.length ? '開催中のSR・URは限定わんこだけ!' : 'わんこやXPが手に入る!'),
-      h('.row', null, btn(`1回 ${g.cost}缶`, () => draw(1), 'main', S().cans < g.cost),
-        btn(`10回 ${g.cost * 10}缶`, () => draw(10), 'blue', S().cans < g.cost * 10),
+      h('.row', null, btn(['1回 ', can(g.cost)], () => draw(1), 'main', S().cans < g.cost),
+        btn(['10回 ', can(g.cost * 10)], () => draw(10), 'blue', S().cans < g.cost * 10),
         btn('排出一覧', function list() {
           modal(h('h2', null, g.name), h('p', null, 'キャラをタップするとステータスが見られます'), limited.length ? h('p', null, odds()) : '',
             h('.grid', null, ...A.gachaPool(C, type, Date.now()).map(c => h(`button.cell.r-${c.rarity}`, { type: 'button', onclick: () => charInfo(c, list) },
@@ -635,8 +679,8 @@ function gachaShow(results, again) {
       const attrs = { style: `animation-delay:${i * 0.08}s` };
       return r.kind === 'xp'
         ? h('.cell.card.xp', attrs, h('b', null, 'XP'), fmt(r.xp))
-        : h(`.cell.card.r-${r.rarity}`, { ...attrs, onclick: () => charInfo(char(r.id), summary) }, icon(char(r.id), 'base', r.level >= R.EVOLVE_LEVEL), h('b', null, char(r.id).name), h('span', null, r.rarity), h(r.isNew ? 'em.new' : 'span', null, label(r)));
-    })), h('.row.center', null, btn('OK', () => show(gacha), 'main'), again && btn('もう一回', again.run, 'blue', !again.can())));
+        : h(`.cell.card.r-${r.rarity}`, { ...attrs, onclick: () => charInfo(char(r.id), () => repaint(summary)) }, icon(char(r.id), 'base', r.level >= R.EVOLVE_LEVEL), h('b', null, char(r.id).name), h('span', null, r.rarity), h(r.isNew ? 'em.new' : 'span', null, label(r)));
+    })), h('.row.center', null, btn('OK', () => { close(); update(gacha); }, 'main'), again && btn('もう一回', again.run, 'blue', !again.can())));
   };
   if (S().settings.reduceFx) return summary();
   playGacha({ results, root: overlay, charOf: char, onDone: summary });
@@ -726,6 +770,7 @@ function battleUI({ deck, past, background, seed, mySide, onCmd, onQuit, title, 
 }
 
 async function startStage(stage) {
+  await formationSaving;   // 並べ替えた直後でも、新しい編成で始める
   const started = await act('stageStart', { stageId: stage.id });
   if (!started) return;
   show(() => {
@@ -766,7 +811,7 @@ async function startStage(stage) {
       if (!r) return modal(h('h2', null, '結果を送信できませんでした'), h('.row', null, btn('再送する', finish, 'main'), btn('あきらめる', back)));
       if (!r.win) return modal(h('.big', null, '敗北…'), h('p', null, '何度でも無料で再挑戦できます'), h('.row.center', null, btn('再挑戦', () => startStage(stage), 'main'), btn('もどる', back)));
       modal(h('.big.hop', null, '勝利!'), h('.big', null, '+', countUp(h('span'), r.xp), ' XP'),
-        h('p', { style: 'text-align:center' }, `わんこ缶 +${r.cans}`),
+        h('p', { style: 'text-align:center' }, can(`+${r.cans}`)),
         h('.big', null, `RANK UP! TIER ${tierBefore} → ${S().tier}`),
         h('.row.center', null, btn('OK', back, 'main')));
     }
@@ -778,7 +823,7 @@ function pvpLobby() {
   app.append(...header('オンライン対戦'), h('.card', null,
     h('p', null, 'ランダムマッチ 1対1 / 5分。切断・退出は敗北になります。'),
     h('p', null, 'WIN +5,000XP・TIER+1 / DRAW +1,000XP / LOSE 0'),
-    be.online ? btn('対戦相手を探す', () => show(pvpMatch), 'blue') : h('p', null, '対戦するには設定からオンラインに切り替えてください。')));
+    be.online ? btn('対戦相手を探す', async () => { await formationSaving; show(pvpMatch); }, 'blue') : h('p', null, '対戦するには設定からオンラインに切り替えてください。')));
 }
 function pvpMatch() {
   const msg = h('p.match-title', null, '接続中'), time = h('p.match-time', null, '0:00');

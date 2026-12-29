@@ -145,6 +145,9 @@ await test('管理ページの編集は指定した項目だけを変える', ()
   A.adminEdit(save, C, { stage: 0 });
   assert.deepEqual([save.cleared.length, save.unlocked.length], [0, 1]);
   assert.throws(() => A.adminEdit(save, C, { cans: -1 }));
+  A.adminEdit(save, C, { tier: 9 });
+  assert.equal(save.tier, 9);
+  assert.throws(() => A.adminEdit(save, C, { tier: 0 }));
 });
 
 await test('出撃の速さは最大で待ち時間が半分。味方は50体まで', () => {

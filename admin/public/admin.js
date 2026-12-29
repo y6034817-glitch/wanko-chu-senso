@@ -353,13 +353,13 @@ function users() {
     };
     return h('.card', null,
       h('p', null, h('b', null, p.name), ` TIER ${p.tier} / 最終更新 ${new Date(p.updatedAt).toLocaleString('ja-JP')} / ID ${p.id.slice(0, 8)}`),
-      h('.form', null, input('cans', 'わんこ缶'), input('xp', 'XP'), input('stage', '何番のステージまでクリア')),
+      h('.form', null, input('tier', 'TIER'), input('cans', 'わんこ缶'), input('xp', 'XP'), input('stage', '何番のステージまでクリア')),
       btn('変更を保存', async () => {
         // 書き換えた項目だけを送る
         const changes = {};
-        for (const k of ['cans', 'xp', 'stage']) if (inputs[k].value !== '' && Number(inputs[k].value) !== p[k]) changes[k] = Number(inputs[k].value);
+        for (const k of ['tier', 'cans', 'xp', 'stage']) if (inputs[k].value !== '' && Number(inputs[k].value) !== p[k]) changes[k] = Number(inputs[k].value);
         if (!Object.keys(changes).length) return toast('変更がありません');
-        const names = { cans: 'わんこ缶', xp: 'XP', stage: 'クリア番号' };
+        const names = { tier: 'TIER', cans: 'わんこ缶', xp: 'XP', stage: 'クリア番号' };
         if (!confirm(`${p.name} を変更しますか?\n${Object.entries(changes).map(([k, v]) => `${names[k]}: ${p[k]} → ${v}`).join('\n')}`)) return;
         try { await call({ op: 'editPlayer', id: p.id, ...changes }); toast('保存しました(相手は再読み込みで反映)'); search(); } catch (e) { toast(e.message); }
       }, 'main'));
