@@ -6,7 +6,7 @@ import * as A from '../shared/account.js';
 import * as R from '../shared/rules.js';
 import { getContent, ROOT, CONTENT_DIR } from './content.js';
 import './env.js';
-import { db, createPlayer, authenticate, loadSave, storeSave, transaction, issueTransfer, useTransfer, deletePlayer } from './db.js';
+import { db, createPlayer, authenticate, loadSave, storeSave, transaction, issueTransfer, useTransfer, deletePlayer, ping } from './db.js';
 import { serveStatic, sendJson, readJson } from './static.js';
 import { acceptWebSocket } from './ws.js';
 import { handleSocket } from './match.js';
@@ -44,7 +44,10 @@ const OPS = {
     // 実時間より速い終了報告は拒否
     if ((a.endTick / R.TICK_RATE) * 1000 > Date.now() - row.started_at + 5000) throw new A.GameError('試合時間が不正です');
     db.prepare('DELETE FROM stage_sessions WHERE player_id=?').run(id);
-    return A.finishStage(save, c, JSON.parse(row.setup), a.commands, a.endTick);
+    const setup = JSON.parse(row.setup);
+    const result = A.finishStage(save, c, setup, a.commands, a.endTick);
+    if (result.win) db.prepare('INSERT INTO play_clears (player_id, stage_id, created_at) VALUES (?,?,?)').run(id, setup.stageId, Date.now());
+    return result;
   },
 };
 
@@ -70,6 +73,11 @@ async function api(req, res) {
       if (body.op === 'deleteAccount') {
         transaction(() => deletePlayer(body.id));
         return sendJson(res, 200, { result: {}, save: null });
+      }
+      // セーブは変えない(最終更新の日時もそのまま)
+      if (body.op === 'ping') {
+        transaction(() => ping(body.id, body.args?.end === true));
+        return sendJson(res, 200, { result: true });
       }
       if (body.op === 'issueTransfer') {
         const code = A.newTransferCode();

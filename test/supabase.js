@@ -250,6 +250,34 @@ try {
       assert.throws(() => sqlSync(`set role anon; ${q};`), /permission denied/);
     }
   });
+  await test('タイムライン: 3分で回を分け、裏にある時間は数えず、引き継いでも残る', async () => {
+    const x = await player('じかん'), y = await player();
+    const ping = async end => assert.equal((await x.rpc('w_ping', { p_end: end })).status, 200);
+    const rows = () => sqlSync(`select active || ':' || paused from public.play_sessions where player_id = '${x.uid}' order by id`);
+    const ago = sec => sqlSync(`update public.play_sessions set started_at = started_at - interval '${sec} seconds', last_at = last_at - interval '${sec} seconds' where player_id = '${x.uid}'`);
+    await ping(false); ago(60); await ping(false);
+    assert.equal(rows(), '60:false');
+    await ping(true); ago(120); await ping(false);        // 裏にあった2分は数えない
+    assert.equal(rows(), '60:false');
+    ago(200); await ping(false);
+    assert.equal(rows(), '60:false\n0:false');
+    sqlSync(`select public.w_log_clear('${x.uid}', 'jp01')`);
+    await x.fn('gacha', { type: 'normal', count: 1 });
+    const { code } = (await x.fn('issueTransfer')).json.result;
+    assert.equal((await y.fn('join', { name: '', code })).status, 200);
+    const { liveAction } = await import('../admin/live.js');
+    const { players } = await liveAction({ op: 'timeline', from: Date.now() - 86400000, to: Date.now() + 60000 });
+    const p = players.find(p => p.id === y.uid);
+    assert.equal(p.name, 'じかん');
+    assert.equal(p.sessions.length, 2);
+    assert.ok(p.events.some(e => e.text === 'ステージクリア: 北海道'));
+    for (const q of ['select * from public.play_sessions', 'select * from public.play_clears', 'select public.w_timeline(now(), now())', "select public.w_log_clear(gen_random_uuid(), 'x')"]) {
+      assert.throws(() => sqlSync(`set role authenticated; ${q};`), /permission denied/);
+    }
+    sqlSync(`update public.play_sessions set last_at = now() - interval '31 days', started_at = now() - interval '31 days'`);
+    assert.equal((await a.rpc('w_ping', { p_end: false })).status, 200);
+    assert.equal(sqlSync('select count(*) from public.play_sessions'), '1');
+  });
 } finally {
   sb.close();
   dropDatabase();

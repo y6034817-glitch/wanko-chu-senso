@@ -63,6 +63,19 @@ export function useTransfer(content, code) {
   return { id, token, save: loadSave(id, content) };
 }
 export function deletePlayer(id) {
-  for (const t of ['stage_sessions', 'gacha_history', 'transfer_codes']) db.prepare(`DELETE FROM ${t} WHERE player_id = ?`).run(id);
+  for (const t of ['stage_sessions', 'gacha_history', 'transfer_codes', 'play_sessions', 'play_clears']) db.prepare(`DELETE FROM ${t} WHERE player_id = ?`).run(id);
   db.prepare('DELETE FROM players WHERE id = ?').run(id);
+}
+
+// Supabaseの w_ping と同じ記録のしかた
+export function ping(id, end, now = Date.now()) {
+  const v = db.prepare('SELECT * FROM play_sessions WHERE player_id = ? AND last_at > ? ORDER BY last_at DESC LIMIT 1').get(id, now - 180000);
+  if (v) {
+    db.prepare('UPDATE play_sessions SET last_at = ?, active = ?, paused = ? WHERE id = ?').run(
+      end && v.paused ? v.last_at : now, v.active + (v.paused ? 0 : Math.min(Math.round((now - v.last_at) / 1000), 90)), end ? 1 : 0, v.id);
+  } else if (!end) {
+    db.prepare('INSERT INTO play_sessions (player_id, started_at, last_at) VALUES (?,?,?)').run(id, now, now);
+    db.prepare('DELETE FROM play_sessions WHERE last_at < ?').run(now - 30 * 86400000);
+    db.prepare('DELETE FROM play_clears WHERE created_at < ?').run(now - 30 * 86400000);
+  }
 }

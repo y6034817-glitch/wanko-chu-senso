@@ -206,6 +206,8 @@ export function createHandler(env, fetcher = fetch) {
       const { save, version } = await must(id, C);
       const result = A.finishStage(save, C, row.setup, a.commands, a.endTick);
       if (!await rpc('w_finish_stage', { p_id: id, p_session: a.session, p_save: save, p_version: version })) fail('結果を保存できませんでした。もう一度送ってください');
+      // 記録に失敗してもクリアは取り消さない
+      if (result.win) await rpc('w_log_clear', { p_id: id, p_stage: row.setup.stageId }).catch(e => console.error(e));
       return { result, save };
     },
     async matchJoin(id) {

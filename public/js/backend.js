@@ -71,6 +71,7 @@ export async function onlineBackend(content, askProfile) {
       store.set('wanko.account', { id: r.id, token: r.token });
     },
     forget: () => store.set('wanko.account', null),
+    ping: end => fetch('api/action', { method: 'POST', keepalive: end, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...account, op: 'ping', args: { end } }) }).catch(() => {}),
     openMatch() {
       const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
       ws.addEventListener('open', () => ws.send(JSON.stringify({ type: 'join', ...account })));

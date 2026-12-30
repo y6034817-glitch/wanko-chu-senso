@@ -265,6 +265,28 @@ try {
     p2.ws.close();
   });
 
+  await test('タイムライン: 遊んだ時間が管理ページで読める(最終更新は変えない)', async () => {
+    const c = await post('/api/register', { name: 'じかん' });
+    const before = (await act(c, 'sync')).save;
+    assert.equal((await act(c, 'ping', { end: false })).status, 200);
+    assert.equal((await act(c, 'ping', { end: true })).status, 200);
+    const ap = port + 200;
+    const admin = spawn(process.execPath, ['admin/server.js'], { cwd: ROOT, env: { ...process.env, ADMIN_PORT: ap, WANKO_DB: path.join(tmp, 'test.db'), SUPABASE_URL: '', SUPABASE_SECRET_KEY: '' }, stdio: ['ignore', 'pipe', 'inherit'] });
+    try {
+      await new Promise(ok => admin.stdout.once('data', ok));
+      const res = await fetch(`http://localhost:${ap}/api/live`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: `http://localhost:${ap}` }, body: JSON.stringify({ op: 'timeline', from: Date.now() - 86400000, to: Date.now() + 60000 }) });
+      const { players } = await res.json();
+      assert.equal(players.find(p => p.name === 'じかん').sessions.length, 1);
+    } finally { admin.kill(); }
+    assert.deepEqual((await act(c, 'sync')).save, before);
+    // スマホ管理のHTMLは公開リポジトリに含めないため、手元にあるときだけ確認する
+    const html = path.join(ROOT, 'wanko-admin.html');
+    if (fs.existsSync(html)) {
+      const source = fs.readFileSync(path.join(ROOT, 'admin/public/timeline.js'), 'utf8').replace('export function', 'function');
+      assert.ok(fs.readFileSync(html, 'utf8').replace(/\r/g, '').includes(source.replace(/\r/g, '')), 'wanko-admin.html のタイムラインが古いままです');
+    }
+  });
+
   await test('管理ページの保存がゲームに反映される / 外部からの書き込みは拒否', async () => {
     const ap = port + 100;
     const admin = spawn(process.execPath, ['admin/server.js'], { cwd: ROOT, env: { ...process.env, ADMIN_PORT: ap, WANKO_CONTENT: path.join(tmp, 'content') }, stdio: ['ignore', 'pipe', 'inherit'] });

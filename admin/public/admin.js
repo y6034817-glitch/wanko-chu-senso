@@ -1,6 +1,7 @@
 import { SUPER_CHAPTERS } from '/shared/chapters.js';
 import * as R from '/shared/rules.js';
 import { icon } from '/game/js/sprite.js';
+import { createTimeline } from './timeline.js';
 
 const app = document.getElementById('app');
 let data, manifest, tab = 'updates', draft = null, previewTimer;
@@ -68,7 +69,19 @@ function download(name, obj) {
   a.click(); URL.revokeObjectURL(a.href);
 }
 
-const TABS = { live: '配布・コード', users: 'ユーザー', updates: 'アップデート', characters: 'キャラクター', enemies: '敵', stages: 'ステージ', planets: '宇宙編管理', gacha: 'ガチャ', json: 'JSON' };
+const showTimeline = createTimeline();
+function timeline() {
+  const box = h('div', null, h('p', null, '読み込み中…'));
+  app.append(box);
+  showTimeline(async (from, to) => {
+    const res = await fetch('/api/live', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'timeline', from, to }) });
+    const r = await res.json();
+    if (!res.ok) throw new Error(r.error);
+    return r;
+  }).then(el => box.replaceChildren(el)).catch(e => box.replaceChildren(h('p', null, e.message)));
+}
+
+const TABS = { live: '配布・コード', users: 'ユーザー', timeline: 'タイムライン', updates: 'アップデート', characters: 'キャラクター', enemies: '敵', stages: 'ステージ', planets: '宇宙編管理', gacha: 'ガチャ', json: 'JSON' };
 function render() {
   clearInterval(previewTimer);
   app.replaceChildren(h('h1', null, 'UPDATE MANAGER'), h('p', { style: 'text-align:center' }, `コンテンツ v${manifest.version}`),
@@ -79,7 +92,7 @@ function render() {
       toast(res.ok ? `公開しました (v${r.version})` : r.error);
     }, 'blue')),
     h('.row.center', null, ...Object.entries(TABS).map(([k, t]) => btn(t, () => { tab = k; draft = null; render(); }, k === tab ? 'sel' : ''))));
-  ({ live, users, updates, characters: () => unitTab('characters'), enemies: () => unitTab('enemies'), stages, planets, gacha, json })[tab]();
+  ({ live, users, timeline, updates, characters: () => unitTab('characters'), enemies: () => unitTab('enemies'), stages, planets, gacha, json })[tab]();
 }
 function listCard(items, label, onPick, onNew, extra) {
   return h('.card', null, h('.row', null, btn('+ 新規作成', onNew, 'main'), extra), h('.list', null, ...items.map(x => btn(label(x), () => onPick(x), draft?.id === x.id ? 'sel' : ''))));

@@ -266,6 +266,7 @@ async function reading(mode = store.get('wanko.mode') || 'online') {
     screen.update('audio', 1, '完了!');
     await new Promise(ok => setTimeout(ok, 200));   // 100%が見える一瞬だけ待つ
     show(main);
+    recordPlayTime();
     if (info.stale) toast('通信できないため、前回のデータを使っています');
     else if (info.updated) toast(`データを v${info.manifest.version} に更新しました`);
     await claimLogin();
@@ -278,6 +279,18 @@ async function reading(mode = store.get('wanko.mode') || 'online') {
         if (confirm('今のアカウントのデータは使えなくなります。よろしいですか?')) { store.set('wanko.account', null); store.set('wanko.cloud', null); reading(mode); }
       })));
   }
+}
+
+// 画面を表示している間だけ、1分ごとにサーバーへ知らせる(オフラインは記録しない)
+let recording = false;
+function recordPlayTime() {
+  if (recording || !be.ping) return;
+  recording = true;
+  const visible = () => document.visibilityState === 'visible';
+  if (visible()) be.ping(false);
+  setInterval(() => { if (visible()) be.ping(false); }, 60000);
+  document.addEventListener('visibilitychange', () => be.ping(!visible()));
+  addEventListener('pagehide', () => be.ping(true));
 }
 
 // スマホ管理で書いたお知らせ。読めなくてもゲームは始められるようにする
@@ -527,7 +540,7 @@ function stageSelect(chapter) {
 // 長押し(マウスはそのまま)でドラッグを始める。動かす前に指がずれたら、ふつうのスクロール
 let drag = null;
 document.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, { passive: false });
-function draggable(el, onTap, onDrop) {
+function draggable(el, onTap, onDrop, onOver) {
   let dragged = false;
   el.oncontextmenu = e => e.preventDefault();
   el.onclick = () => { if (!dragged) onTap(); dragged = false; };
@@ -535,31 +548,37 @@ function draggable(el, onTap, onDrop) {
     if (e.button > 0 || drag) return;
     dragged = false;
     const x0 = e.clientX, y0 = e.clientY, mouse = e.pointerType === 'mouse';
-    let ghost = null, timer;
+    let ghost = null, timer, dx = 0, dy = 0;
+    const follow = (x, y) => { ghost.style.transform = `translate(${x - dx}px, ${y - dy}px) scale(1.08) rotate(-3deg)`; };
     const move = ev => {
       if (!ghost) {
         if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < (mouse ? 6 : 10)) return;
         if (!mouse) return end();
         start(ev.clientX, ev.clientY);
       }
-      ghost.style.transform = `translate(${ev.clientX - 35}px, ${ev.clientY - 45}px)`;
+      follow(ev.clientX, ev.clientY);
+      onOver(document.elementFromPoint(ev.clientX, ev.clientY));
     };
     const start = (x, y) => {
-      ghost = h('.ghost', null, ...[...el.querySelectorAll('canvas')].map(c => {
-        const copy = h('canvas', { width: c.width, height: c.height });
-        copy.getContext('2d').drawImage(c, 0, 0);
-        return copy;
-      }));
-      ghost.style.transform = `translate(${x - 35}px, ${y - 45}px)`;
+      // カードをそのまま持ち上げる(つかんだ位置は変えない)
+      const rect = el.getBoundingClientRect(), card = el.cloneNode(true), canvases = el.querySelectorAll('canvas');
+      card.querySelectorAll('canvas').forEach((copy, i) => copy.getContext('2d').drawImage(canvases[i], 0, 0));
+      dx = x0 - rect.left; dy = y0 - rect.top;
+      ghost = h(el.closest('.slot') ? '.ghost.slot' : '.ghost', null, card);
+      Object.assign(ghost.style, { width: `${rect.width}px`, height: `${rect.height}px`, transformOrigin: `${dx}px ${dy}px` });
+      follow(x, y);
       document.body.append(ghost); el.classList.add('dragging');
+      document.body.classList.add('sorting');
       drag = el; dragged = true;
     };
     const end = ev => {
       clearTimeout(timer);
       removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
       if (!ghost) return;
-      ghost.remove(); el.classList.remove('dragging'); drag = null;
-      if (ev.type === 'pointerup') onDrop(document.elementFromPoint(ev.clientX, ev.clientY));
+      const target = document.elementFromPoint(ev.clientX, ev.clientY);
+      ghost.remove(); el.classList.remove('dragging'); document.body.classList.remove('sorting'); drag = null;
+      onOver(undefined); // よけたカードを戻す
+      if (ev.type === 'pointerup') onDrop(target);
       setTimeout(() => { dragged = false; }, 50);
     };
     if (!mouse) timer = setTimeout(() => start(x0, y0), 280);
@@ -573,32 +592,54 @@ function characters() {
   const form = S().formation.filter(char);
   const redraw = () => update(characters);
   const set = ids => { saveFormation(ids); close(); redraw(); };
-  const drop = id => target => {
-    const at = form.indexOf(id), slot = target?.closest('.slot');
-    if (!slot) {
-      // 枠の外へ落としたら外す(一覧から引いた場合は何もしない)
-      if (at >= 0 && !target?.closest('.tray')) form.length > 1 ? set(form.filter(i => i !== id)) : toast('編成は1体以上必要です');
-      return;
-    }
+  // その場所で指を離したときの編成。変わらないなら null
+  let last = null; // 枠と枠のすき間では、直前の枠のままにする
+  const plan = (id, target) => {
+    const at = form.indexOf(id), inTray = target?.closest('.tray');
+    const slot = target?.closest('.slot') || (inTray ? last : null);
+    last = slot;
+    // 枠の外へ落としたら外す(一覧から引いた場合は何もしない)
+    if (!slot) return at >= 0 && !inTray ? form.filter(i => i !== id) : null;
     const to = Number(slot.dataset.slot), ids = form.filter(i => i !== id);
     if (at < 0 && form.length >= R.FORMATION_SIZE) ids.splice(to, 1, id);   // 満員なら入れ替え
     else ids.splice(Math.min(to, ids.length), 0, id);
-    if (ids.join() !== form.join()) set(ids);
+    return ids.join() === form.join() ? null : ids;
   };
-  const card = (c, mark, cls) => {
+  const drop = id => target => {
+    const ids = plan(id, target);
+    last = null;
+    if (!ids) return;
+    ids.length ? set(ids) : toast('編成は1体以上必要です');
+  };
+  // 持ったまま動かすと、ほかのカードがよけて場所を空ける(undefined で元に戻す)
+  const over = id => target => {
+    const ids = (target !== undefined && plan(id, target)) || form;
+    const boxes = app.querySelectorAll('.slot');
+    form.forEach((other, i) => {
+      const cell = boxes[i].querySelector('.cell');
+      if (other === id || !cell) return;
+      const to = ids.length ? ids.indexOf(other) : i;
+      const a = boxes[i].getBoundingClientRect(), b = boxes[to < 0 ? i : to].getBoundingClientRect();
+      cell.style.transform = to === i ? '' : `translate(${b.left - a.left}px, ${b.top - a.top}px)`;
+      cell.style.opacity = to < 0 ? '.3' : ''; // 入れ替えで外れるカード
+    });
+  };
+  // 編成中のキャラは上の枠だけに出す
+  const bench = owned.filter(c => !form.includes(c.id));
+  const card = c => {
     const own = S().chars[c.id];
-    return draggable(h(`button.cell.r-${c.rarity}${cls}`, { type: 'button' }, icon(c, 'base', A.isEvolved(own.level)),
+    return draggable(h(`button.cell.r-${c.rarity}`, { type: 'button' }, icon(c, 'base', A.isEvolved(own.level)),
       h('b', null, c.name), h('span.lv', null, `${c.rarity} Lv.${own.level}${own.extra ? '+' + own.extra : ''}`),
-      h('span.more', null, attrTag(c.attr), mark ? ' 編成中' : '')), () => detail(c, redraw, set), drop(c.id));
+      h('span.more', null, attrTag(c.attr))), () => detail(c, redraw, set), drop(c.id), over(c.id));
   };
   const slots = Array.from({ length: R.FORMATION_SIZE }, (_, i) => {
     const c = form[i] && char(form[i]);
-    return h('.slot', { 'data-slot': i }, c ? card(c, false, '') : h('span.empty', null, '+'));
+    return h('.slot', { 'data-slot': i }, c ? card(c) : h('span.empty', null, '+'));
   });
   app.append(...header('キャラ'),
     h('.tray.card', null, h('b', null, `編成 ${form.length}/${R.FORMATION_SIZE}`), h('small', null, ' 長押しで移動・タップで育成'), h('.slots', null, ...slots)),
-    h('h2', null, `所持キャラクター ${owned.length}`),
-    h('.grid.owned', null, ...owned.map(c => card(c, form.includes(c.id), ''))));
+    h('h2', null, `控えのキャラクター ${bench.length}`),
+    h('.grid.owned', null, ...bench.map(card)));
   document.documentElement.style.setProperty('--top', `${app.querySelector('.topbar').offsetHeight}px`);
 }
 function detail(c, redraw, set) {

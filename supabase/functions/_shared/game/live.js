@@ -69,7 +69,31 @@ export async function supabaseStore(url, key) {
     notices: () => rest('notices?select=id,title,notice,changes,published,createdAt:created_at&order=created_at.desc'),
     saveNotice: (id, row) => write(id ? 'PATCH' : 'POST', id ? `notices?id=eq.${id}` : 'notices', row),
     deleteNotice: id => write('DELETE', `notices?id=eq.${id}`),
+    async timeline(from, to) {
+      const raw = await rpc('w_timeline', { p_from: new Date(from).toISOString(), p_to: new Date(to).toISOString() });
+      return timelineOf(raw, await published());
+    },
   };
+}
+
+// 記録を、管理画面で表示する形(1人ずつの時間帯と出来事)にまとめる
+export function timelineOf(raw, C) {
+  const players = new Map();
+  const of = id => players.get(id) || players.set(id, { id, name: raw.names[id] || '(名前なし)', sessions: [], events: [] }).get(id);
+  for (const s of raw.sessions) of(s.p).sessions.push({ start: s.s, end: s.e, active: s.a });
+  const charName = id => C.characters.find(c => c.id === id)?.name || id;
+  const pulls = new Map(); // 10連は1件にまとめる
+  for (const g of raw.gacha) {
+    const key = `${g.p} ${g.t} ${g.type}`;
+    if (!pulls.has(key)) pulls.set(key, { p: g.p, at: g.t, type: g.type, items: [] });
+    pulls.get(key).items.push(g.r.kind === 'xp' ? `XP ${g.r.xp}` : `${g.r.rarity} ${charName(g.r.id)}`);
+  }
+  for (const g of pulls.values()) of(g.p).events.push({ at: g.at, text: `${g.type === 'rare' ? 'レア' : 'ノーマル'}ガチャ ${g.items.length}回: ${g.items.join('、')}` });
+  for (const c of raw.clears) of(c.p).events.push({ at: c.t, text: `ステージクリア: ${C.stages.find(s => s.id === c.stage)?.name || c.stage}` });
+  const RESULT = { win: '勝ち', lose: '負け', draw: '引き分け' };
+  for (const m of raw.matches) of(m.p).events.push({ at: m.t, text: `対戦 vs ${m.vs || '(名前なし)'}: ${RESULT[m.res]}` });
+  for (const p of players.values()) p.events.sort((a, b) => a.at - b.at);
+  return [...players.values()].filter(p => p.sessions.length);
 }
 
 export async function stateOf(s) {
@@ -78,6 +102,11 @@ export async function stateOf(s) {
 
 export async function actionOn(s, { op, ...a }) {
   if (op === 'players') return { players: await s.players(String(a.q || '').replace(/[*%(),]/g, '').slice(0, 12)) };
+  if (op === 'timeline') {
+    const from = Number(a.from), to = Number(a.to);
+    if (!(from > 0 && to > from && to - from <= 40 * 86400000)) throw new Error('期間の指定が不正です');
+    return { players: await s.timeline(from, to) };
+  }
   if (op === 'editPlayer') {
     const changes = Object.fromEntries(['tier', 'cans', 'xp', 'stage'].filter(k => a[k] !== undefined).map(k => [k, a[k]]));
     await s.editPlayer(String(a.id).replace(/[^a-zA-Z0-9-]/g, ''), changes);

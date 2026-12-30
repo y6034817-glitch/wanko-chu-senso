@@ -44,7 +44,7 @@ export function createCloud({ supabaseUrl, supabaseKey }) {
     forget: () => store.set(SESSION, null),
     signUp: async () => keep(await request('/auth/v1/signup', { body: { data: {} } })),
     fn: async (op, args, opts) => request('/functions/v1/game', { body: { op, args }, token: await token(), ...opts }),
-    rpc: async (name, args) => request(`/rest/v1/rpc/${name}`, { body: args, token: await token() }),
+    rpc: async (name, args, opts) => request(`/rest/v1/rpc/${name}`, { body: args, token: await token(), ...opts }),
     async release(columns) {
       const [row] = await request(`/rest/v1/content_release?id=eq.1&select=${columns}`);
       if (!row) throw new Error('ゲームデータが未公開です');
@@ -72,6 +72,8 @@ export async function cloudBackend(cloud, askProfile) {
       }
     },
     openMatch: () => matchSocket(cloud, api),
+    // 遊んだ時間の記録。失敗しても遊びには影響させない
+    ping: end => cloud.rpc('w_ping', { p_end: end }, { keepalive: end }).catch(() => {}),
     transfer: code => api.call('transfer', { code }),
     forget: () => {},
   };

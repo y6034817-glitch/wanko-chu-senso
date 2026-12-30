@@ -2,7 +2,7 @@
 import crypto from 'node:crypto';
 import { migrate, adminEdit } from '../shared/account.js';
 import { readContentFiles } from '../server/content.js';
-import { PAGE, summary, supabaseStore, stateOf, actionOn } from '../shared/live.js';
+import { PAGE, summary, timelineOf, supabaseStore, stateOf, actionOn } from '../shared/live.js';
 
 async function localStore() {
   const { db } = await import('../server/db.js');
@@ -21,6 +21,21 @@ async function localStore() {
       if (!row) throw new Error('プレイヤーが見つかりません');
       const save = adminEdit({ ...migrate(JSON.parse(row.save), C, id), tier: row.tier }, C, changes);
       run('UPDATE players SET save = ?, tier = ?, updated_at = ? WHERE id = ?', JSON.stringify(save), save.tier, Date.now(), id);
+    },
+    timeline(from, to) {
+      const sessions = db.prepare('SELECT player_id AS p, started_at AS s, last_at AS e, active AS a FROM play_sessions WHERE last_at >= ? AND started_at < ? ORDER BY started_at').all(from, to);
+      const ids = new Set(sessions.map(s => s.p));
+      const name = id => { const r = db.prepare('SELECT save FROM players WHERE id = ?').get(id); return r ? JSON.parse(r.save).name : ''; };
+      const within = q => db.prepare(q).all(from, to);
+      return timelineOf({
+        sessions, names: Object.fromEntries([...ids].map(id => [id, name(id)])),
+        gacha: within('SELECT player_id AS p, created_at AS t, type, result FROM gacha_history WHERE created_at >= ? AND created_at < ? ORDER BY id')
+          .filter(g => ids.has(g.p)).map(g => ({ ...g, r: JSON.parse(g.result) })),
+        clears: within('SELECT player_id AS p, created_at AS t, stage_id AS stage FROM play_clears WHERE created_at >= ? AND created_at < ? ORDER BY id').filter(c => ids.has(c.p)),
+        matches: within('SELECT player_left, player_right, winner, seconds, created_at FROM matches WHERE created_at >= ? AND created_at < ? ORDER BY created_at')
+          .flatMap(m => [[m.player_left, m.player_right], [m.player_right, m.player_left]].filter(([p]) => ids.has(p)).map(([p, o]) => (
+            { p, t: m.created_at - m.seconds * 1000, vs: name(o), res: !m.winner ? 'draw' : m.winner === p ? 'win' : 'lose' }))),
+      }, readContentFiles());
     },
     codes: () => db.prepare(`SELECT hash, hint, memo, used_by AS usedBy, used_at AS usedAt,
       (SELECT json_extract(save, '$.name') FROM players WHERE id = used_by) AS name FROM dpr_codes ORDER BY created_at DESC`).all(),
