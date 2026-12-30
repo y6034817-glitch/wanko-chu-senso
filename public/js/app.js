@@ -540,6 +540,32 @@ function stageSelect(chapter) {
 // 長押し(マウスはそのまま)でドラッグを始める。動かす前に指がずれたら、ふつうのスクロール
 let drag = null;
 document.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, { passive: false });
+// カードの写し。画面の上に浮かせて動かす
+function floating(el) {
+  const rect = el.getBoundingClientRect(), card = el.cloneNode(true), canvases = el.querySelectorAll('canvas');
+  card.querySelectorAll('canvas').forEach((copy, i) => copy.getContext('2d').drawImage(canvases[i], 0, 0));
+  const box = h(el.closest('.slot') ? '.ghost.slot' : '.ghost', null, card);
+  card.style.transform = card.style.opacity = '';
+  Object.assign(box.style, { width: `${rect.width}px`, height: `${rect.height}px` });
+  return box;
+}
+// 編成から外れたカードが、一覧の自分の場所へ戻っていく。change で画面を作り直す
+function sendBack(id, change) {
+  const find = area => app.querySelector(`${area} .cell[data-id="${CSS.escape(id)}"]`);
+  const from = find('.slots');
+  if (!from || S().settings.reduceFx) return change();
+  const a = from.getBoundingClientRect(), ghost = floating(from);
+  change();
+  const to = find('.grid.owned');
+  if (!to) return;
+  const b = to.getBoundingClientRect();
+  const at = (x, y, sx, sy, turn) => ({ transform: `translate(${x}px, ${y}px) scale(${sx}, ${sy}) rotate(${turn}deg)` });
+  ghost.style.transformOrigin = '0 0';
+  document.body.append(ghost); to.style.visibility = 'hidden';
+  const done = () => { ghost.remove(); to.style.visibility = ''; };
+  ghost.animate([at(a.left, a.top, 1, 1, 0), at((a.left + b.left) / 2 + 30, (a.top + b.top) / 2 - 30, 1.25, 1.25, 12),
+    at(b.left, b.top, b.width / a.width, b.height / a.height, 0)], { duration: 550, easing: 'ease-in-out', fill: 'forwards' }).finished.then(done, done);
+}
 function draggable(el, onTap, onDrop, onOver) {
   let dragged = false;
   el.oncontextmenu = e => e.preventDefault();
@@ -561,11 +587,10 @@ function draggable(el, onTap, onDrop, onOver) {
     };
     const start = (x, y) => {
       // カードをそのまま持ち上げる(つかんだ位置は変えない)
-      const rect = el.getBoundingClientRect(), card = el.cloneNode(true), canvases = el.querySelectorAll('canvas');
-      card.querySelectorAll('canvas').forEach((copy, i) => copy.getContext('2d').drawImage(canvases[i], 0, 0));
+      const rect = el.getBoundingClientRect();
       dx = x0 - rect.left; dy = y0 - rect.top;
-      ghost = h(el.closest('.slot') ? '.ghost.slot' : '.ghost', null, card);
-      Object.assign(ghost.style, { width: `${rect.width}px`, height: `${rect.height}px`, transformOrigin: `${dx}px ${dy}px` });
+      ghost = floating(el);
+      ghost.style.transformOrigin = `${dx}px ${dy}px`;
       follow(x, y);
       document.body.append(ghost); el.classList.add('dragging');
       document.body.classList.add('sorting');
@@ -609,7 +634,10 @@ function characters() {
     const ids = plan(id, target);
     last = null;
     if (!ids) return;
-    ids.length ? set(ids) : toast('編成は1体以上必要です');
+    if (!ids.length) return toast('編成は1体以上必要です');
+    // 一覧から持ってきて入れ替えた場合は、元のカードを一覧へ戻す
+    const out = !form.includes(id) && form.find(i => !ids.includes(i));
+    out ? sendBack(out, () => set(ids)) : set(ids);
   };
   // 持ったまま動かすと、ほかのカードがよけて場所を空ける(undefined で元に戻す)
   const over = id => target => {
@@ -628,7 +656,7 @@ function characters() {
   const bench = owned.filter(c => !form.includes(c.id));
   const card = c => {
     const own = S().chars[c.id];
-    return draggable(h(`button.cell.r-${c.rarity}`, { type: 'button' }, icon(c, 'base', A.isEvolved(own.level)),
+    return draggable(h(`button.cell.r-${c.rarity}`, { type: 'button', 'data-id': c.id }, icon(c, 'base', A.isEvolved(own.level)),
       h('b', null, c.name), h('span.lv', null, `${c.rarity} Lv.${own.level}${own.extra ? '+' + own.extra : ''}`),
       h('span.more', null, attrTag(c.attr))), () => detail(c, redraw, set), drop(c.id), over(c.id));
   };
