@@ -559,12 +559,11 @@ function sendBack(id, change) {
   const to = find('.grid.owned');
   if (!to) return;
   const b = to.getBoundingClientRect();
-  const at = (x, y, sx, sy, turn) => ({ transform: `translate(${x}px, ${y}px) scale(${sx}, ${sy}) rotate(${turn}deg)` });
+  const at = (r, sx, sy) => ({ transform: `translate(${r.left}px, ${r.top}px) scale(${sx}, ${sy})` });
   ghost.style.transformOrigin = '0 0';
   document.body.append(ghost); to.style.visibility = 'hidden';
   const done = () => { ghost.remove(); to.style.visibility = ''; };
-  ghost.animate([at(a.left, a.top, 1, 1, 0), at((a.left + b.left) / 2 + 30, (a.top + b.top) / 2 - 30, 1.25, 1.25, 12),
-    at(b.left, b.top, b.width / a.width, b.height / a.height, 0)], { duration: 550, easing: 'ease-in-out', fill: 'forwards' }).finished.then(done, done);
+  ghost.animate([at(a, 1, 1), at(b, b.width / a.width, b.height / a.height)], { duration: 220, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' }).finished.then(done, done);
 }
 function draggable(el, onTap, onDrop, onOver) {
   let dragged = false;

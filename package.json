@@ -1,6 +1,6 @@
 {
   "name": "wanko-chu-senso",
-  "version": "2.11.1",
+  "version": "2.11.2",
   "type": "module",
   "private": true,
   "engines": { "node": ">=22.13" },
