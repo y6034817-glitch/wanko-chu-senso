@@ -545,27 +545,18 @@ function floating(el) {
   const rect = el.getBoundingClientRect(), card = el.cloneNode(true), canvases = el.querySelectorAll('canvas');
   card.querySelectorAll('canvas').forEach((copy, i) => copy.getContext('2d').drawImage(canvases[i], 0, 0));
   const box = h(el.closest('.slot') ? '.ghost.slot' : '.ghost', null, card);
-  card.style.transform = card.style.opacity = '';
   Object.assign(box.style, { width: `${rect.width}px`, height: `${rect.height}px` });
   return box;
 }
-// 編成から外れたカードが、一覧の自分の場所へ戻っていく。change で画面を作り直す
-function sendBack(id, change) {
-  const find = area => app.querySelector(`${area} .cell[data-id="${CSS.escape(id)}"]`);
-  const from = find('.slots');
-  if (!from || S().settings.reduceFx) return change();
-  const a = from.getBoundingClientRect(), ghost = floating(from);
-  change();
-  const to = find('.grid.owned');
-  if (!to) return;
-  const b = to.getBoundingClientRect();
-  const at = (r, sx, sy) => ({ transform: `translate(${r.left}px, ${r.top}px) scale(${sx}, ${sy})` });
-  ghost.style.transformOrigin = '0 0';
-  document.body.append(ghost); to.style.visibility = 'hidden';
-  const done = () => { ghost.remove(); to.style.visibility = ''; };
-  ghost.animate([at(a, 1, 1), at(b, b.width / a.width, b.height / a.height)], { duration: 220, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' }).finished.then(done, done);
+// 前にいた場所(rect)から今の場所まで、まっすぐ滑らせる
+function glide(el, from, duration = 160) {
+  const to = el.getBoundingClientRect();
+  if (S().settings.reduceFx || !to.width || (from.left === to.left && from.top === to.top)) return null;
+  return el.animate([{ transformOrigin: '0 0', transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})` },
+    { transformOrigin: '0 0', transform: 'none' }], { duration, easing: 'cubic-bezier(.2,.8,.3,1)' });
 }
-function draggable(el, onTap, onDrop, onOver) {
+// 長押し(マウスはそのまま)で持ち上げる。lift() は持ち上げたときに呼ばれ、{ move, drop, cancel } を返す
+function draggable(el, onTap, lift) {
   let dragged = false;
   el.oncontextmenu = e => e.preventDefault();
   el.onclick = () => { if (!dragged) onTap(); dragged = false; };
@@ -573,7 +564,7 @@ function draggable(el, onTap, onDrop, onOver) {
     if (e.button > 0 || drag) return;
     dragged = false;
     const x0 = e.clientX, y0 = e.clientY, mouse = e.pointerType === 'mouse';
-    let ghost = null, timer, dx = 0, dy = 0;
+    let ghost = null, session, timer, dx = 0, dy = 0;
     const follow = (x, y) => { ghost.style.transform = `translate(${x - dx}px, ${y - dy}px) scale(1.08) rotate(-3deg)`; };
     const move = ev => {
       if (!ghost) {
@@ -582,7 +573,7 @@ function draggable(el, onTap, onDrop, onOver) {
         start(ev.clientX, ev.clientY);
       }
       follow(ev.clientX, ev.clientY);
-      onOver(document.elementFromPoint(ev.clientX, ev.clientY));
+      session.move(ev.clientX, ev.clientY);
     };
     const start = (x, y) => {
       // カードをそのまま持ち上げる(つかんだ位置は変えない)
@@ -591,18 +582,20 @@ function draggable(el, onTap, onDrop, onOver) {
       ghost = floating(el);
       ghost.style.transformOrigin = `${dx}px ${dy}px`;
       follow(x, y);
-      document.body.append(ghost); el.classList.add('dragging');
-      document.body.classList.add('sorting');
+      document.body.append(ghost);
+      session = lift();
       drag = el; dragged = true;
     };
     const end = ev => {
       clearTimeout(timer);
       removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
       if (!ghost) return;
-      const target = document.elementFromPoint(ev.clientX, ev.clientY);
-      ghost.remove(); el.classList.remove('dragging'); document.body.classList.remove('sorting'); drag = null;
-      onOver(undefined); // よけたカードを戻す
-      if (ev.type === 'pointerup') onDrop(target);
+      drag = null;
+      if (ev.type === 'pointerup') {
+        const { width, height } = ghost.firstChild.getBoundingClientRect();
+        session.drop({ left: ev.clientX - dx, top: ev.clientY - dy, width, height });
+      } else session.cancel();
+      ghost.remove();
       setTimeout(() => { dragged = false; }, 50);
     };
     if (!mouse) timer = setTimeout(() => start(x0, y0), 280);
@@ -610,63 +603,95 @@ function draggable(el, onTap, onDrop, onOver) {
   };
   return el;
 }
+let benchOrder = null; // 控えを並べ替えた順。保存はせず、ガチャを開くと元のレア順に戻る
 function characters() {
   const owned = C.characters.filter(c => S().chars[c.id])
     .sort((a, b) => R.RARITIES.indexOf(b.rarity) - R.RARITIES.indexOf(a.rarity));
   const form = S().formation.filter(char);
   const redraw = () => update(characters);
   const set = ids => { saveFormation(ids); close(); redraw(); };
-  // その場所で指を離したときの編成。変わらないなら null
-  let last = null; // 枠と枠のすき間では、直前の枠のままにする
-  const plan = (id, target) => {
-    const at = form.indexOf(id), inTray = target?.closest('.tray');
-    const slot = target?.closest('.slot') || (inTray ? last : null);
-    last = slot;
-    // 枠の外へ落としたら外す(一覧から引いた場合は何もしない)
-    if (!slot) return at >= 0 && !inTray ? form.filter(i => i !== id) : null;
-    const to = Number(slot.dataset.slot), ids = form.filter(i => i !== id);
-    if (at < 0 && form.length >= R.FORMATION_SIZE) ids.splice(to, 1, id);   // 満員なら入れ替え
-    else ids.splice(Math.min(to, ids.length), 0, id);
-    return ids.join() === form.join() ? null : ids;
-  };
-  const drop = id => target => {
-    const ids = plan(id, target);
-    last = null;
-    if (!ids) return;
-    if (!ids.length) return toast('編成は1体以上必要です');
-    // 一覧から持ってきて入れ替えた場合は、元のカードを一覧へ戻す
-    const out = !form.includes(id) && form.find(i => !ids.includes(i));
-    out ? sendBack(out, () => set(ids)) : set(ids);
-  };
-  // 持ったまま動かすと、ほかのカードがよけて場所を空ける(undefined で元に戻す)
-  const over = id => target => {
-    const ids = (target !== undefined && plan(id, target)) || form;
-    const boxes = app.querySelectorAll('.slot');
-    form.forEach((other, i) => {
-      const cell = boxes[i].querySelector('.cell');
-      if (other === id || !cell) return;
-      const to = ids.length ? ids.indexOf(other) : i;
-      const a = boxes[i].getBoundingClientRect(), b = boxes[to < 0 ? i : to].getBoundingClientRect();
-      cell.style.transform = to === i ? '' : `translate(${b.left - a.left}px, ${b.top - a.top}px)`;
-      cell.style.opacity = to < 0 ? '.3' : ''; // 入れ替えで外れるカード
-    });
-  };
   // 編成中のキャラは上の枠だけに出す
-  const bench = owned.filter(c => !form.includes(c.id));
+  const place = c => { const i = benchOrder?.indexOf(c.id) ?? -1; return i < 0 ? Infinity : i; };
+  const bench = owned.filter(c => !form.includes(c.id)).sort((a, b) => (place(a) === place(b) ? 0 : place(a) - place(b)));
+  const cards = new Map();
   const card = c => {
     const own = S().chars[c.id];
-    return draggable(h(`button.cell.r-${c.rarity}`, { type: 'button', 'data-id': c.id }, icon(c, 'base', A.isEvolved(own.level)),
+    const el = h(`button.cell.r-${c.rarity}`, { type: 'button', 'data-id': c.id }, icon(c, 'base', A.isEvolved(own.level)),
       h('b', null, c.name), h('span.lv', null, `${c.rarity} Lv.${own.level}${own.extra ? '+' + own.extra : ''}`),
-      h('span.more', null, attrTag(c.attr))), () => detail(c, redraw, set), drop(c.id), over(c.id));
+      h('span.more', null, attrTag(c.attr)));
+    cards.set(c.id, el);
+    return draggable(el, () => detail(c, redraw, set), () => lift(c.id));
   };
   const slots = Array.from({ length: R.FORMATION_SIZE }, (_, i) => {
     const c = form[i] && char(form[i]);
     return h('.slot', { 'data-slot': i }, c ? card(c) : h('span.empty', null, '+'));
   });
-  app.append(...header('キャラ'),
-    h('.tray.card', null, h('b', null, `編成 ${form.length}/${R.FORMATION_SIZE}`), h('small', null, ' 長押しで移動・タップで育成'), h('.slots', null, ...slots)),
-    h('h2', null, `控えのキャラクター ${bench.length}`),
-    h('.grid.owned', null, ...bench.map(card)));
+  const tray = h('.tray.card', null, h('b', null, `編成 ${form.length}/${R.FORMATION_SIZE}`), h('small', null, ' 長押しで移動・タップで育成'), h('.slots', null, ...slots));
+  const grid = h('.grid.owned', null, ...bench.map(card));
+
+  // 持っている間の並べ替え。指の位置に合わせて、ほかのカードがよけて場所を空ける
+  function lift(id) {
+    const held = cards.get(id), hole = held.cloneNode(true), start = { form, bench: bench.map(c => c.id) };
+    const list = new Map([...cards, [id, hole]]);
+    let now = start;
+    hole.classList.add('hole');
+    held.after(hole);
+    held.classList.add('dragging');
+    const show = next => {
+      if (next.form.join() === now.form.join() && next.bench.join() === now.bench.join()) return;
+      const before = new Map([...list].map(([k, el]) => [k, el.getBoundingClientRect()]));
+      now = next;
+      slots.forEach((slot, i) => {
+        const el = list.get(now.form[i]) || h('span.empty', null, '+');
+        [...slot.children].filter(x => x !== held && x !== el).forEach(x => x.remove());
+        if (el.parentNode !== slot) slot.append(el);
+      });
+      grid.append(...now.bench.map(k => list.get(k)));
+      for (const [k, el] of list) if (k !== id) glide(el, before.get(k));
+    };
+    const inside = (r, x, y) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    const plan = (x, y) => {
+      const area = tray.getBoundingClientRect(), from = start.form.indexOf(id);
+      const others = { form: start.form.filter(i => i !== id), bench: start.bench.filter(i => i !== id) };
+      if (y < area.top) return start;
+      if (y <= area.bottom) {
+        const to = slots.findIndex(s => inside(s.getBoundingClientRect(), x, y));
+        if (to < 0) return now; // 枠と枠のすき間では、そのまま
+        if (from < 0 && start.form.length >= R.FORMATION_SIZE) { // 満員なら、控えのその場所と入れ替える
+          const out = start.form[to];
+          return { form: start.form.map(i => (i === out ? id : i)), bench: start.bench.map(i => (i === id ? out : i)) };
+        }
+        others.form.splice(Math.min(to, others.form.length), 0, id);
+        return { form: others.form, bench: others.bench };
+      }
+      if (from >= 0 && start.form.length === 1) return start;
+      const box = grid.getBoundingClientRect(), style = getComputedStyle(grid);
+      const widths = style.gridTemplateColumns.split(' ').map(parseFloat), gap = parseFloat(style.columnGap) || 0;
+      const height = grid.querySelector('.cell:not(.dragging)')?.offsetHeight;
+      const col = Math.max(0, Math.min(widths.length - 1, Math.floor((x - box.left) / (widths[0] + gap))));
+      const row = height ? Math.max(0, Math.floor((y - box.top) / (height + gap))) : 0;
+      others.bench.splice(Math.min(row * widths.length + col, others.bench.length), 0, id);
+      return { form: others.form, bench: others.bench };
+    };
+    let last = null;
+    const finish = rect => {
+      benchOrder = now.bench;
+      if (now.form.join() !== start.form.join()) saveFormation(now.form);
+      redraw();
+      const el = rect && app.querySelector(`.cell[data-id="${CSS.escape(id)}"]`);
+      if (el) glide(el, rect, 180); // 指を離した場所から、置き場所へ
+    };
+    return {
+      move: (x, y) => { last = { x, y }; show(plan(x, y)); },
+      drop: rect => {
+        if (last && start.form.length === 1 && start.form[0] === id && last.y > tray.getBoundingClientRect().bottom) toast('編成は1体以上必要です');
+        finish(rect);
+      },
+      cancel: () => { now = start; finish(); },
+    };
+  }
+
+  app.append(...header('キャラ'), tray, h('h2', null, `控えのキャラクター ${bench.length}`), grid);
   document.documentElement.style.setProperty('--top', `${app.querySelector('.topbar').offsetHeight}px`);
 }
 function detail(c, redraw, set) {
@@ -709,6 +734,7 @@ function charInfo(c, back) {
     btn(back ? '← もどる' : '閉じる', back || close));
 }
 function gacha() {
+  benchOrder = null;
   const banner = type => {
     const g = C.gacha[type];
     const now = Date.now();

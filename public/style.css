@@ -171,8 +171,7 @@ button.hold:active:enabled{transform:none;box-shadow:none}
 .slot .cell canvas{width:36px;height:36px}.slot .cell b{font-size:10px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .slot .lv{font-size:9px}.slot .more{display:none}
 .cell{-webkit-touch-callout:none;min-width:0}.cell canvas{pointer-events:none}.cell b{overflow-wrap:anywhere}
-.cell.dragging{visibility:hidden}
-.sorting .slot .cell{pointer-events:none;transition:transform .18s,opacity .18s}
+.cell.dragging{display:none}.cell.hole{visibility:hidden}
 .ghost{position:fixed;left:0;top:0;display:flex;z-index:30;pointer-events:none;filter:drop-shadow(0 8px 6px #0006)}
 .ghost>.cell{width:100%;height:100%;margin:0}.ghost.slot{border:0;min-height:0}
 /* 画面の大きさ・向きへの対応 */
