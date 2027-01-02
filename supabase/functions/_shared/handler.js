@@ -2,7 +2,7 @@
 import * as A from './game/account.js';
 import * as R from './game/rules.js';
 import { replay } from './game/battle.js';
-import { toCommand } from './game/lockstep.js';
+import { toCommand, fromLog, ordered } from './game/lockstep.js';
 import { CONTENT_FILES } from './game/validate.js';
 
 const PVP_XP = { win: 5000, lose: 0, draw: 1000 };
@@ -86,8 +86,26 @@ export function createHandler(env, fetcher = fetch) {
       return gone;
     }
     const tickNow = Math.min(R.PVP_SECONDS * R.TICK_RATE, Math.floor(started * R.TICK_RATE / 1000));
-    let out = leaver, outTick = tickNow;
-    if (out === null) {
+    const maxTick = R.PVP_SECONDS * R.TICK_RATE;
+    const log = m.logs || [null, null];
+    const switched = m.switchedAt != null;
+    const has = s => log[s] != null;
+    const both = has(0) && has(1);
+    // P2Pの操作はそれぞれ本人の記録を使う。本人の記録がない側だけ、相手の記録で補う
+    const commands = () => ordered([0, 1].flatMap(s => {
+      const rows = m.cmds.map(toCommand).filter(c => c.side === s);
+      const from = l => (l || []).filter(r => r[0] === s).map(fromLog);
+      if (switched) return has(s) ? rows : rows.concat(from(log[1 - s]));
+      return has(s) ? from(log[s]) : has(1 - s) ? from(log[1 - s]) : rows;
+    }));
+    // P2Pで決着した場合: 両者の記録がそろうのを10秒まで待つ
+    const reported = leaver === null && !switched && (has(0) || has(1));
+    if (reported && !both && m.now - m.loggedAt < STALE_MS) return false;
+    // 切り替えた直後は、相手の操作がそろうまで待つ
+    if (leaver === null && switched && !both && m.now - m.switchedAt < STALE_MS) return false;
+
+    let out = leaver, outTick = reported ? Math.min(maxTick, tickNow + 40) : tickNow;
+    if (out === null && !reported) {
       const stale = [0, 1].filter(s => m.now - m.seen[s] > STALE_MS).sort((a, b) => m.seen[a] - m.seen[b]);
       // 開始前から一度も現れない相手は、敗北ではなく試合の取消
       if (stale.length && m.seen[stale[0]] <= m.starts) {
@@ -100,9 +118,14 @@ export function createHandler(env, fetcher = fetch) {
       }
     }
     // 切断より前に決着していれば、その結果を優先する
-    const battle = replay(m.setup, m.cmds.map(toCommand).sort((a, b) => a.t - b.t || a.seq - b.seq), outTick);
+    const battle = replay(m.setup, commands(), outTick);
     let result = battle.result, reason = tickNow >= R.PVP_SECONDS * R.TICK_RATE ? 'timeup' : 'castle';
     if (result === null) {
+      // 決着の報告があるのに再現できない場合は、無効試合にする
+      if (reported) {
+        await rpc('w_finish_match', { p_match: m.id, p_status: 'cancelled', p_winner: null, p_reason: 'mismatch', p_outcome: null });
+        return true;
+      }
       if (out === null) return false;
       result = 1 - out;
       reason = 'disconnect';

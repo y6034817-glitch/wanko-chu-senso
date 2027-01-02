@@ -278,6 +278,41 @@ try {
     assert.equal((await a.rpc('w_ping', { p_end: false })).status, 200);
     assert.equal(sqlSync('select count(*) from public.play_sessions'), '1');
   });
+  await test('対戦(P2P): 両者の記録で判定し、本人の記録が優先される', async () => {
+    const [ma] = await match(a, b);
+    const c = await player('ほかの人');
+    assert.equal((await c.rpc('w_match_submit', { p_match: ma.matchId, p_log: [] })).status, 403);
+    await sql(`update public.matches set starts_at = clock_timestamp() - interval '301 seconds' where id='${ma.matchId}'`);
+    assert.equal((await a.rpc('w_match_submit', { p_match: ma.matchId, p_log: [] })).json.status, 'active');
+    assert.equal((await a.fn('matchFinish', { matchId: ma.matchId })).json.result.state, 'pending');   // 相手の記録を待つ
+    await b.rpc('w_match_submit', { p_match: ma.matchId, p_log: [] });
+    const r = (await a.fn('matchFinish', { matchId: ma.matchId })).json.result;
+    assert.deepEqual([r.state, r.outcome, r.reason], ['finished', 'draw', 'timeup']);
+    assert.equal(sqlSync(`select count(*) from public.matches where id='${ma.matchId}' and left_log is null and right_log is null`), '1');
+  });
+
+  await test('対戦(P2P): 片方の記録だけでも10秒後に判定する', async () => {
+    const [ma] = await match(a, b);
+    await sql(`update public.matches set starts_at = clock_timestamp() - interval '301 seconds' where id='${ma.matchId}'`);
+    await a.rpc('w_match_submit', { p_match: ma.matchId, p_log: [[0, 10, 'spawn', 0]] });
+    await sql(`update public.matches set logged_at = clock_timestamp() - interval '11 seconds' where id='${ma.matchId}'`);
+    assert.equal((await a.fn('matchFinish', { matchId: ma.matchId })).json.result.state, 'finished');
+  });
+
+  await test('対戦(P2P): サーバー経由への切り替えで自分の操作が引き継がれ、相手が戻らなければ勝ち', async () => {
+    const [ma] = await match(a, b);
+    await sql(`update public.matches set starts_at = clock_timestamp() - interval '60 seconds' where id='${ma.matchId}'`);
+    const log = [[0, 100, 'spawn', 0], [1, 120, 'spawn', 0], [0, 99999, 'spawn', 1]];
+    await a.rpc('w_match_submit', { p_match: ma.matchId, p_log: log, p_switch: true });
+    await a.rpc('w_match_submit', { p_match: ma.matchId, p_log: log, p_switch: true });
+    const r = (await a.rpc('w_match_sync', { p_match: ma.matchId })).json;
+    assert.deepEqual([r.cmds.map(c => [c[1], c[2]]), r.idle < 10000], [[[0, 100]], true]);   // 自分の分だけ、1回だけ
+    assert.equal((await a.fn('matchFinish', { matchId: ma.matchId })).json.result.state, 'pending');
+    await sql(`update public.matches set switched_at = switched_at - interval '20 seconds', right_seen = right_seen - interval '20 seconds' where id='${ma.matchId}'`);
+    await a.rpc('w_match_sync', { p_match: ma.matchId });
+    const end = (await a.fn('matchFinish', { matchId: ma.matchId })).json.result;
+    assert.deepEqual([end.outcome, end.reason], ['win', 'disconnect']);
+  });
 } finally {
   sb.close();
   dropDatabase();

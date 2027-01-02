@@ -812,7 +812,7 @@ function battleUI({ deck, past, background, seed, mySide, onCmd, onQuit, title, 
   // 1秒同期の対戦は実行まで少し間があるので、押したことを表示する
   const press = (el, cmd) => {
     onCmd(cmd);
-    if (delayed) { el.classList.add('queued'); setTimeout(() => el.classList.remove('queued'), 1800); }
+    if (delayed?.()) { el.classList.add('queued'); setTimeout(() => el.classList.remove('queued'), 1800); }
   };
   const canvas = h('canvas', { id: 'arena', class: past && 'past' });
   let full = false, noticed = 0;
@@ -919,6 +919,16 @@ function pvpLobby() {
     h('p', null, 'WIN +5,000XP・TIER+1 / DRAW +1,000XP / LOSE 0'),
     be.online ? btn('対戦相手を探す', async () => { await formationSaving; show(pvpMatch); }, 'blue') : h('p', null, '対戦するには設定からオンラインに切り替えてください。')));
 }
+// 対戦中の通信の表示。直接通信は片道の時間を電波の本数でも示す
+function netStatus(net, unstable) {
+  if (unstable) return h('div.net-line', null, '通信が不安定です');
+  if (!net || net.mode === 'connecting') return h('div.net-line', null, '接続中…');
+  if (net.mode === 'db') return h('div.net-line', null, `サーバー同期(送信まで${net.ms == null ? '-' : (net.ms / 1000).toFixed(1)}秒)`);
+  const ms = net.ms;
+  const level = ms == null ? 0 : ms <= 50 ? 5 : ms <= 100 ? 4 : ms <= 200 ? 3 : ms <= 300 ? 2 : 1;
+  return h('div.net-line', null, h('span', null, net.mode === 'p2p' ? 'リアルタイム同期(P2P)' : 'サーバー同期'), h('span', null, `Ping: ${ms ?? '-'}ms`),
+    h(`span.bars.l${level}`, { role: 'img', 'aria-label': `電波の強さ ${level}/5` }, ...[1, 2, 3, 4, 5].map(i => h(i <= level ? 'i.on' : 'i'))));
+}
 function pvpMatch() {
   const msg = h('p.match-title', null, '接続中'), time = h('p.match-time', null, '0:00');
   app.append(h('.card.matching', null, h('.match-ring'), msg, time,
@@ -930,9 +940,16 @@ function pvpMatch() {
     time.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
   }, 500);
   const ws = be.openMatch();
-  let ui, side, state, raf, timer, pinger, ended = false, menuOpen = false, lastRecv = Date.now(), ping = 0;
-  const stop = () => { ended = true; cancelAnimationFrame(raf); clearInterval(clock); clearInterval(timer); clearInterval(pinger); ws.close(); };
+  let ui, side, state, raf, timer, pinger, ended = false, menuOpen = false, lastRecv = Date.now(), net = null, direct = false;
+  const stop = () => { ended = true; cancelAnimationFrame(raf); clearInterval(clock); clearInterval(timer); clearInterval(pinger); ws.close(); document.querySelector('.net-notice')?.remove(); };
   cleanup = stop;
+  // 通信方式のお知らせ。画面の中央に数秒だけ出す(操作はじゃましない)
+  const notice = text => {
+    document.querySelector('.net-notice')?.remove();
+    const box = h('.net-notice', { role: 'status' }, text);
+    document.body.append(box);
+    setTimeout(() => box.remove(), 4500);
+  };
   const lost = text => { if (ended) return; stop(); modal(h('h2', null, text), btn('もどる', () => { be.call('sync').catch(() => {}).then(() => show(pvpLobby)); }, 'main')); };
   ws.onclose = () => lost(ui ? '切断されました(敗北扱いになります)' : '接続が切れました');
   ws.onmessage = e => {
@@ -941,13 +958,14 @@ function pvpMatch() {
     if (m.type === 'waiting') msg.textContent = '対戦相手を探しています';
     if (m.type === 'error') lost(m.message);
     if (m.type === 'cancelled') lost('相手が離脱したため試合は取り消されました');
-    if (m.type === 'pong') ping = Date.now() - m.t;
+    if (m.type === 'pong') net = m.mode ? m : { mode: 'server', ms: Math.round((Date.now() - m.t) / 2) };
+    if (m.type === 'notice') { direct = !!m.direct; notice(m.text); ws.send(JSON.stringify({ type: 'ping', t: Date.now() })); }
     if (m.type === 'matched') {
       side = m.side;
       clearInterval(clock);
       app.replaceChildren();
       ui = battleUI({
-        deck: m.deck, mySide: side, title: `VS ${m.opponent.name || m.opponent.id}(TIER ${m.opponent.tier})`, delayed: be.cloud,
+        deck: m.deck, mySide: side, title: `VS ${m.opponent.name || m.opponent.id}(TIER ${m.opponent.tier})`, delayed: () => be.cloud && !direct,
         background: { sky: ['#5f3dc4', '#ffc9a3'], ground: '#b08968', deco: 'temple', fx: 'sakura' }, seed: 77,
         onCmd: cmd => ws.readyState === 1 && ws.send(JSON.stringify({ type: 'cmd', cmd })),
         onQuit: () => {
@@ -978,8 +996,8 @@ function pvpMatch() {
         ws.send(JSON.stringify({ type: 'ping', t: Date.now() }));
         const quiet = (Date.now() - lastRecv) / 1000;
         if (quiet > 15) lost('通信が途絶えました');
-        ui.status.textContent = `VS ${m.opponent.name || 'TIER ' + m.opponent.tier} / 通信: ${quiet > 4 ? '不安定' : '良好'} ${ping}ms`;
-      }, 2000);
+        ui.status.replaceChildren(h('div', null, `VS ${m.opponent.name || 'TIER ' + m.opponent.tier}`), netStatus(net, quiet > 4));
+      }, 1000);
       const frame = () => { if (state) ui.update(state); raf = requestAnimationFrame(frame); };
       raf = requestAnimationFrame(frame);
     }

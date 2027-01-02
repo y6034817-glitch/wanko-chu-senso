@@ -210,3 +210,9 @@ img.can{width:1.45em;height:1.45em;image-rendering:pixelated;flex:none;-webkit-u
 .modal.still,.modal.still *{animation:none!important}
 /* 枠の中の缶は、二重の枠にしない */
 .res span span.can-amount{display:inline-flex;flex:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+
+.net-notice{position:fixed;left:50%;top:20%;transform:translate(-50%,-50%);z-index:40;width:max-content;max-width:min(88vw,420px);padding:14px 18px;border-radius:16px;background:#3b2a20ee;color:#fff;font-weight:bold;text-align:center;pointer-events:none;box-shadow:0 8px 24px #0006}
+.net-line{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-variant-numeric:tabular-nums}
+.bars{display:inline-flex;align-items:flex-end;gap:1.5px;height:13px}.bars i{width:3.5px;border-radius:1px;background:#3b2a2033}
+.bars i:nth-child(1){height:4px}.bars i:nth-child(2){height:6px}.bars i:nth-child(3){height:8px}.bars i:nth-child(4){height:10.5px}.bars i:nth-child(5){height:13px}
+.bars i.on{background:#2f9e44}.bars.l3 i.on{background:#f08c00}.bars.l2 i.on,.bars.l1 i.on{background:#e03131}
